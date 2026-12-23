@@ -171,7 +171,7 @@ window.addEventListener('resize', updateSize, { passive: true });
 
 buildCatalogUI();
 applyChord(0);
-selectMode(4); // Inicia en 04 · Sello Monoprint para mostrar la nueva transición policroma
+selectMode(10); // Inicia en 10 · Desorden 1% (Molnár) con relevo cromático por barrido
 updateSize();
 lastFrame = performance.now();
 rafId = requestAnimationFrame(tick);

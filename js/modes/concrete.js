@@ -63,47 +63,48 @@ export function mode09CellularGliders(ctx, gridBytes, time) {
 export function mode10MolnarOnePercent(ctx, gridBytes, time) {
   const wp = ctx.getCenteredWaypoint(0);
   const dots = ctx.word.dots;
+  const N = dots.length;
 
-  const basePlate = Math.floor(time / 26.0) % 4;
-  const accentPlate = (basePlate + 1) % 4;
-  const jewelPlate = (basePlate + 2) % 4;
+  // Relevo cromático por barrido continuo: la pequeña onda del ~1% recorre
+  // T -> e -> c -> t -> é y va pintando cada letra del siguiente color a su paso.
+  const pos = time * 4.5;
+  const halfWindow = 4.0;
 
-  const roamCursor = (time * 1.45) % dots.length;
-
-  for (let i = 0; i < dots.length; i++) {
+  for (let i = 0; i < N; i++) {
     const d = dots[i];
     const homeR = wp.row + d.dr;
     const homeC = wp.col + d.dc;
 
-    // Acento editorial 60/30/10: la tilde de la 'é' sostiene un contrapunto cromático
-    const isAcute = d.letterIndex === 4 && d.localR <= 1;
-    const restPlate = isAcute ? jewelPlate : basePlate;
+    const visitFloat = (pos - i) / N;
+    const m = Math.round(visitFloat);
+    const delta = pos - (i + m * N);
 
-    let distIdx = Math.abs(i - roamCursor);
-    distIdx = Math.min(distIdx, dots.length - distIdx);
+    const plateBefore = ((m % 4) + 4) % 4;
+    const plateAfter = (((m + 1) % 4) + 4) % 4;
 
-    if (distIdx > 3.5) {
-      ctx.depositHole(gridBytes, homeR, homeC, restPlate, 0.98);
+    if (delta <= -halfWindow) {
+      ctx.depositHole(gridBytes, homeR, homeC, plateBefore, 0.98);
       continue;
     }
 
-    const localPhase = (1.0 - distIdx / 3.5) * Math.PI;
-    const excursion = Math.sin(localPhase);
+    if (delta >= halfWindow) {
+      ctx.depositHole(gridBytes, homeR, homeC, plateAfter, 0.98);
+      continue;
+    }
 
-    const angle = i * 1.618 + time * 0.35;
-    const stepR = Math.round(Math.sin(angle)) * 3.2 * excursion;
-    const stepC = Math.round(Math.cos(angle)) * 3.8 * excursion;
+    const u = (delta + halfWindow) / (2.0 * halfWindow);
+    const excursion = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);
+
+    const angle = i * 2.39996 + m * 1.17;
+    const stepR = Math.sin(angle) * 3.0 * excursion;
+    const stepC = Math.cos(angle) * 3.4 * excursion;
 
     const rf = clamp(homeR + stepR, 1, ctx.rows - 2);
     const cf = clamp(homeC + stepC, 1, ctx.cols - 2);
 
-    const mixAccent = smoothstep(0.18, 0.52, excursion);
-    if (mixAccent < 0.98) {
-      ctx.depositHole(gridBytes, rf, cf, restPlate, (1.0 - mixAccent) * 0.97);
-    }
-    if (mixAccent > 0.02) {
-      ctx.depositHole(gridBytes, rf, cf, accentPlate, mixAccent * 0.97);
-    }
+    // Toma la nueva tinta justo al despegar, dejando la letra pintada al aterrizar
+    const activePlate = u < 0.28 ? plateBefore : plateAfter;
+    ctx.depositHole(gridBytes, rf, cf, activePlate, 0.97);
   }
 }
 
