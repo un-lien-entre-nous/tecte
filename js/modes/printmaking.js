@@ -159,22 +159,34 @@ export function mode04MonoprintStamp(ctx, gridBytes, time) {
   const dots = ctx.word.dots;
   const basePlate = k % 4;
 
-  // Sin colapsar nunca a 1 solo color: las 4 piezas constructivistas entran
-  // escalonadas formando el acorde policromo completo, respiran juntas y se
-  // retiran también escalonadas capa por capa como pruebas de grabado.
+  // Sin círculos de centro blanco y sin colapsar nunca a 1 solo color:
+  // las 4 piezas geométricas puras entran escalonadas formando Tecté en un
+  // acorde policromo limpio y alegre, y se retiran también capa por capa.
   for (let i = 0; i < dots.length; i++) {
     const d = dots[i];
     let stampGroup = 0;
-    if (d.letterIndex === 0 || d.letterIndex === 3) {
-      stampGroup = d.localR <= 3 && (d.localC === 0 || d.localC >= 3) ? 1 : 0;
+
+    if (d.letterIndex === 0) {
+      // T: barra superior limpia (grupo 1) sobre pilar vertical limpio (grupo 0)
+      stampGroup = d.localR === 1 ? 1 : 0;
+    } else if (d.letterIndex === 3) {
+      // t: aletas del travesaño (grupo 1) y tallo central (grupo 0)
+      stampGroup = d.localR === 3 && (d.localC === 0 || d.localC === 3) ? 1 : 0;
     } else if (
       d.localR <= 1 ||
       (d.localR >= 5 && d.localR <= 6 && d.localC >= 2)
     ) {
+      // tilde aguda '/' y travesaño diagonal veneciano de e / é (grupo 3)
       stampGroup = 3;
-    } else if (d.localR === 3 || d.localR === 8) {
+    } else if (
+      d.localR === 3 ||
+      d.localR === 8 ||
+      (d.localR === 7 && d.localC >= 4)
+    ) {
+      // remate superior y sonrisa inferior conectada con su rizo derecho (grupo 1)
       stampGroup = 1;
     } else {
+      // arco izquierdo de e, c, é (grupo 2)
       stampGroup = 2;
     }
 
@@ -188,28 +200,5 @@ export function mode04MonoprintStamp(ctx, gridBytes, time) {
     const c = wp.col + d.dc;
     const groupPlate = (basePlate + stampGroup) % 4;
     ctx.setExactHole(gridBytes, r, c, groupPlate, appear * 0.98);
-
-    // 3 remaches constructivistas asimétricos (1 en T, 1 en e, 1 en t) donde
-    // dos sellos se pisan intencionalmente revelando el anillo con centro blanco
-    const isRivet =
-      (d.letterIndex === 0 && d.localR === 1 && d.localC === 2) ||
-      (d.letterIndex === 1 && d.localR === 6 && d.localC === 2) ||
-      (d.letterIndex === 3 && d.localR === 3 && d.localC === 1);
-
-    if (isRivet) {
-      const secondOn = 0.03 + ((stampGroup + 1) % 4) * 0.095;
-      const rivetLife =
-        smoothstep(secondOn, secondOn + 0.09, f) *
-        (1.0 - smoothstep(0.72, 0.82, f));
-      if (rivetLife > 0.02) {
-        ctx.setExactHole(
-          gridBytes,
-          r,
-          c,
-          (groupPlate + 1) % 4,
-          rivetLife * 0.96
-        );
-      }
-    }
   }
 }

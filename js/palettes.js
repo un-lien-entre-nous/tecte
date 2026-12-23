@@ -1,89 +1,110 @@
 /**
- * Acordes colorimétricos de autor calibrados perceptualmente sobre papel blanco (#FFFFFF).
- * Cada acorde define:
- *   - 4 tintas planas con jerarquía tonal y riqueza mineral (cero saturación RGB cruda).
- *   - 6 colores exactos de intersección por par (Albers Interaction of Color) para los
- *     anillos con centro blanco (#FFFFFF): [0×1, 0×2, 0×3, 1×2, 1×3, 2×3].
+ * Acordes colorimétricos luminosos, frescos y llenos de vida sobre papel blanco (#FFFFFF).
+ * Inspirados en Bruno Munari, Paul Rand, Charles & Ray Eames y un Martens oxigenado:
+ * cero tintes secos o apagados — alta luminosidad, curiosidad, juego y calidez.
+ *
+ * Cada acorde incluye también 6 chispas cromáticas alegres para los cruces con
+ * centro blanco en los modos donde dos placas se atraviesan ([0×1, 0×2, 0×3, 1×2, 1×3, 2×3]).
  */
 export const COLOR_CHORDS = [
   {
-    id: 'martens',
-    label: 'Martens',
+    id: 'munari',
+    label: 'Munari',
     paper: [1.0, 1.0, 1.0],
-    dot: [0.928, 0.937, 0.949],
+    dot: [0.933, 0.941, 0.953],
     plates: [
-      [0.910, 0.200, 0.118], // 0: Cinabrio cálido       (#E8331E)
-      [0.122, 0.435, 0.898], // 1: Cobalto arquitectónico (#1F6FE5)
-      [0.851, 0.118, 0.416], // 2: Carmín editorial       (#D91E6A)
-      [0.051, 0.541, 0.373], // 3: Viridiano mineral      (#0D8A5F)
+      [1.000, 0.278, 0.149], // 0: Coral mandarina       (#FF4726)
+      [0.000, 0.616, 1.000], // 1: Azul piscina / cielo  (#009DFF)
+      [1.000, 0.180, 0.545], // 2: Rosa frambuesa        (#FF2E8B)
+      [0.000, 0.769, 0.420], // 3: Verde menta viva      (#00C46B)
     ],
     pairContrasts: [
-      [0.165, 0.094, 0.478], // 0×1 Cinabrio × Cobalto   -> Aubergine ultramar
-      [0.078, 0.196, 0.588], // 0×2 Cinabrio × Carmín    -> Ultramar frío
-      [0.106, 0.125, 0.361], // 0×3 Cinabrio × Viridiano -> Índigo noche
-      [0.910, 0.322, 0.071], // 1×2 Cobalto × Carmín     -> Naranja bermellón
-      [0.851, 0.106, 0.361], // 1×3 Cobalto × Viridiano  -> Rosa quirúrgico
-      [0.086, 0.235, 0.769], // 2×3 Carmín × Viridiano   -> Cobalto profundo
+      [0.357, 0.235, 1.000], // 0×1 -> Violeta iris alegre   (#5B3CFF)
+      [0.000, 0.455, 1.000], // 0×2 -> Cobalto chispa        (#0074FF)
+      [0.357, 0.235, 1.000], // 0×3 -> Violeta iris          (#5B3CFF)
+      [1.000, 0.541, 0.000], // 1×2 -> Mandarina sol         (#FF8A00)
+      [1.000, 0.180, 0.545], // 1×3 -> Rosa frambuesa        (#FF2E8B)
+      [0.075, 0.420, 1.000], // 2×3 -> Azul eléctrico feliz  (#136BFF)
     ],
   },
   {
-    id: 'wada',
-    label: 'Wada',
+    id: 'recreo',
+    label: 'Recreo',
     paper: [1.0, 1.0, 1.0],
-    dot: [0.932, 0.935, 0.941],
+    dot: [0.935, 0.942, 0.952],
     plates: [
-      [0.851, 0.255, 0.149], // 0: Terracota bermellón   (#D94126)
-      [0.114, 0.278, 0.541], // 1: Índigo añil           (#1D478A)
-      [0.839, 0.557, 0.086], // 2: Ocre dorado           (#D68E16)
-      [0.110, 0.439, 0.345], // 3: Salvia pino           (#1C7058)
+      [1.000, 0.231, 0.188], // 0: Rojo amapola          (#FF3B30)
+      [0.102, 0.459, 1.000], // 1: Azul feliz            (#1A75FF)
+      [1.000, 0.690, 0.000], // 2: Amarillo mango sol    (#FFB000)
+      [0.000, 0.749, 0.647], // 3: Turquesa menta        (#00BFA5)
     ],
     pairContrasts: [
-      [0.173, 0.110, 0.345], // 0×1 -> Ciruela tinta
-      [0.114, 0.278, 0.541], // 0×2 -> Añil profundo
-      [0.165, 0.133, 0.306], // 0×3 -> Pizarra noche
-      [0.851, 0.255, 0.149], // 1×2 -> Terracota vivo
-      [0.831, 0.329, 0.173], // 1×3 -> Ladrillo cálido
-      [0.114, 0.278, 0.541], // 2×3 -> Añil contraste
+      [0.400, 0.235, 0.960], // 0×1 -> Ultravioleta vivo
+      [0.102, 0.459, 1.000], // 0×2 -> Azul feliz
+      [0.400, 0.235, 0.960], // 0×3 -> Ultravioleta vivo
+      [1.000, 0.200, 0.520], // 1×2 -> Rosa chicle
+      [1.000, 0.333, 0.125], // 1×3 -> Mandarina coral
+      [0.102, 0.459, 1.000], // 2×3 -> Azul feliz
     ],
   },
   {
-    id: '1409',
-    label: '1409',
+    id: 'sorbete',
+    label: 'Sorbete',
     paper: [1.0, 1.0, 1.0],
-    dot: [0.922, 0.941, 0.969],
+    dot: [0.933, 0.940, 0.955],
     plates: [
-      [0.286, 0.608, 1.000], // 0: Cobalto Tecté 1409    (#499BFF)
-      [0.878, 0.141, 0.459], // 1: Rosa señal 1409       (#E02475)
-      [0.043, 0.310, 0.745], // 2: Ultramar estructural  (#0B4FBE)
-      [0.094, 0.173, 0.310], // 3: Pizarra tinta         (#182C4F)
+      [0.439, 0.278, 1.000], // 0: Lila ultravioleta     (#7047FF)
+      [1.000, 0.353, 0.212], // 1: Coral melocotón vivo  (#FF5A36)
+      [0.000, 0.722, 0.941], // 2: Aqua brillante        (#00B8F0)
+      [0.031, 0.788, 0.322], // 3: Lima esmeralda        (#08C952)
     ],
     pairContrasts: [
-      [0.071, 0.165, 0.541], // 0×1 -> Ultramar profundo
-      [0.878, 0.141, 0.459], // 0×2 -> Rosa señal
-      [0.878, 0.141, 0.459], // 0×3 -> Rosa señal
-      [0.094, 0.173, 0.310], // 1×2 -> Pizarra tinta
-      [0.286, 0.608, 1.000], // 1×3 -> Cobalto cielo
-      [0.878, 0.141, 0.459], // 2×3 -> Rosa señal
+      [1.000, 0.161, 0.502], // 0×1 -> Rosa pop
+      [1.000, 0.353, 0.212], // 0×2 -> Coral vivo
+      [1.000, 0.161, 0.502], // 0×3 -> Rosa pop
+      [0.078, 0.388, 1.000], // 1×2 -> Azul eléctrico
+      [0.439, 0.278, 1.000], // 1×3 -> Lila ultravioleta
+      [1.000, 0.353, 0.212], // 2×3 -> Coral vivo
     ],
   },
   {
-    id: 'tanaka',
-    label: 'Tanaka',
+    id: 'martens-vivo',
+    label: 'Martens Vivo',
     paper: [1.0, 1.0, 1.0],
-    dot: [0.929, 0.935, 0.945],
+    dot: [0.932, 0.940, 0.952],
     plates: [
-      [0.875, 0.122, 0.176], // 0: Laca carmesí          (#DF1F2D)
-      [0.086, 0.220, 0.780], // 1: Ultramar puro         (#1638C7)
-      [0.000, 0.545, 0.580], // 2: Turquesa cerámico     (#008B94)
-      [0.463, 0.094, 0.384], // 3: Ciruela imperial      (#761862)
+      [1.000, 0.220, 0.125], // 0: Bermellón oxigenado   (#FF3820)
+      [0.118, 0.486, 1.000], // 1: Cobalto luminoso      (#1E7CFF)
+      [0.980, 0.133, 0.471], // 2: Rosa chispa           (#FA2278)
+      [0.020, 0.722, 0.439], // 3: Esmeralda fresco      (#05B870)
     ],
     pairContrasts: [
-      [0.149, 0.071, 0.424], // 0×1 -> Índigo imperial
-      [0.086, 0.220, 0.780], // 0×2 -> Ultramar puro
-      [0.000, 0.545, 0.580], // 0×3 -> Turquesa vivo
-      [0.875, 0.122, 0.176], // 1×2 -> Laca carmesí
-      [0.000, 0.545, 0.580], // 1×3 -> Turquesa vivo
-      [0.875, 0.122, 0.176], // 2×3 -> Laca carmesí
+      [0.330, 0.220, 1.000], // 0×1 -> Iris eléctrico
+      [0.043, 0.361, 1.000], // 0×2 -> Cobalto vivo
+      [0.330, 0.220, 1.000], // 0×3 -> Iris eléctrico
+      [1.000, 0.482, 0.000], // 1×2 -> Mandarina viva
+      [0.980, 0.133, 0.471], // 1×3 -> Rosa chispa
+      [0.043, 0.361, 1.000], // 2×3 -> Cobalto vivo
+    ],
+  },
+  {
+    id: '1409-fresco',
+    label: '1409 Vivo',
+    paper: [1.0, 1.0, 1.0],
+    dot: [0.925, 0.943, 0.969],
+    plates: [
+      [0.239, 0.580, 1.000], // 0: Cobalto cielo 1409    (#3D94FF)
+      [0.961, 0.133, 0.490], // 1: Rosa chispa 1409      (#F5227D)
+      [0.000, 0.761, 0.820], // 2: Aqua fizz             (#00C2D1)
+      [0.322, 0.282, 1.000], // 3: Índigo vivo           (#5248FF)
+    ],
+    pairContrasts: [
+      [1.000, 0.427, 0.102], // 0×1 -> Mandarina chispa
+      [0.961, 0.133, 0.490], // 0×2 -> Rosa chispa
+      [0.961, 0.133, 0.490], // 0×3 -> Rosa chispa
+      [0.094, 0.337, 1.000], // 1×2 -> Azul vivo
+      [0.000, 0.761, 0.471], // 1×3 -> Menta viva
+      [0.961, 0.133, 0.490], // 2×3 -> Rosa chispa
     ],
   },
 ];
@@ -92,6 +113,6 @@ export function toCssRgb(vec3) {
   return `rgb(${Math.round(vec3[0] * 255)}, ${Math.round(vec3[1] * 255)}, ${Math.round(vec3[2] * 255)})`;
 }
 
-export function sampleInks(chordId = 'martens') {
+export function sampleInks(chordId = 'munari') {
   return COLOR_CHORDS.find((c) => c.id === chordId) ?? COLOR_CHORDS[0];
 }
