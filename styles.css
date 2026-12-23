@@ -1,0 +1,232 @@
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: #ffffff;
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  user-select: none;
+  -webkit-user-select: none;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, Monaco, Consolas, monospace;
+}
+
+.stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  display: grid;
+  place-items: center;
+  cursor: default;
+}
+
+#poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+.explorer {
+  position: fixed;
+  top: 14px;
+  right: 14px;
+  z-index: 20;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.explorer-bar {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #111111;
+  border-radius: 999px;
+  padding: 2px;
+}
+
+.nav-step,
+.catalog-toggle {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #111111;
+  font: inherit;
+  font-size: 12px;
+  cursor: pointer;
+  border-radius: 999px;
+  transition: background-color 140ms ease-out, color 140ms ease-out,
+    transform 120ms ease-out;
+}
+
+.nav-step {
+  width: 30px;
+  height: 28px;
+  display: inline-grid;
+  place-items: center;
+  font-weight: 700;
+}
+
+.catalog-toggle {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 28px;
+  padding: 0 11px;
+  font-weight: 600;
+}
+
+.mode-code {
+  display: inline-block;
+  padding: 1px 6px;
+  border-radius: 999px;
+  background: #111111;
+  color: #ffffff;
+  font-size: 10.5px;
+  font-weight: 700;
+}
+
+.chevron {
+  font-size: 11px;
+  opacity: 0.65;
+  transition: transform 160ms ease-out;
+}
+
+.catalog-toggle[aria-expanded='true'] .chevron {
+  transform: rotate(180deg);
+}
+
+.nav-step:active,
+.catalog-toggle:active,
+.catalog-item:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-step:hover,
+  .catalog-toggle:hover {
+    background: #f2f4f7;
+  }
+}
+
+.catalog-drawer {
+  width: min(560px, calc(100vw - 28px));
+  max-height: min(74dvh, 520px);
+  overflow-y: auto;
+  background: rgba(255, 255, 255, 0.97);
+  border: 1.5px solid #111111;
+  border-radius: 14px;
+  padding: 12px;
+}
+
+.catalog-drawer[hidden] {
+  display: none;
+}
+
+.catalog-group + .catalog-group {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px solid #eceff3;
+}
+
+.catalog-group-title {
+  font-size: 10px;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #666666;
+  margin-bottom: 6px;
+  padding-left: 4px;
+}
+
+.catalog-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+  gap: 5px;
+}
+
+.catalog-item {
+  appearance: none;
+  border: 1px solid #e3e7ed;
+  background: #ffffff;
+  color: #111111;
+  font: inherit;
+  font-size: 11px;
+  text-align: left;
+  padding: 6px 8px;
+  border-radius: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  transition: background-color 130ms ease-out, border-color 130ms ease-out,
+    transform 110ms ease-out;
+}
+
+.catalog-item-code {
+  font-size: 10px;
+  font-weight: 700;
+  color: #666666;
+  flex-shrink: 0;
+}
+
+.catalog-item.is-active {
+  background: #111111;
+  border-color: #111111;
+  color: #ffffff;
+}
+
+.catalog-item.is-active .catalog-item-code {
+  color: #a8b3c2;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .catalog-item:not(.is-active):hover {
+    background: #f5f7fa;
+    border-color: #111111;
+  }
+}
+
+@media (max-width: 520px) {
+  .explorer {
+    top: 10px;
+    right: 10px;
+    left: 10px;
+    align-items: stretch;
+  }
+
+  .explorer-bar {
+    justify-content: space-between;
+  }
+
+  .catalog-toggle {
+    flex: 1;
+    justify-content: center;
+  }
+
+  .catalog-drawer {
+    width: 100%;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

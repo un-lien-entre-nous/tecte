@@ -1,0 +1,160 @@
+import { MODE_CATALOG, WordChoreographer } from './choreography.js';
+import { sampleInks } from './palettes.js';
+import { PosterRenderer } from './renderer.js';
+
+const canvas = document.getElementById('poster');
+const explorer = document.getElementById('explorer');
+const prevBtn = document.getElementById('prev-mode');
+const nextBtn = document.getElementById('next-mode');
+const toggleBtn = document.getElementById('catalog-toggle');
+const drawer = document.getElementById('catalog-drawer');
+const activeCodeEl = document.getElementById('active-code');
+const activeTitleEl = document.getElementById('active-title');
+
+const choreographer = new WordChoreographer();
+const renderer = new PosterRenderer(canvas, choreographer);
+
+let elapsed = 0;
+let lastFrame = performance.now();
+let rafId = 0;
+
+const itemButtons = new Map();
+
+function buildCatalogUI() {
+  const groups = new Map();
+  for (const m of MODE_CATALOG) {
+    if (!groups.has(m.group)) groups.set(m.group, []);
+    groups.get(m.group).push(m);
+  }
+
+  const frag = document.createDocumentFragment();
+  for (const [groupName, modes] of groups.entries()) {
+    const section = document.createElement('div');
+    section.className = 'catalog-group';
+
+    const heading = document.createElement('div');
+    heading.className = 'catalog-group-title';
+    heading.textContent = groupName;
+    section.appendChild(heading);
+
+    const grid = document.createElement('div');
+    grid.className = 'catalog-grid';
+
+    for (const m of modes) {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'catalog-item';
+      btn.dataset.id = String(m.id);
+
+      const codeSpan = document.createElement('span');
+      codeSpan.className = 'catalog-item-code';
+      codeSpan.textContent = m.code;
+
+      const titleSpan = document.createElement('span');
+      titleSpan.textContent = m.title;
+
+      btn.appendChild(codeSpan);
+      btn.appendChild(titleSpan);
+      btn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        selectMode(m.id);
+        setDrawerOpen(false);
+      });
+
+      itemButtons.set(m.id, btn);
+      grid.appendChild(btn);
+    }
+
+    section.appendChild(grid);
+    frag.appendChild(section);
+  }
+
+  drawer.appendChild(frag);
+}
+
+function setDrawerOpen(open) {
+  drawer.hidden = !open;
+  toggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+
+function selectMode(id) {
+  const total = MODE_CATALOG.length;
+  const wrappedId = ((id % total) + total) % total;
+  choreographer.setMode(wrappedId);
+
+  const meta = choreographer.getCurrentModeMeta();
+  activeCodeEl.textContent = meta.code;
+  activeTitleEl.textContent = meta.title;
+
+  for (const [mId, btn] of itemButtons.entries()) {
+    btn.classList.toggle('is-active', mId === meta.id);
+  }
+
+  drawFrame();
+}
+
+prevBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  selectMode(choreographer.modeId - 1);
+});
+
+nextBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  selectMode(choreographer.modeId + 1);
+});
+
+toggleBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  setDrawerOpen(drawer.hidden);
+});
+
+window.addEventListener('click', (e) => {
+  if (!drawer.hidden && !explorer.contains(e.target)) {
+    setDrawerOpen(false);
+  }
+});
+
+window.addEventListener('keydown', (event) => {
+  if (event.key === 'ArrowRight') {
+    event.preventDefault();
+    selectMode(choreographer.modeId + 1);
+  } else if (event.key === 'ArrowLeft') {
+    event.preventDefault();
+    selectMode(choreographer.modeId - 1);
+  } else if (event.key === 'Escape' && !drawer.hidden) {
+    setDrawerOpen(false);
+  }
+});
+
+function updateSize() {
+  renderer.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio);
+  drawFrame();
+}
+
+function drawFrame() {
+  const inks = sampleInks(elapsed);
+  renderer.render(inks, elapsed);
+}
+
+function tick(now) {
+  const dt = Math.min(0.05, (now - lastFrame) / 1000);
+  lastFrame = now;
+
+  elapsed += dt;
+  choreographer.step(dt);
+
+  drawFrame();
+  rafId = requestAnimationFrame(tick);
+}
+
+window.addEventListener('resize', updateSize, { passive: true });
+
+buildCatalogUI();
+selectMode(1);
+updateSize();
+lastFrame = performance.now();
+rafId = requestAnimationFrame(tick);
+
+window.addEventListener('beforeunload', () => {
+  cancelAnimationFrame(rafId);
+});

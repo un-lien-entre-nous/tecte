@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Tecté</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="stage" aria-label="Portada modular animada de Tecté">
+      <canvas id="poster" aria-hidden="true"></canvas>
+      <h1 class="sr-only">Tecté</h1>
+
+      <div class="explorer" id="explorer">
+        <div class="explorer-bar" role="toolbar" aria-label="Selector de estudio de movimiento">
+          <button
+            type="button"
+            class="nav-step"
+            id="prev-mode"
+            aria-label="Concepto anterior"
+            title="Anterior (←)"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="catalog-toggle"
+            id="catalog-toggle"
+            aria-expanded="false"
+            aria-controls="catalog-drawer"
+          >
+            <span class="mode-code" id="active-code">01</span>
+            <span class="mode-title" id="active-title">Descalce CMYK</span>
+            <span class="chevron" aria-hidden="true">▾</span>
+          </button>
+          <button
+            type="button"
+            class="nav-step"
+            id="next-mode"
+            aria-label="Siguiente concepto"
+            title="Siguiente (→)"
+          >
+            →
+          </button>
+        </div>
+
+        <div
+          class="catalog-drawer"
+          id="catalog-drawer"
+          role="region"
+          aria-label="Catálogo de 25 movimientos"
+          hidden
+        ></div>
+      </div>
+    </main>
+
+    <script type="module" src="js/main.js"></script>
+  </body>
+</html>
