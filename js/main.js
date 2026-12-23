@@ -13,6 +13,7 @@ const activeTitleEl = document.getElementById('active-title');
 
 const chordPillBtn = document.getElementById('chord-pill');
 const chordLabelEl = document.getElementById('chord-label');
+const skewToggleBtn = document.getElementById('skew-toggle');
 const swatchEls = Array.from(document.querySelectorAll('#chord-swatches .swatch'));
 
 const choreographer = new WordChoreographer();
@@ -22,6 +23,25 @@ let elapsed = 0;
 let lastFrame = performance.now();
 let rafId = 0;
 let chordIndex = 0;
+let isItalic = true;
+
+function applySkew(italic) {
+  isItalic = italic;
+  renderer.setSkew(isItalic ? 0.24 : 0.0);
+  if (skewToggleBtn) {
+    skewToggleBtn.classList.toggle('is-italic', isItalic);
+    skewToggleBtn.setAttribute('aria-pressed', isItalic ? 'true' : 'false');
+    skewToggleBtn.textContent = isItalic ? 'Cursiva' : 'Recta';
+  }
+  drawFrame();
+}
+
+if (skewToggleBtn) {
+  skewToggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    applySkew(!isItalic);
+  });
+}
 
 const itemButtons = new Map();
 
@@ -171,6 +191,7 @@ window.addEventListener('resize', updateSize, { passive: true });
 
 buildCatalogUI();
 applyChord(0);
+applySkew(true);
 selectMode(10); // Inicia en 10 · Desorden 1% (Molnár) con relevo cromático por barrido
 updateSize();
 lastFrame = performance.now();

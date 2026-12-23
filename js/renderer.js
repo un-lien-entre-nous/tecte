@@ -21,6 +21,7 @@ uniform vec3 u_plate2;
 uniform vec3 u_plate3;
 // 6 colores de contraste exactos por par: [0x1, 0x2, 0x3, 1x2, 1x3, 2x3]
 uniform vec3 u_pairContrasts[6];
+uniform float u_skew;         // Inclinación cursiva óptica (0.0 = recta, ~0.24 = cursiva)
 
 out vec4 outColor;
 
@@ -83,18 +84,22 @@ void main() {
 
   vec3 paperDotted = mix(u_paper, u_dot, dotMask);
 
+  // Coordenada inclinada para la tinta (mantiene la trama de fondo ortogonal)
+  float midY = float(u_gridDims.y) * 0.5;
+  vec2 sg = vec2(g.x - (midY - g.y) * u_skew, g.y);
+
   if (
-    g.x < -1.5 ||
-    g.y < -1.5 ||
-    g.x > float(u_gridDims.x) + 1.5 ||
-    g.y > float(u_gridDims.y) + 1.5
+    sg.x < -1.5 ||
+    sg.y < -1.5 ||
+    sg.x > float(u_gridDims.x) + 1.5 ||
+    sg.y > float(u_gridDims.y) + 1.5
   ) {
     outColor = vec4(paperDotted, 1.0);
     return;
   }
 
   // 2. Evaluación SDF independiente por placa + detección exacta del par en cruce
-  ivec2 base = ivec2(floor(g));
+  ivec2 base = ivec2(floor(sg));
   vec4 minD = vec4(10.0);
   float minDOverlap = 10.0;
   int overlapPairIdx = 0;
@@ -116,7 +121,7 @@ void main() {
       vec2 a = vec2(float(c) + 0.5, float(r) + 0.5);
 
       if (any(greaterThan(w, vec4(0.02)))) {
-        float distC = length(g - a);
+        float distC = length(sg - a);
         for (int ch = 0; ch < 4; ch++) {
           if (w[ch] > 0.02) {
             minD[ch] = smin(minD[ch], distC - R_DOT * w[ch], K_SMIN * w[ch]);
@@ -138,7 +143,7 @@ void main() {
       if (c + 1 < u_gridDims.x) {
         vec4 bR = bridgeFactor(min(w, fetchCell(r, c + 1)));
         if (any(greaterThan(bR, vec4(0.01)))) {
-          float dSeg = segDist(g, a, a + vec2(1.0, 0.0));
+          float dSeg = segDist(sg, a, a + vec2(1.0, 0.0));
           for (int ch = 0; ch < 4; ch++) {
             if (bR[ch] > 0.01) {
               minD[ch] = smin(minD[ch], dSeg - R_ORTH * bR[ch], K_SMIN);
@@ -150,7 +155,7 @@ void main() {
       if (r + 1 < u_gridDims.y) {
         vec4 bD = bridgeFactor(min(w, fetchCell(r + 1, c)));
         if (any(greaterThan(bD, vec4(0.01)))) {
-          float dSeg = segDist(g, a, a + vec2(0.0, 1.0));
+          float dSeg = segDist(sg, a, a + vec2(0.0, 1.0));
           for (int ch = 0; ch < 4; ch++) {
             if (bD[ch] > 0.01) {
               minD[ch] = smin(minD[ch], dSeg - R_ORTH * bD[ch], K_SMIN);
@@ -164,7 +169,7 @@ void main() {
           clamp(1.0 - max(fetchCell(r, c + 1), fetchCell(r + 1, c)), 0.0, 1.0);
         vec4 bDR = bridgeFactor(rawDR);
         if (any(greaterThan(bDR, vec4(0.01)))) {
-          float dSeg = segDist(g, a, a + vec2(1.0, 1.0));
+          float dSeg = segDist(sg, a, a + vec2(1.0, 1.0));
           for (int ch = 0; ch < 4; ch++) {
             if (bDR[ch] > 0.01) {
               minD[ch] = smin(minD[ch], dSeg - R_DIAG * bDR[ch], K_SMIN);
@@ -178,7 +183,7 @@ void main() {
           clamp(1.0 - max(fetchCell(r, c - 1), fetchCell(r + 1, c)), 0.0, 1.0);
         vec4 bDL = bridgeFactor(rawDL);
         if (any(greaterThan(bDL, vec4(0.01)))) {
-          float dSeg = segDist(g, a, a + vec2(-1.0, 1.0));
+          float dSeg = segDist(sg, a, a + vec2(-1.0, 1.0));
           for (int ch = 0; ch < 4; ch++) {
             if (bDL[ch] > 0.01) {
               minD[ch] = smin(minD[ch], dSeg - R_DIAG * bDL[ch], K_SMIN);
@@ -312,7 +317,13 @@ export class PosterRenderer {
       pairContrasts: Array.from({ length: 6 }, (_, idx) =>
         gl.getUniformLocation(prog, `u_pairContrasts[${idx}]`)
       ),
+      skew: gl.getUniformLocation(prog, 'u_skew'),
     };
+    this.skew = 0.0;
+  }
+
+  setSkew(skew) {
+    this.skew = skew;
   }
 
   allocateGridTexture() {
@@ -415,6 +426,7 @@ export class PosterRenderer {
     for (let i = 0; i < 6; i++) {
       gl.uniform3fv(u.pairContrasts[i], inks.pairContrasts[i]);
     }
+    gl.uniform1f(u.skew, this.skew || 0.0);
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }
