@@ -29,16 +29,27 @@ export function mode21JacquardLoom(ctx, gridBytes, time) {
     }
 
     const baseP = lf < 0.85 ? wp.plate : (wp.plate + 1) % 4;
-    const locked = Math.abs(offset) < 0.08;
-    const plate = locked ? baseP : (baseP + (isWarp ? 0 : 1)) % 4;
+    const weftP = (baseP + 1) % 4;
+    const isAccentDetail =
+      (d.letterIndex === 4 && d.localR <= 1) ||
+      (d.letterIndex === 3 && d.localR === 3 && (d.localC === 0 || d.localC === 3));
 
     if (isWarp) {
       const rfUnwrapped = targetR + offset * ctx.rows;
-      ctx.depositVerticalWrapHole(gridBytes, rfUnwrapped, targetC, plate, 0.96);
+      ctx.depositVerticalWrapHole(gridBytes, rfUnwrapped, targetC, baseP, 0.96);
     } else {
       const cfRaw = targetC + offset * ctx.cols;
       const cf = ((cfRaw % ctx.cols) + ctx.cols) % ctx.cols;
-      ctx.depositHole(gridBytes, targetR, cf, plate, 0.96);
+      // Transición sedosa sin salto brusco de 1 frame, conservando contrapunto en la tilde y travesaño
+      const lockMix = isAccentDetail
+        ? 0.0
+        : 1.0 - smoothstep(0.015, 0.14, Math.abs(offset));
+      if (lockMix < 0.98) {
+        ctx.depositHole(gridBytes, targetR, cf, weftP, (1.0 - lockMix) * 0.96);
+      }
+      if (lockMix > 0.02) {
+        ctx.depositHole(gridBytes, targetR, cf, baseP, lockMix * 0.96);
+      }
     }
   }
 }
@@ -72,9 +83,19 @@ export function mode22AbacusRails(ctx, gridBytes, time) {
 
     const rf = wp.row + d.dr;
     const cf = clamp(restC + (targetC - restC) * u, 1, ctx.cols - 2);
-    const plate = u > 0.82 ? mainPlate : slot.goRight ? rightBeadPlate : mainPlate;
+    const isAcute = d.letterIndex === 4 && d.localR <= 1;
 
-    ctx.depositHole(gridBytes, rf, cf, plate, 0.97);
+    if (!slot.goRight) {
+      ctx.depositHole(gridBytes, rf, cf, mainPlate, 0.97);
+    } else {
+      const blendMain = isAcute ? 0.0 : smoothstep(0.74, 0.94, u);
+      if (blendMain < 0.98) {
+        ctx.depositHole(gridBytes, rf, cf, rightBeadPlate, (1.0 - blendMain) * 0.97);
+      }
+      if (blendMain > 0.02) {
+        ctx.depositHole(gridBytes, rf, cf, mainPlate, blendMain * 0.97);
+      }
+    }
   }
 }
 

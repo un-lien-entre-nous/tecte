@@ -46,6 +46,43 @@ body {
   gap: 8px;
 }
 
+.explorer-top {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.chord-pill {
+  appearance: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  height: 35px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #111111;
+  border-radius: 999px;
+  color: #111111;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms ease-out, transform 120ms ease-out;
+}
+
+.chord-swatches {
+  display: inline-flex;
+  align-items: center;
+  gap: 3px;
+}
+
+.swatch {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
 .explorer-bar {
   display: inline-flex;
   align-items: center;
@@ -108,13 +145,15 @@ body {
 
 .nav-step:active,
 .catalog-toggle:active,
+.chord-pill:active,
 .catalog-item:active {
   transform: scale(0.97);
 }
 
 @media (hover: hover) and (pointer: fine) {
   .nav-step:hover,
-  .catalog-toggle:hover {
+  .catalog-toggle:hover,
+  .chord-pill:hover {
     background: #f2f4f7;
   }
 }
@@ -197,7 +236,7 @@ body {
   }
 }
 
-@media (max-width: 520px) {
+@media (max-width: 560px) {
   .explorer {
     top: 10px;
     right: 10px;
@@ -205,7 +244,12 @@ body {
     align-items: stretch;
   }
 
+  .explorer-top {
+    justify-content: space-between;
+  }
+
   .explorer-bar {
+    flex: 1;
     justify-content: space-between;
   }
 

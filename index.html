@@ -16,36 +16,58 @@
       <h1 class="sr-only">Tecté</h1>
 
       <div class="explorer" id="explorer">
-        <div class="explorer-bar" role="toolbar" aria-label="Selector de estudio de movimiento">
+        <div class="explorer-top">
           <button
             type="button"
-            class="nav-step"
-            id="prev-mode"
-            aria-label="Concepto anterior"
-            title="Anterior (←)"
+            class="chord-pill"
+            id="chord-pill"
+            title="Cambiar acorde colorimétrico"
+            aria-label="Cambiar acorde colorimétrico"
           >
-            ←
+            <span class="chord-swatches" id="chord-swatches" aria-hidden="true">
+              <span class="swatch"></span>
+              <span class="swatch"></span>
+              <span class="swatch"></span>
+              <span class="swatch"></span>
+            </span>
+            <span class="chord-label" id="chord-label">Martens</span>
           </button>
-          <button
-            type="button"
-            class="catalog-toggle"
-            id="catalog-toggle"
-            aria-expanded="false"
-            aria-controls="catalog-drawer"
+
+          <div
+            class="explorer-bar"
+            role="toolbar"
+            aria-label="Selector de estudio de movimiento"
           >
-            <span class="mode-code" id="active-code">01</span>
-            <span class="mode-title" id="active-title">Descalce CMYK</span>
-            <span class="chevron" aria-hidden="true">▾</span>
-          </button>
-          <button
-            type="button"
-            class="nav-step"
-            id="next-mode"
-            aria-label="Siguiente concepto"
-            title="Siguiente (→)"
-          >
-            →
-          </button>
+            <button
+              type="button"
+              class="nav-step"
+              id="prev-mode"
+              aria-label="Concepto anterior"
+              title="Anterior (←)"
+            >
+              ←
+            </button>
+            <button
+              type="button"
+              class="catalog-toggle"
+              id="catalog-toggle"
+              aria-expanded="false"
+              aria-controls="catalog-drawer"
+            >
+              <span class="mode-code" id="active-code">04</span>
+              <span class="mode-title" id="active-title">Sello Monoprint</span>
+              <span class="chevron" aria-hidden="true">▾</span>
+            </button>
+            <button
+              type="button"
+              class="nav-step"
+              id="next-mode"
+              aria-label="Siguiente concepto"
+              title="Siguiente (→)"
+            >
+              →
+            </button>
+          </div>
         </div>
 
         <div

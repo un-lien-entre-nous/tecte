@@ -64,8 +64,9 @@ export function mode10MolnarOnePercent(ctx, gridBytes, time) {
   const wp = ctx.getCenteredWaypoint(0);
   const dots = ctx.word.dots;
 
-  const basePlate = Math.floor(time / 28.0) % 4;
+  const basePlate = Math.floor(time / 26.0) % 4;
   const accentPlate = (basePlate + 1) % 4;
+  const jewelPlate = (basePlate + 2) % 4;
 
   const roamCursor = (time * 1.45) % dots.length;
 
@@ -74,11 +75,15 @@ export function mode10MolnarOnePercent(ctx, gridBytes, time) {
     const homeR = wp.row + d.dr;
     const homeC = wp.col + d.dc;
 
+    // Acento editorial 60/30/10: la tilde de la 'é' sostiene un contrapunto cromático
+    const isAcute = d.letterIndex === 4 && d.localR <= 1;
+    const restPlate = isAcute ? jewelPlate : basePlate;
+
     let distIdx = Math.abs(i - roamCursor);
     distIdx = Math.min(distIdx, dots.length - distIdx);
 
     if (distIdx > 3.5) {
-      ctx.depositHole(gridBytes, homeR, homeC, basePlate, 0.98);
+      ctx.depositHole(gridBytes, homeR, homeC, restPlate, 0.98);
       continue;
     }
 
@@ -91,9 +96,14 @@ export function mode10MolnarOnePercent(ctx, gridBytes, time) {
 
     const rf = clamp(homeR + stepR, 1, ctx.rows - 2);
     const cf = clamp(homeC + stepC, 1, ctx.cols - 2);
-    const plate = excursion > 0.35 ? accentPlate : basePlate;
 
-    ctx.depositHole(gridBytes, rf, cf, plate, 0.97);
+    const mixAccent = smoothstep(0.18, 0.52, excursion);
+    if (mixAccent < 0.98) {
+      ctx.depositHole(gridBytes, rf, cf, restPlate, (1.0 - mixAccent) * 0.97);
+    }
+    if (mixAccent > 0.02) {
+      ctx.depositHole(gridBytes, rf, cf, accentPlate, mixAccent * 0.97);
+    }
   }
 }
 

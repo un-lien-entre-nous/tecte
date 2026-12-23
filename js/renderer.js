@@ -9,9 +9,9 @@ const FRAG_SRC = `#version 300 es
 precision highp float;
 
 uniform vec2 u_resolution;
-uniform vec3 u_gridFrame;   // offsetX, offsetY, cellSizePx (en píxeles físicos)
-uniform ivec2 u_gridDims;   // cols, rows
-uniform sampler2D u_grid;   // RGBA = pesos de las 4 placas de tinta 100% planas
+uniform vec3 u_gridFrame;     // offsetX, offsetY, cellSizePx (en píxeles físicos)
+uniform ivec2 u_gridDims;     // cols, rows
+uniform sampler2D u_grid;     // RGBA = pesos de las 4 placas de tinta 100% planas
 
 uniform vec3 u_paper;
 uniform vec3 u_dot;
@@ -19,7 +19,8 @@ uniform vec3 u_plate0;
 uniform vec3 u_plate1;
 uniform vec3 u_plate2;
 uniform vec3 u_plate3;
-uniform vec3 u_overlapContrast;
+// 6 colores de contraste exactos por par: [0x1, 0x2, 0x3, 1x2, 1x3, 2x3]
+uniform vec3 u_pairContrasts[6];
 
 out vec4 outColor;
 
@@ -46,12 +47,35 @@ vec4 bridgeFactor(vec4 wPair) {
   return smoothstep(vec4(0.42), vec4(0.82), wPair);
 }
 
+/**
+ * Encuentra cuál de los 6 pares de placas (0..5) tiene la mayor intersección
+ * real en este hueco y devuelve su fuerza de solapamiento.
+ */
+void findDominantPair(vec4 w, out float bestOv, out int bestPairIdx) {
+  float pairs[6] = float[6](
+    min(w.r, w.g), // 0: 0×1
+    min(w.r, w.b), // 1: 0×2
+    min(w.r, w.a), // 2: 0×3
+    min(w.g, w.b), // 3: 1×2
+    min(w.g, w.a), // 4: 1×3
+    min(w.b, w.a)  // 5: 2×3
+  );
+  bestOv = 0.0;
+  bestPairIdx = 0;
+  for (int i = 0; i < 6; i++) {
+    if (pairs[i] > bestOv) {
+      bestOv = pairs[i];
+      bestPairIdx = i;
+    }
+  }
+}
+
 void main() {
   vec2 fragPx = vec2(gl_FragCoord.x, u_resolution.y - gl_FragCoord.y);
   float cellPx = u_gridFrame.z;
   vec2 g = (fragPx - u_gridFrame.xy) / cellPx;
 
-  // 1. Trama halftone plana a pantalla completa
+  // 1. Trama halftone plana y traslúcida a pantalla completa
   vec2 cellFract = fract(g) - 0.5;
   float dDot = length(cellFract);
   float aa = max(0.018, 0.9 / cellPx);
@@ -69,12 +93,11 @@ void main() {
     return;
   }
 
-  // 2. Evaluación SDF independiente para cada una de las 4 placas planas
-  // más el SDF circular exacto de los huecos donde coinciden 2 placas distintas
+  // 2. Evaluación SDF independiente por placa + detección exacta del par en cruce
   ivec2 base = ivec2(floor(g));
   vec4 minD = vec4(10.0);
   float minDOverlap = 10.0;
-  float overlapHasCyan = 0.0;
+  int overlapPairIdx = 0;
 
   const float R_DOT = 0.565;
   const float R_ORTH = 0.505;
@@ -100,16 +123,14 @@ void main() {
           }
         }
 
-        // Segundo mayor valor de las 4 placas: > 0 solo si dos tintas distintas
-        // coinciden realmente en este mismo hueco
-        float pairA = max(min(w.r, w.g), min(w.b, w.a));
-        float pairB = min(max(w.r, w.g), max(w.b, w.a));
-        float wOv = max(pairA, pairB);
+        float wOv = 0.0;
+        int pIdx = 0;
+        findDominantPair(w, wOv, pIdx);
         if (wOv > 0.28) {
           float dOv = distC - R_DOT * min(1.0, wOv * 1.15);
           if (dOv < minDOverlap) {
             minDOverlap = dOv;
-            overlapHasCyan = step(0.25, w.b);
+            overlapPairIdx = pIdx;
           }
         }
       }
@@ -176,7 +197,7 @@ void main() {
     return;
   }
 
-  // 3. Tintas 100% planas (cero degradados) para cada placa
+  // 3. Tintas planas calibradas por placa
   vec3 col = paperDotted;
   vec3 plates[4] = vec3[4](u_plate0, u_plate1, u_plate2, u_plate3);
 
@@ -187,11 +208,10 @@ void main() {
     }
   }
 
-  // 4. Intersección real en un mismo hueco entre dos placas distintas: círculo
-  // perfecto en color plano contrastante con centro blanco puro (#FFFFFF)
+  // 4. Anillo de intersección específico para el par exacto de placas en cruce
   float maskOverlap = clamp(0.5 - minDOverlap / (2.0 * aa), 0.0, 1.0);
   if (maskOverlap > 0.001) {
-    vec3 contrastFlat = overlapHasCyan > 0.5 ? u_plate0 : u_overlapContrast;
+    vec3 contrastFlat = u_pairContrasts[overlapPairIdx];
     float whiteCore = smoothstep(0.30 - aa, 0.30 + aa, -minDOverlap);
     vec3 martensDot = mix(contrastFlat, vec3(1.0), whiteCore);
     col = mix(col, martensDot, maskOverlap);
@@ -289,7 +309,9 @@ export class PosterRenderer {
       plate1: gl.getUniformLocation(prog, 'u_plate1'),
       plate2: gl.getUniformLocation(prog, 'u_plate2'),
       plate3: gl.getUniformLocation(prog, 'u_plate3'),
-      overlapContrast: gl.getUniformLocation(prog, 'u_overlapContrast'),
+      pairContrasts: Array.from({ length: 6 }, (_, idx) =>
+        gl.getUniformLocation(prog, `u_pairContrasts[${idx}]`)
+      ),
     };
   }
 
@@ -389,7 +411,10 @@ export class PosterRenderer {
     gl.uniform3fv(u.plate1, inks.plates[1]);
     gl.uniform3fv(u.plate2, inks.plates[2]);
     gl.uniform3fv(u.plate3, inks.plates[3]);
-    gl.uniform3fv(u.overlapContrast, inks.overlapContrast);
+
+    for (let i = 0; i < 6; i++) {
+      gl.uniform3fv(u.pairContrasts[i], inks.pairContrasts[i]);
+    }
 
     gl.drawArrays(gl.TRIANGLES, 0, 6);
   }

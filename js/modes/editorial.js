@@ -121,9 +121,20 @@ export function mode15MarginSilence(ctx, gridBytes, time) {
     const cf = marginC + (wp.col + d.dc - marginC) * easeInOutSine(magnet);
 
     const baseP = lf < 0.82 ? wp.plate : (wp.plate + 1) % 4;
-    const plate = magnet < 0.25 && !isTopMargin ? (baseP + 2) % 4 : baseP;
+    const edgeP = (baseP + 1) % 4;
+    const isAcute = d.letterIndex === 4 && d.localR <= 1;
 
-    ctx.depositHole(gridBytes, rf, cf, plate, 0.97);
+    if (isTopMargin) {
+      ctx.depositHole(gridBytes, rf, cf, isAcute ? edgeP : baseP, 0.97);
+    } else {
+      const harmonize = isAcute ? 0.0 : smoothstep(0.32, 0.72, magnet);
+      if (harmonize < 0.98) {
+        ctx.depositHole(gridBytes, rf, cf, edgeP, (1.0 - harmonize) * 0.97);
+      }
+      if (harmonize > 0.02) {
+        ctx.depositHole(gridBytes, rf, cf, baseP, harmonize * 0.97);
+      }
+    }
   }
 }
 

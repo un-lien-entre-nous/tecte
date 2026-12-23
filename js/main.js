@@ -1,5 +1,5 @@
 import { MODE_CATALOG, WordChoreographer } from './choreography.js';
-import { sampleInks } from './palettes.js';
+import { COLOR_CHORDS, sampleInks, toCssRgb } from './palettes.js';
 import { PosterRenderer } from './renderer.js';
 
 const canvas = document.getElementById('poster');
@@ -11,14 +11,34 @@ const drawer = document.getElementById('catalog-drawer');
 const activeCodeEl = document.getElementById('active-code');
 const activeTitleEl = document.getElementById('active-title');
 
+const chordPillBtn = document.getElementById('chord-pill');
+const chordLabelEl = document.getElementById('chord-label');
+const swatchEls = Array.from(document.querySelectorAll('#chord-swatches .swatch'));
+
 const choreographer = new WordChoreographer();
 const renderer = new PosterRenderer(canvas, choreographer);
 
 let elapsed = 0;
 let lastFrame = performance.now();
 let rafId = 0;
+let chordIndex = 0;
 
 const itemButtons = new Map();
+
+function applyChord(index) {
+  chordIndex = ((index % COLOR_CHORDS.length) + COLOR_CHORDS.length) % COLOR_CHORDS.length;
+  const chord = COLOR_CHORDS[chordIndex];
+  chordLabelEl.textContent = chord.label;
+  for (let i = 0; i < swatchEls.length; i++) {
+    swatchEls[i].style.backgroundColor = toCssRgb(chord.plates[i]);
+  }
+  drawFrame();
+}
+
+chordPillBtn.addEventListener('click', (e) => {
+  e.stopPropagation();
+  applyChord(chordIndex + 1);
+});
 
 function buildCatalogUI() {
   const groups = new Map();
@@ -132,7 +152,7 @@ function updateSize() {
 }
 
 function drawFrame() {
-  const inks = sampleInks(elapsed);
+  const inks = sampleInks(COLOR_CHORDS[chordIndex].id);
   renderer.render(inks, elapsed);
 }
 
@@ -150,7 +170,8 @@ function tick(now) {
 window.addEventListener('resize', updateSize, { passive: true });
 
 buildCatalogUI();
-selectMode(1);
+applyChord(0);
+selectMode(4); // Inicia en 04 · Sello Monoprint para mostrar la nueva transición policroma
 updateSize();
 lastFrame = performance.now();
 rafId = requestAnimationFrame(tick);

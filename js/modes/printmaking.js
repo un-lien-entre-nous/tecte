@@ -150,7 +150,7 @@ export function mode03MartensClock(ctx, gridBytes, time) {
 }
 
 export function mode04MonoprintStamp(ctx, gridBytes, time) {
-  const period = 16.0;
+  const period = 17.5;
   const cycle = time / period + 0.14;
   const k = Math.floor(cycle);
   const f = cycle - k;
@@ -159,15 +159,18 @@ export function mode04MonoprintStamp(ctx, gridBytes, time) {
   const dots = ctx.word.dots;
   const basePlate = k % 4;
 
-  const unify = smoothstep(0.56, 0.70, f);
-  const fadeAll = 1.0 - smoothstep(0.84, 0.97, f);
-
+  // Sin colapsar nunca a 1 solo color: las 4 piezas constructivistas entran
+  // escalonadas formando el acorde policromo completo, respiran juntas y se
+  // retiran también escalonadas capa por capa como pruebas de grabado.
   for (let i = 0; i < dots.length; i++) {
     const d = dots[i];
     let stampGroup = 0;
     if (d.letterIndex === 0 || d.letterIndex === 3) {
       stampGroup = d.localR <= 3 && (d.localC === 0 || d.localC >= 3) ? 1 : 0;
-    } else if (d.localR <= 1 || (d.localR >= 5 && d.localR <= 6 && d.localC >= 2)) {
+    } else if (
+      d.localR <= 1 ||
+      (d.localR >= 5 && d.localR <= 6 && d.localC >= 2)
+    ) {
       stampGroup = 3;
     } else if (d.localR === 3 || d.localR === 8) {
       stampGroup = 1;
@@ -175,19 +178,38 @@ export function mode04MonoprintStamp(ctx, gridBytes, time) {
       stampGroup = 2;
     }
 
-    const onT = 0.05 + stampGroup * 0.12;
-    const appear = smoothstep(onT, onT + 0.10, f) * fadeAll;
+    const onT = 0.03 + stampGroup * 0.095;
+    const offT = 0.72 + (3 - stampGroup) * 0.065;
+    const appear =
+      smoothstep(onT, onT + 0.09, f) * (1.0 - smoothstep(offT, offT + 0.08, f));
     if (appear <= 0.01) continue;
 
     const r = wp.row + d.dr;
     const c = wp.col + d.dc;
     const groupPlate = (basePlate + stampGroup) % 4;
+    ctx.setExactHole(gridBytes, r, c, groupPlate, appear * 0.98);
 
-    if (unify < 0.99) {
-      ctx.setExactHole(gridBytes, r, c, groupPlate, appear * (1.0 - unify) * 0.97);
-    }
-    if (unify > 0.01) {
-      ctx.setExactHole(gridBytes, r, c, basePlate, appear * unify * 0.98);
+    // 3 remaches constructivistas asimétricos (1 en T, 1 en e, 1 en t) donde
+    // dos sellos se pisan intencionalmente revelando el anillo con centro blanco
+    const isRivet =
+      (d.letterIndex === 0 && d.localR === 1 && d.localC === 2) ||
+      (d.letterIndex === 1 && d.localR === 6 && d.localC === 2) ||
+      (d.letterIndex === 3 && d.localR === 3 && d.localC === 1);
+
+    if (isRivet) {
+      const secondOn = 0.03 + ((stampGroup + 1) % 4) * 0.095;
+      const rivetLife =
+        smoothstep(secondOn, secondOn + 0.09, f) *
+        (1.0 - smoothstep(0.72, 0.82, f));
+      if (rivetLife > 0.02) {
+        ctx.setExactHole(
+          gridBytes,
+          r,
+          c,
+          (groupPlate + 1) % 4,
+          rivetLife * 0.96
+        );
+      }
     }
   }
 }
