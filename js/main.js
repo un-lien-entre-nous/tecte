@@ -191,7 +191,7 @@ window.addEventListener('resize', updateSize, { passive: true });
 
 buildCatalogUI();
 applyChord(0);
-applySkew(true);
+applySkew(false);
 selectMode(10); // Inicia en 10 · Desorden 1% (Molnár) con relevo cromático por barrido
 updateSize();
 lastFrame = performance.now();

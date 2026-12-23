@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Tecté — Cursiva Elegante</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Allura&family=Cormorant+Garamond:ital,wght@1,500;1,600&family=IBM+Plex+Sans:wght@400;600;700&family=Parisienne&family=Pinyon+Script&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        overflow: hidden;
+        background: #ffffff;
+        overscroll-behavior: none;
+        -webkit-tap-highlight-color: transparent;
+        user-select: none;
+        -webkit-user-select: none;
+        font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+
+      .stage {
+        position: relative;
+        width: 100%;
+        height: 100dvh;
+        display: grid;
+        place-items: center;
+      }
+
+      #canvas {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .controls {
+        position: fixed;
+        top: 14px;
+        right: 14px;
+        left: 14px;
+        z-index: 20;
+        display: flex;
+        align-items: center;
+        justify-content: flex-end;
+        flex-wrap: wrap;
+        gap: 6px;
+        pointer-events: none;
+      }
+
+      .controls > * {
+        pointer-events: auto;
+      }
+
+      .pill,
+      .pill-group {
+        display: inline-flex;
+        align-items: center;
+        background: rgba(255, 255, 255, 0.94);
+        border: 1.5px solid #111111;
+        border-radius: 999px;
+      }
+
+      .pill {
+        appearance: none;
+        height: 35px;
+        padding: 0 13px;
+        color: #111111;
+        text-decoration: none;
+        font: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms var(--ease-out),
+          color 140ms var(--ease-out), transform 120ms var(--ease-out);
+      }
+
+      .pill-group {
+        padding: 2px;
+        gap: 2px;
+      }
+
+      .seg-btn {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        color: #111111;
+        font: inherit;
+        font-size: 11.5px;
+        font-weight: 600;
+        height: 29px;
+        padding: 0 11px;
+        border-radius: 999px;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 140ms var(--ease-out),
+          color 140ms var(--ease-out), transform 120ms var(--ease-out);
+      }
+
+      .seg-btn.is-active {
+        background: #111111;
+        color: #ffffff;
+      }
+
+      .pill:active,
+      .seg-btn:active {
+        transform: scale(0.96);
+      }
+
+      .pill--back {
+        margin-right: auto;
+      }
+
+      @media (hover: hover) and (pointer: fine) {
+        .pill:hover,
+        .seg-btn:not(.is-active):hover {
+          background: #f2f4f7;
+        }
+      }
+
+      .sr-only {
+        position: absolute;
+        width: 1px;
+        height: 1px;
+        padding: 0;
+        margin: -1px;
+        overflow: hidden;
+        clip: rect(0, 0, 0, 0);
+        white-space: nowrap;
+        border: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="stage" aria-label="Experimento de Tecté en cursiva elegante">
+      <canvas id="canvas" aria-hidden="true"></canvas>
+      <h1 class="sr-only">Tecté</h1>
+
+      <div class="controls">
+        <a href="index.html" class="pill pill--back">← Lab</a>
+
+        <div class="pill-group" role="group" aria-label="Estilo de cursiva">
+          <button type="button" class="seg-btn is-active" data-font="parisienne">
+            Parisienne
+          </button>
+          <button type="button" class="seg-btn" data-font="allura">
+            Allura
+          </button>
+          <button type="button" class="seg-btn" data-font="pinyon">
+            Pinyon
+          </button>
+          <button type="button" class="seg-btn" data-font="cormorant">
+            Cormorant
+          </button>
+        </div>
+
+        <div class="pill-group" role="group" aria-label="Acabado visual">
+          <button type="button" class="seg-btn is-active" data-render="solid">
+            Pluma
+          </button>
+          <button type="button" class="seg-btn" data-render="halftone">
+            Puntos
+          </button>
+        </div>
+      </div>
+    </main>
+
+    <script type="module" src="js/cursiva.js"></script>
+  </body>
+</html>
