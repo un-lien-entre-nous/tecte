@@ -8,6 +8,26 @@
  */
 export const COLOR_CHORDS = [
   {
+    id: 'munari-cielo',
+    label: 'Munari Cielo',
+    paper: [1.0, 1.0, 1.0],
+    dot: [0.933, 0.941, 0.953],
+    plates: [
+      [1.000, 0.165, 0.522], // 0: Rosa frambuesa        (#FF2A85)
+      [1.000, 0.769, 0.000], // 1: Amarillo sol / yema   (#FFC400)
+      [0.000, 0.761, 0.392], // 2: Verde hoja fresco     (#00C264)
+      [0.000, 0.600, 1.000], // 3: Azul piscina / cielo  (#0099FF)
+    ],
+    pairContrasts: [
+      [1.000, 0.255, 0.125], // 0×1 -> Bermellón chispa
+      [0.388, 0.231, 1.000], // 0×2 -> Violeta iris
+      [0.388, 0.231, 1.000], // 0×3 -> Violeta iris
+      [1.000, 0.255, 0.125], // 1×2 -> Bermellón chispa
+      [1.000, 0.165, 0.522], // 1×3 -> Rosa frambuesa
+      [1.000, 0.255, 0.125], // 2×3 -> Bermellón chispa
+    ],
+  },
+  {
     id: 'munari-sol',
     label: 'Munari Sol',
     paper: [1.0, 1.0, 1.0],
@@ -45,26 +65,6 @@ export const COLOR_CHORDS = [
       [0.000, 0.678, 0.361], // 1×2 -> Verde Martens
       [0.094, 0.392, 0.980], // 1×3 -> Cobalto luminoso
       [0.929, 0.118, 0.475], // 2×3 -> Rosa serigráfico
-    ],
-  },
-  {
-    id: 'munari-cielo',
-    label: 'Munari Cielo',
-    paper: [1.0, 1.0, 1.0],
-    dot: [0.933, 0.941, 0.953],
-    plates: [
-      [1.000, 0.165, 0.522], // 0: Rosa frambuesa        (#FF2A85)
-      [1.000, 0.769, 0.000], // 1: Amarillo sol / yema   (#FFC400)
-      [0.000, 0.761, 0.392], // 2: Verde hoja fresco     (#00C264)
-      [0.000, 0.600, 1.000], // 3: Azul piscina / cielo  (#0099FF)
-    ],
-    pairContrasts: [
-      [1.000, 0.255, 0.125], // 0×1 -> Bermellón chispa
-      [0.388, 0.231, 1.000], // 0×2 -> Violeta iris
-      [0.388, 0.231, 1.000], // 0×3 -> Violeta iris
-      [1.000, 0.255, 0.125], // 1×2 -> Bermellón chispa
-      [1.000, 0.165, 0.522], // 1×3 -> Rosa frambuesa
-      [1.000, 0.255, 0.125], // 2×3 -> Bermellón chispa
     ],
   },
   {
@@ -113,6 +113,6 @@ export function toCssRgb(vec3) {
   return `rgb(${Math.round(vec3[0] * 255)}, ${Math.round(vec3[1] * 255)}, ${Math.round(vec3[2] * 255)})`;
 }
 
-export function sampleInks(chordId = 'munari-sol') {
+export function sampleInks(chordId = 'munari-cielo') {
   return COLOR_CHORDS.find((c) => c.id === chordId) ?? COLOR_CHORDS[0];
 }
