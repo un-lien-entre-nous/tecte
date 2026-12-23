@@ -1,0 +1,668 @@
+:root {
+  /* Paleta ganadora: Munari Cielo + papel puro */
+  --paper: #ffffff;
+  --ink: #24262b;
+  --muted: #5f6570;
+  --subtle: #8b929e;
+
+  --pink: #ff2a85;
+  --yellow: #ffc400;
+  --yellow-ink: #1e1906;
+  --green: #00c264;
+  --blue: #0099ff;
+
+  /* Color activo del panel (se actualiza dinámicamente por sección) */
+  --accent: #ffc400;
+  --accent-ink: #1e1906;
+  --accent-soft: #fff9e0;
+
+  /* Curvas fuertes de emil-design-eng */
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  overscroll-behavior: none;
+  -webkit-tap-highlight-color: transparent;
+  font-family: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+    Roboto, sans-serif;
+}
+
+.landing-stage {
+  position: relative;
+  width: 100%;
+  height: 100dvh;
+  overflow: hidden;
+}
+
+#poster {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: manipulation;
+}
+
+/* Cápsulas del margen — nítidas como puntos fusionados de la retícula */
+.margin-nav {
+  position: fixed;
+  inset: 0;
+  z-index: 30;
+  pointer-events: none;
+}
+
+.margin-pill {
+  position: fixed;
+  pointer-events: auto;
+  appearance: none;
+  border: 0;
+  border-radius: 999px;
+  padding: 0 22px;
+  height: 44px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: inherit;
+  font-size: 14.5px;
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translate3d(0, 0, 0) scale(1);
+  transition: transform 150ms var(--ease-out), opacity 180ms var(--ease-out),
+    box-shadow 180ms var(--ease-out);
+  will-change: transform;
+}
+
+/* Ubicaciones de respaldo (js/landing.js las encaja al píxel en la retícula halftone) */
+.pill--yellow {
+  top: 22px;
+  left: 22px;
+  background: var(--yellow);
+  color: var(--yellow-ink);
+}
+
+.pill--blue {
+  top: 22px;
+  right: 22px;
+  background: var(--blue);
+  color: #ffffff;
+}
+
+.pill--green {
+  bottom: 22px;
+  left: 22px;
+  background: var(--green);
+  color: #ffffff;
+}
+
+.pill--pink {
+  bottom: 22px;
+  right: 22px;
+  background: var(--pink);
+  color: #ffffff;
+}
+
+.margin-pill:active {
+  transform: translate3d(0, 0, 0) scale(0.95);
+}
+
+.margin-pill[aria-expanded='true'] {
+  font-weight: 700;
+  box-shadow: 0 0 0 2.5px #ffffff, 0 0 0 4.5px var(--accent);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .margin-pill:hover {
+    transform: translate3d(0, -1px, 0) scale(1.03);
+  }
+
+  .margin-pill:hover:active {
+    transform: translate3d(0, 0, 0) scale(0.96);
+  }
+}
+
+/* Enlace discreto al laboratorio de 25 estudios */
+.lab-link {
+  position: fixed;
+  top: 24px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 25;
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+  padding: 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.88);
+  border: 1.5px solid #e6e9ef;
+  transition: color 150ms var(--ease-out), border-color 150ms var(--ease-out),
+    transform 140ms var(--ease-out);
+}
+
+.lab-link:active {
+  transform: translateX(-50%) scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .lab-link:hover {
+    color: var(--ink);
+    border-color: var(--ink);
+  }
+}
+
+/* Pista sutil en reposo */
+.hero-hint {
+  position: fixed;
+  bottom: 32px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 15;
+  font-size: 12px;
+  font-weight: 400;
+  color: var(--subtle);
+  letter-spacing: 0.01em;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0.9;
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.hero-hint.is-hidden {
+  opacity: 0;
+  transform: translateX(-50%) translateY(6px);
+}
+
+/* Escena editorial central — ADN 1409-design + Munari Cielo */
+.section-viewport {
+  position: fixed;
+  inset: 0;
+  z-index: 20;
+  display: grid;
+  place-items: center;
+  padding: 88px 24px;
+  pointer-events: none;
+}
+
+.section-viewport[hidden] {
+  display: none;
+}
+
+.folder-section {
+  width: min(720px, 100%);
+  max-height: 100%;
+  pointer-events: auto;
+  opacity: 0;
+  transform: scale(0.95) translateY(10px);
+  transform-origin: center center;
+  transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.section-viewport[data-open='true'] .folder-section {
+  opacity: 1;
+  transform: scale(1) translateY(0);
+}
+
+.section-viewport[data-active='acerca'] .folder-section {
+  transform-origin: top left;
+}
+.section-viewport[data-active='proyectos'] .folder-section {
+  transform-origin: top right;
+}
+.section-viewport[data-active='sistema'] .folder-section {
+  transform-origin: bottom left;
+}
+.section-viewport[data-active='contacto'] .folder-section {
+  transform-origin: bottom right;
+}
+
+.folder-top {
+  display: flex;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+.folder-tab {
+  display: inline-flex;
+  align-items: center;
+  padding: 7px 20px;
+  border-radius: 10px 10px 0 0;
+  background: var(--accent);
+  color: var(--accent-ink);
+  font-size: 13.5px;
+  font-weight: 700;
+  letter-spacing: -0.01em;
+  line-height: 1.2;
+}
+
+.folder-badge {
+  display: inline-flex;
+  align-items: center;
+  margin-bottom: 6px;
+  padding: 2px 8px;
+  border-radius: 5px;
+  background: var(--accent-soft);
+  color: var(--accent-ink);
+  border: 1.5px solid var(--accent);
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.folder-close {
+  margin-left: auto;
+  margin-bottom: 6px;
+  appearance: none;
+  background: #ffffff;
+  color: var(--ink);
+  border: 1.5px solid var(--accent);
+  border-radius: 999px;
+  padding: 5px 13px;
+  font-family: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 140ms var(--ease-out), transform 140ms var(--ease-out);
+}
+
+.folder-close:active {
+  transform: scale(0.96);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .folder-close:hover {
+    background: var(--accent-soft);
+  }
+}
+
+.folder-card {
+  background: rgba(255, 255, 255, 0.96);
+  border: 1.5px solid var(--accent);
+  border-radius: 0 14px 14px 14px;
+  padding: 28px 30px;
+  max-height: calc(100dvh - 220px);
+  overflow-y: auto;
+}
+
+.panel-content[hidden] {
+  display: none;
+}
+
+.panel-eyebrow {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+.panel-title {
+  font-size: clamp(24px, 3.6vw, 34px);
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  line-height: 1.12;
+  color: var(--ink);
+  margin-bottom: 12px;
+}
+
+.panel-lead {
+  font-size: 16px;
+  font-weight: 300;
+  line-height: 1.55;
+  color: var(--muted);
+  max-width: 56ch;
+}
+
+.panel-lead strong {
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.panel-lead code {
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--ink);
+  background: var(--accent-soft);
+  padding: 1px 6px;
+  border-radius: 5px;
+}
+
+/* Celdas unidas de borde compartido (firma 1409-design) */
+.split-grid {
+  margin-top: 22px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+}
+
+.split-cell {
+  border: 1.5px solid var(--accent);
+  padding: 14px 16px;
+  background: #ffffff;
+}
+
+.split-cell:first-child {
+  border-radius: 10px 0 0 10px;
+}
+
+.split-cell:last-child {
+  border-left: none;
+  border-radius: 0 10px 10px 0;
+}
+
+.cell-label {
+  display: block;
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-bottom: 5px;
+}
+
+.cell-value {
+  font-size: 13.5px;
+  font-weight: 400;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+/* Lista de proyectos con divisores planos */
+.project-list {
+  margin-top: 16px;
+  border-top: 1.5px solid var(--accent-soft);
+}
+
+.project-row {
+  display: grid;
+  grid-template-columns: 32px 1fr auto;
+  align-items: start;
+  gap: 12px;
+  padding: 14px 0;
+  border-bottom: 1.5px solid var(--accent-soft);
+}
+
+.project-code {
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--blue);
+  padding-top: 2px;
+}
+
+.project-name {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 3px;
+}
+
+.project-desc {
+  font-size: 13.5px;
+  font-weight: 300;
+  line-height: 1.45;
+  color: var(--muted);
+}
+
+.project-tag {
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--accent-soft);
+  color: #0066ad;
+  border: 1.5px solid var(--blue);
+}
+
+/* Sistema / paleta Munari Cielo */
+.palette-strip {
+  margin-top: 20px;
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 10px;
+}
+
+.palette-chip {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 11px 14px;
+  border: 1.5px solid #e6e9ef;
+  border-radius: 10px;
+  background: #ffffff;
+}
+
+.chip-dot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  flex-shrink: 0;
+}
+
+.palette-chip strong {
+  display: block;
+  font-size: 13px;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.palette-chip span {
+  font-size: 11.5px;
+  font-weight: 300;
+  color: var(--muted);
+}
+
+.system-foot {
+  margin-top: 18px;
+  padding-top: 14px;
+  border-top: 1.5px solid var(--accent-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: var(--muted);
+}
+
+.inline-action {
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
+  border-bottom: 1.5px solid var(--green);
+  padding-bottom: 1px;
+}
+
+/* Formulario de contacto con micro-badges apilados (firma 1409-design) */
+.contact-form {
+  margin-top: 20px;
+  display: grid;
+  gap: 14px;
+}
+
+.stacked-field {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.field-badge {
+  margin-left: 10px;
+  padding: 1px 8px;
+  border: 1.5px solid var(--pink);
+  border-bottom: none;
+  border-radius: 7px 7px 0 0;
+  background: #ffffff;
+  color: var(--pink);
+  font-size: 10.5px;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+}
+
+.field-value {
+  width: 100%;
+  padding: 10px 14px;
+  border: 1.5px solid var(--pink);
+  border-radius: 8px;
+  background: #fff9fc;
+  color: var(--ink);
+  font-family: inherit;
+  font-size: 14px;
+  font-weight: 300;
+  outline: none;
+  transition: background-color 140ms var(--ease-out);
+}
+
+.field-value:focus {
+  background: #ffffff;
+}
+
+.field-value::placeholder {
+  color: #e892b6;
+}
+
+.contact-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  margin-top: 4px;
+}
+
+.btn-solid,
+.btn-outline {
+  appearance: none;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 40px;
+  padding: 0 20px;
+  border-radius: 999px;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: transform 140ms var(--ease-out), opacity 140ms var(--ease-out);
+}
+
+.btn-solid {
+  border: 0;
+  background: var(--pink);
+  color: #ffffff;
+}
+
+.btn-outline {
+  border: 1.5px solid var(--pink);
+  background: #ffffff;
+  color: var(--pink);
+}
+
+.btn-solid:active,
+.btn-outline:active {
+  transform: scale(0.96);
+}
+
+.contact-feedback {
+  font-size: 12.5px;
+  font-weight: 500;
+  color: var(--pink);
+  min-height: 18px;
+}
+
+/* Responsivo */
+@media (max-width: 640px) {
+  .margin-pill {
+    height: 36px;
+    padding: 0 14px;
+    font-size: 12.5px;
+  }
+
+  .lab-link {
+    display: none;
+  }
+
+  .hero-hint {
+    display: none;
+  }
+
+  .section-viewport {
+    padding: 72px 14px;
+  }
+
+  .folder-card {
+    padding: 20px 18px;
+    max-height: calc(100dvh - 178px);
+  }
+
+  .split-grid,
+  .palette-strip {
+    grid-template-columns: 1fr;
+  }
+
+  .split-cell:first-child {
+    border-radius: 10px 10px 0 0;
+  }
+
+  .split-cell:last-child {
+    border-left: 1.5px solid var(--accent);
+    border-top: none;
+    border-radius: 0 0 10px 10px;
+  }
+
+  .project-row {
+    grid-template-columns: 26px 1fr;
+  }
+
+  .project-tag {
+    grid-column: 2;
+    justify-self: start;
+  }
+
+  .system-foot {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+}
+
+@media (pointer: coarse) {
+  .field-value {
+    font-size: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .margin-pill,
+  .folder-section,
+  .hero-hint,
+  .lab-link {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

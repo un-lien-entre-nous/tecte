@@ -52,6 +52,33 @@ body {
   gap: 6px;
 }
 
+.landing-link {
+  display: inline-flex;
+  align-items: center;
+  height: 35px;
+  padding: 0 12px;
+  background: rgba(255, 255, 255, 0.94);
+  border: 1.5px solid #111111;
+  border-radius: 999px;
+  color: #111111;
+  text-decoration: none;
+  font: inherit;
+  font-size: 11.5px;
+  font-weight: 600;
+  white-space: nowrap;
+  transition: background-color 140ms ease-out, transform 120ms ease-out;
+}
+
+.landing-link:active {
+  transform: scale(0.97);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .landing-link:hover {
+    background: #f2f4f7;
+  }
+}
+
 .chord-pill {
   appearance: none;
   display: inline-flex;

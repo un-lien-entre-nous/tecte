@@ -1,0 +1,266 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#ffffff" />
+    <title>Tecté — Prototipo Landing</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@300;400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="landing.css" />
+  </head>
+  <body>
+    <main class="landing-stage" aria-label="Tecté — portada interactiva">
+      <canvas id="poster" aria-hidden="true"></canvas>
+      <h1 class="sr-only">Tecté</h1>
+
+      <!-- Cápsulas de margen: se alinean con los rieles de la retícula halftone -->
+      <nav class="margin-nav" aria-label="Navegación principal">
+        <button
+          type="button"
+          class="margin-pill pill--yellow"
+          data-section="acerca"
+          data-plate="1"
+          aria-expanded="false"
+          aria-controls="section-viewport"
+        >
+          Acerca de
+        </button>
+
+        <button
+          type="button"
+          class="margin-pill pill--blue"
+          data-section="proyectos"
+          data-plate="3"
+          aria-expanded="false"
+          aria-controls="section-viewport"
+        >
+          Proyectos
+        </button>
+
+        <button
+          type="button"
+          class="margin-pill pill--green"
+          data-section="sistema"
+          data-plate="2"
+          aria-expanded="false"
+          aria-controls="section-viewport"
+        >
+          Sistema
+        </button>
+
+        <button
+          type="button"
+          class="margin-pill pill--pink"
+          data-section="contacto"
+          data-plate="0"
+          aria-expanded="false"
+          aria-controls="section-viewport"
+        >
+          Contacto
+        </button>
+      </nav>
+
+      <!-- Acceso discreto para volver al laboratorio de 25 movimientos -->
+      <a href="index.html" class="lab-link" title="Volver al laboratorio de estudios">
+        ← Lab
+      </a>
+
+      <!-- Escena editorial central que emerge cuando Tecté se despliega al margen -->
+      <section
+        id="section-viewport"
+        class="section-viewport"
+        aria-live="polite"
+        data-open="false"
+        data-active="acerca"
+        hidden
+      >
+        <div class="folder-section" id="folder-panel">
+          <div class="folder-top">
+            <span class="folder-tab" id="folder-tab">Acerca de</span>
+            <span class="folder-badge" id="folder-badge">MANIFIESTO</span>
+            <button
+              type="button"
+              class="folder-close"
+              id="close-section"
+              aria-label="Cerrar sección y volver a Tecté"
+            >
+              ← Volver a Tecté
+            </button>
+          </div>
+
+          <div class="folder-card" id="folder-card">
+            <!-- Acerca de -->
+            <article class="panel-content" data-panel="acerca">
+              <p class="panel-eyebrow">TECNOLOGÍA TECTÉ · 2026</p>
+              <h2 class="panel-title">Diseño modular con sonrisa.</h2>
+              <p class="panel-lead">
+                Tecté une la precisión geométrica de la imprenta serigráfica con
+                herramientas digitales pensadas para la curiosidad, el juego y la
+                claridad cotidiana.
+              </p>
+              <div class="split-grid">
+                <div class="split-cell">
+                  <span class="cell-label">Origen</span>
+                  <p class="cell-value">
+                    Una retícula de semitonos donde cada punto es a la vez letra,
+                    color y botón.
+                  </p>
+                </div>
+                <div class="split-cell">
+                  <span class="cell-label">Principio</span>
+                  <p class="cell-value">
+                    Cero sombras innecesarias, tintas planas luminosas y movimiento
+                    calmado que nunca satura.
+                  </p>
+                </div>
+              </div>
+            </article>
+
+            <!-- Proyectos -->
+            <article class="panel-content" data-panel="proyectos" hidden>
+              <p class="panel-eyebrow">ÍNDICE ACTIVO</p>
+              <h2 class="panel-title">Tres piezas en órbita.</h2>
+              <div class="project-list">
+                <div class="project-row">
+                  <span class="project-code">01</span>
+                  <div class="project-meta">
+                    <h3 class="project-name">1409 · Lector y Traductor</h3>
+                    <p class="project-desc">
+                      Extensión minimalista para aprender idiomas sobre papel puro,
+                      línea de 1.5px y contraste tipográfico extremo.
+                    </p>
+                  </div>
+                  <span class="project-tag">ACTIVO</span>
+                </div>
+                <div class="project-row">
+                  <span class="project-code">02</span>
+                  <div class="project-meta">
+                    <h3 class="project-name">Tecté · Portada Halftone</h3>
+                    <p class="project-desc">
+                      Motor WebGL2 de 102 puntos modulares y 25 estudios de
+                      movimiento inspirados en Munari, Molnár y LeWitt.
+                    </p>
+                  </div>
+                  <span class="project-tag">LAB</span>
+                </div>
+                <div class="project-row">
+                  <span class="project-code">03</span>
+                  <div class="project-meta">
+                    <h3 class="project-name">Cuaderno de Márgenes</h3>
+                    <p class="project-desc">
+                      Exploración de cómo una marca tipográfica puede transformarse
+                      en la propia navegación de una página.
+                    </p>
+                  </div>
+                  <span class="project-tag">PRUEBA</span>
+                </div>
+              </div>
+            </article>
+
+            <!-- Sistema -->
+            <article class="panel-content" data-panel="sistema" hidden>
+              <p class="panel-eyebrow">PALETA · MUNARI CIELO</p>
+              <h2 class="panel-title">Cuatro tintas, una retícula.</h2>
+              <p class="panel-lead">
+                Cada cápsula en el margen nace del mismo acorde plano que tiñe
+                <strong>Tecté</strong> sobre papel blanco <code>#FFFFFF</code>.
+              </p>
+              <div class="palette-strip">
+                <div class="palette-chip">
+                  <span class="chip-dot" style="background: #ff2a85"></span>
+                  <div>
+                    <strong>Rosa Frambuesa</strong>
+                    <span>#FF2A85 · Contacto</span>
+                  </div>
+                </div>
+                <div class="palette-chip">
+                  <span class="chip-dot" style="background: #ffc400"></span>
+                  <div>
+                    <strong>Amarillo Sol</strong>
+                    <span>#FFC400 · Acerca de</span>
+                  </div>
+                </div>
+                <div class="palette-chip">
+                  <span class="chip-dot" style="background: #00c264"></span>
+                  <div>
+                    <strong>Verde Hoja</strong>
+                    <span>#00C264 · Sistema</span>
+                  </div>
+                </div>
+                <div class="palette-chip">
+                  <span class="chip-dot" style="background: #0099ff"></span>
+                  <div>
+                    <strong>Azul Piscina</strong>
+                    <span>#0099FF · Proyectos</span>
+                  </div>
+                </div>
+              </div>
+              <div class="system-foot">
+                <span>Tipografía UI: IBM Plex Sans (300 / 700)</span>
+                <a href="index.html" class="inline-action">Abrir los 25 estudios →</a>
+              </div>
+            </article>
+
+            <!-- Contacto -->
+            <article class="panel-content" data-panel="contacto" hidden>
+              <p class="panel-eyebrow">SEÑAL ABIERTA</p>
+              <h2 class="panel-title">Platiquemos del próximo experimento.</h2>
+              <p class="panel-lead">
+                Este prototipo está conectado directamente al repositorio público de
+                Tecté. Déjame tu idea o explora el código fuente.
+              </p>
+              <form class="contact-form" id="contact-form" novalidate>
+                <div class="stacked-field">
+                  <label class="field-badge" for="contact-email">Correo</label>
+                  <input
+                    id="contact-email"
+                    class="field-value"
+                    type="email"
+                    placeholder="hola@tecte.studio"
+                    autocomplete="email"
+                  />
+                </div>
+                <div class="stacked-field">
+                  <label class="field-badge" for="contact-note">Nota rápida</label>
+                  <input
+                    id="contact-note"
+                    class="field-value"
+                    type="text"
+                    placeholder="Me gustó cómo el margen se vuelve botón..."
+                  />
+                </div>
+                <div class="contact-actions">
+                  <button type="submit" class="btn-solid">Enviar nota</button>
+                  <a
+                    href="https://github.com/un-lien-entre-nous/tecte"
+                    target="_blank"
+                    rel="noreferrer"
+                    class="btn-outline"
+                  >
+                    GitHub ↗
+                  </a>
+                </div>
+                <p class="contact-feedback" id="contact-feedback" aria-live="polite"></p>
+              </form>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Pista discreta solo en el estado Hero -->
+      <p class="hero-hint" id="hero-hint">
+        Toca una cápsula del margen para desplegar Tecté
+      </p>
+    </main>
+
+    <script type="module" src="js/landing.js"></script>
+  </body>
+</html>
