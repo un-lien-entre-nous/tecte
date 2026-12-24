@@ -5,46 +5,38 @@ import { PosterRenderer } from './renderer.js';
 
 const SECTION_META = {
   acerca: {
-    tab: 'Acerca de',
-    badge: 'MANIFIESTO',
+    kicker: '01 · Acerca de',
     accent: '#ffc400',
-    accentInk: '#1e1906',
-    accentSoft: '#fff9e0',
+    accentInk: '#1c1705',
     plate: 1, // Amarillo Sol
   },
   proyectos: {
-    tab: 'Proyectos',
-    badge: 'ÍNDICE',
+    kicker: '02 · Proyectos',
     accent: '#0099ff',
     accentInk: '#ffffff',
-    accentSoft: '#e8f5ff',
     plate: 3, // Azul Piscina
   },
   sistema: {
-    tab: 'Sistema',
-    badge: 'MUNARI CIELO',
+    kicker: '03 · Sistema',
     accent: '#00c264',
     accentInk: '#ffffff',
-    accentSoft: '#e7fbf0',
     plate: 2, // Verde Hoja
   },
   contacto: {
-    tab: 'Contacto',
-    badge: 'SEÑAL',
+    kicker: '04 · Contacto',
     accent: '#ff2a85',
     accentInk: '#ffffff',
-    accentSoft: '#ffedf5',
     plate: 0, // Rosa Frambuesa
   },
 };
 
 /**
- * Coreografía híbrida Molnár + Margen y Silencio / LeWitt:
- * - En reposo (`openProgress = 0`), Tecté respira con un relevo cromático suave del ~1%.
- * - Al pulsar una cápsula del margen (`openProgress → 1`), los 102 puntos se repliegan
- *   orgánicamente hacia los márgenes superior e inferior (como rieles LeWitt) dejando
- *   papel blanco despejado para la sección editorial.
- * - Al cargar la página, los puntos entran desde esos mismos márgenes para formar Tecté.
+ * Coreografía Tecté Modular (102 puntos originales, nunca Firma):
+ * - En reposo (`openProgress = 0`), Tecté respira con el relevo cromático
+ *   continuo de Munari Cielo (estilo Molnár 1%).
+ * - Al abrir una cápsula (`openProgress → 1`), los 102 puntos viajan en ola
+ *   hacia los rieles superior e inferior (Margen y Silencio / LeWitt),
+ *   despejando el papel blanco para la lámina editorial abierta.
  */
 class LandingChoreographer {
   constructor() {
@@ -56,7 +48,7 @@ class LandingChoreographer {
     this.targetOpen = 0.0;
     this.introProgress = 0.0;
 
-    this.activePlate = 1; // Amarillo por defecto
+    this.activePlate = 1;
     this.hoveredPlate = -1;
   }
 
@@ -68,6 +60,12 @@ class LandingChoreographer {
   setSectionState(isOpen, plateIndex) {
     this.targetOpen = isOpen ? 1.0 : 0.0;
     if (plateIndex >= 0) {
+      this.activePlate = plateIndex;
+    }
+  }
+
+  setActivePlate(plateIndex) {
+    if (plateIndex >= 0 && plateIndex <= 3) {
       this.activePlate = plateIndex;
     }
   }
@@ -85,12 +83,10 @@ class LandingChoreographer {
       return;
     }
 
-    // Entrada fluida desde los márgenes al abrir la página (~0.9s)
     if (this.introProgress < 1.0) {
       this.introProgress = Math.min(1.0, this.introProgress + safeDt * 1.15);
     }
 
-    // Interpolación exponencial interrumpible entre Hero y Margen
     const speed = this.targetOpen > this.openProgress ? 4.4 : 4.8;
     const alpha = 1.0 - Math.exp(-safeDt * speed);
     this.openProgress += (this.targetOpen - this.openProgress) * alpha;
@@ -136,14 +132,11 @@ class LandingChoreographer {
     const homeRowBase = Math.round((this.rows - this.word.height) * 0.5);
     const homeColBase = Math.round((this.cols - this.word.width) * 0.5);
 
-    // Progreso combinado: al cargar entra desde 1 -> 0; al abrir sección sale 0 -> 1
     const introOffset = 1.0 - easeInOutCubic(this.introProgress);
     const disperseBase = Math.max(this.openProgress, introOffset);
 
-    // Relevo cromático continuo estilo Molnár (Munari Cielo: Rosa → Amarillo → Verde → Azul)
-    const sweepPos = time * 4.2;
+    const sweepPos = time * (N / 22.5);
     const halfWindow = 4.0;
-
     const totalPerEdge = Math.ceil(N / 2);
 
     for (let i = 0; i < N; i++) {
@@ -151,7 +144,6 @@ class LandingChoreographer {
       const homeR = homeRowBase + d.dr;
       const homeC = homeColBase + d.dc;
 
-      // Posición de destino en los márgenes superior/inferior (Margen y Silencio / LeWitt)
       const isTopMargin = i % 2 === 0;
       const slotIdx = Math.floor(i / 2);
       const marginR = isTopMargin ? 1 : this.rows - 2;
@@ -161,12 +153,10 @@ class LandingChoreographer {
         this.cols - 2
       );
 
-      // Desfase sutil de izquierda a derecha para que el despliegue respire como una ola
       const lag = (d.dc / this.word.width) * 0.22;
-      const localDisp = clamp((disperseBase * 1.22) - lag, 0, 1);
+      const localDisp = clamp(disperseBase * 1.22 - lag, 0, 1);
       const u = easeInOutCubic(localDisp);
 
-      // Movimiento tranquilo del 1% en reposo (solo cuando Tecté está armado)
       const visitFloat = (sweepPos - i) / N;
       const m = Math.round(visitFloat);
       const delta = sweepPos - (i + m * N);
@@ -188,12 +178,10 @@ class LandingChoreographer {
         heroPlate = wU < 0.28 ? plateBefore : plateAfter;
       }
 
-      // Al pasar el mouse por una cápsula en reposo, el acento se tiñe del color de esa cápsula
       if (this.hoveredPlate >= 0 && u < 0.3 && i % 5 === 0) {
         heroPlate = this.hoveredPlate;
       }
 
-      // En el margen, los rieles se pintan del color de la sección activa con respiración sutil
       const edgeWave = Math.sin(time * 1.3 + slotIdx * 0.28) * 0.14 * u;
       const rf = clamp(
         homeR + roamR + (marginR + edgeWave - (homeR + roamR)) * u,
@@ -216,16 +204,22 @@ class LandingChoreographer {
 
 const canvas = document.getElementById('poster');
 const pillButtons = Array.from(document.querySelectorAll('.margin-pill'));
-const viewport = document.getElementById('section-viewport');
-const folderTab = document.getElementById('folder-tab');
-const folderBadge = document.getElementById('folder-badge');
+const stageEl = document.getElementById('editorial-stage');
+const kickerTextEl = document.getElementById('sheet-kicker-text');
 const closeBtn = document.getElementById('close-section');
+const motionToggleBtn = document.getElementById('motion-toggle');
 const heroHint = document.getElementById('hero-hint');
-const panelArticles = Array.from(document.querySelectorAll('.panel-content'));
+const panelArticles = Array.from(document.querySelectorAll('.sheet-body'));
+const jumpButtons = Array.from(document.querySelectorAll('[data-jump]'));
+const previewPlateButtons = Array.from(
+  document.querySelectorAll('[data-preview-plate]')
+);
 const contactForm = document.getElementById('contact-form');
 const contactFeedback = document.getElementById('contact-feedback');
 
-const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+const reducedMotion = window.matchMedia(
+  '(prefers-reduced-motion: reduce)'
+).matches;
 const inks = sampleInks('munari-cielo');
 
 const choreographer = new LandingChoreographer();
@@ -234,13 +228,22 @@ const renderer = new PosterRenderer(canvas, choreographer);
 let activeSection = null;
 let closeTimer = 0;
 let elapsed = 0;
+let isPaused = reducedMotion;
 let lastFrame = performance.now();
 let rafId = 0;
 
-/**
- * Encaja las 4 cápsulas del margen exactamente sobre las filas y columnas
- * de la retícula halftone generada por PosterRenderer.
- */
+if (motionToggleBtn) {
+  const syncPauseLabel = () => {
+    motionToggleBtn.setAttribute('aria-pressed', isPaused ? 'true' : 'false');
+    motionToggleBtn.textContent = isPaused ? 'Reanudar' : 'Pausar';
+  };
+  syncPauseLabel();
+  motionToggleBtn.addEventListener('click', () => {
+    isPaused = !isPaused;
+    syncPauseLabel();
+  });
+}
+
 function alignPillsToGrid() {
   const [offsetX, offsetY, cellPx] = renderer.gridFrame;
   const dpr = renderer.dpr || 1;
@@ -258,7 +261,7 @@ function alignPillsToGrid() {
     Math.round(window.innerHeight - (offY + (renderer.rows - edgeRow) * cellCss))
   );
   const sidePx = Math.max(12, Math.round(offX + edgeCol * cellCss));
-  const pillH = Math.max(36, Math.min(48, Math.round(cellCss * 1.48)));
+  const pillH = Math.max(44, Math.min(48, Math.round(cellCss * 1.48)));
 
   for (const btn of pillButtons) {
     btn.style.height = `${pillH}px`;
@@ -291,9 +294,7 @@ function applyAccent(meta) {
   const root = document.documentElement.style;
   root.setProperty('--accent', meta.accent);
   root.setProperty('--accent-ink', meta.accentInk);
-  root.setProperty('--accent-soft', meta.accentSoft);
-  folderTab.textContent = meta.tab;
-  folderBadge.textContent = meta.badge;
+  kickerTextEl.textContent = meta.kicker;
 }
 
 function openSection(sectionId) {
@@ -314,17 +315,19 @@ function openSection(sectionId) {
     article.hidden = article.dataset.panel !== sectionId;
   }
   for (const btn of pillButtons) {
-    btn.setAttribute('aria-expanded', btn.dataset.section === sectionId ? 'true' : 'false');
+    btn.setAttribute(
+      'aria-expanded',
+      btn.dataset.section === sectionId ? 'true' : 'false'
+    );
   }
 
-  viewport.dataset.active = sectionId;
-  viewport.hidden = false;
+  stageEl.dataset.active = sectionId;
+  stageEl.hidden = false;
   heroHint.classList.add('is-hidden');
   choreographer.setSectionState(true, meta.plate);
 
-  // Trigger de transición CSS en el siguiente frame
   requestAnimationFrame(() => {
-    viewport.dataset.open = 'true';
+    stageEl.dataset.open = 'true';
   });
 }
 
@@ -336,14 +339,14 @@ function closeSection() {
     btn.setAttribute('aria-expanded', 'false');
   }
 
-  viewport.dataset.open = 'false';
+  stageEl.dataset.open = 'false';
   heroHint.classList.remove('is-hidden');
   choreographer.setSectionState(false, -1);
 
   clearTimeout(closeTimer);
   closeTimer = window.setTimeout(() => {
     if (!activeSection) {
-      viewport.hidden = true;
+      stageEl.hidden = true;
     }
   }, 240);
 }
@@ -363,6 +366,21 @@ for (const btn of pillButtons) {
   });
 }
 
+for (const btn of jumpButtons) {
+  btn.addEventListener('click', () => {
+    openSection(btn.dataset.jump);
+  });
+}
+
+const PLATE_HEX = ['#ff2a85', '#ffc400', '#00c264', '#0099ff'];
+for (const btn of previewPlateButtons) {
+  btn.addEventListener('click', () => {
+    const p = Number(btn.dataset.previewPlate);
+    choreographer.setActivePlate(p);
+    document.documentElement.style.setProperty('--accent', PLATE_HEX[p]);
+  });
+}
+
 closeBtn.addEventListener('click', closeSection);
 
 window.addEventListener('keydown', (e) => {
@@ -371,9 +389,8 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-// Clic fuera de la tarjeta (en el papel blanco) cierra la sección y recompone Tecté
-viewport.addEventListener('click', (e) => {
-  if (e.target === viewport) {
+stageEl.addEventListener('click', (e) => {
+  if (e.target === stageEl) {
     closeSection();
   }
 });
@@ -384,16 +401,21 @@ if (contactForm) {
     const email = document.getElementById('contact-email').value.trim();
     const note = document.getElementById('contact-note').value.trim();
     if (!email && !note) {
-      contactFeedback.textContent = 'Escribe tu correo o una nota rápida antes de enviar.';
+      contactFeedback.textContent =
+        'Escribe tu correo o un mensaje breve antes de enviar.';
       return;
     }
-    contactFeedback.textContent = 'Prototipo listo — mensaje registrado localmente.';
+    contactFeedback.textContent = 'Mensaje registrado en el prototipo.';
     contactForm.reset();
   });
 }
 
 function updateSize() {
-  renderer.resize(window.innerWidth, window.innerHeight, window.devicePixelRatio);
+  renderer.resize(
+    window.innerWidth,
+    window.innerHeight,
+    window.devicePixelRatio
+  );
   alignPillsToGrid();
   renderer.render(inks, elapsed);
 }
@@ -401,7 +423,9 @@ function updateSize() {
 function tick(now) {
   const dt = Math.min(0.05, (now - lastFrame) / 1000);
   lastFrame = now;
-  elapsed += dt;
+  if (!isPaused) {
+    elapsed += dt;
+  }
 
   choreographer.step(dt, reducedMotion);
   renderer.render(inks, elapsed);
