@@ -329,9 +329,9 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca tejiendo en pleno Telar de Jacquard (cycle = 4.24 -> Rosa Frambuesa + Amarillo Sol)
-  // para que el usuario vea formarse "Tecté" al entrar (y ya formada si reducedMotion está activo)
-  let time = reducedMotion ? 77.4 : 71.82;
+  // Arranca tejiendo en pleno Telar de Jacquard (cycle = 1.24 -> Amarillo Sol + Verde Hoja)
+  // para que la primera "Tecté" se forme en amarillo (y ya formada si reducedMotion está activo)
+  let time = reducedMotion ? 23.4 : 17.82;
   let lastFrame = performance.now();
   let rafId = 0;
 
