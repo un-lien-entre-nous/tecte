@@ -245,7 +245,7 @@ if (flightCanvas && heroSection) {
   let offXHero = 0;
   let offYHero = 0;
 
-  let navRect = { left: vw * 0.5 - 84, top: 14, width: 168, height: 66 };
+  let navRect = { left: vw * 0.5 - 126, top: 18, width: 252, height: 99 };
   let targetScrollT = 0;
   let smoothScrollT = 0;
   let navVisible = false;
@@ -289,7 +289,7 @@ if (flightCanvas && heroSection) {
           height: r.height,
         };
       } else {
-        navRect = { left: vw * 0.5 - 84, top: 14, width: 168, height: 66 };
+        navRect = { left: vw * 0.5 - 126, top: 18, width: 252, height: 99 };
       }
     }
     syncScrollTarget();
