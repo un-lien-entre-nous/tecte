@@ -331,7 +331,7 @@ if (flightCanvas && heroTrack) {
   let offYHero = 0;
   let pinDistance = vh * 1.45;
 
-  let navRect = { left: vw * 0.5 - 126, top: 18, width: 252, height: 99 };
+  let navRect = { left: vw * 0.5 - 170, top: 18, width: 340, height: 132 };
   let targetScrollT = 0;
   let smoothScrollT = 0;
   let navVisible = false;
@@ -378,7 +378,7 @@ if (flightCanvas && heroTrack) {
           height: r.height,
         };
       } else {
-        navRect = { left: vw * 0.5 - 126, top: 18, width: 252, height: 99 };
+        navRect = { left: vw * 0.5 - 170, top: 18, width: 340, height: 132 };
       }
     }
     syncScrollTarget();
