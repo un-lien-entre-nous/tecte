@@ -30,9 +30,6 @@ export function mode21JacquardLoom(ctx, gridBytes, time) {
 
     const baseP = lf < 0.85 ? wp.plate : (wp.plate + 1) % 4;
     const weftP = (baseP + 1) % 4;
-    const isAccentDetail =
-      (d.letterIndex === 4 && d.localR <= 1) ||
-      (d.letterIndex === 3 && d.localR === 3 && (d.localC === 0 || d.localC === 3));
 
     if (isWarp) {
       const rfUnwrapped = targetR + offset * ctx.rows;
@@ -40,10 +37,8 @@ export function mode21JacquardLoom(ctx, gridBytes, time) {
     } else {
       const cfRaw = targetC + offset * ctx.cols;
       const cf = ((cfRaw % ctx.cols) + ctx.cols) % ctx.cols;
-      // Transición sedosa sin salto brusco de 1 frame, conservando contrapunto en la tilde y travesaño
-      const lockMix = isAccentDetail
-        ? 0.0
-        : 1.0 - smoothstep(0.015, 0.14, Math.abs(offset));
+      // Transición sedosa sin salto brusco: al encajar, toda la palabra queda de un solo color
+      const lockMix = 1.0 - smoothstep(0.015, 0.14, Math.abs(offset));
       if (lockMix < 0.98) {
         ctx.depositHole(gridBytes, targetR, cf, weftP, (1.0 - lockMix) * 0.96);
       }

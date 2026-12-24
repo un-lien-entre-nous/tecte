@@ -143,11 +143,6 @@ export class LandingExactChoreographer extends WordChoreographer {
 
       const jBaseP = jlf < 0.85 ? jWpPlate : (jWpPlate + 1) % 4;
       const jWeftP = (jBaseP + 1) % 4;
-      const isAccentDetail =
-        (d.letterIndex === 4 && d.localR <= 1) ||
-        (d.letterIndex === 3 &&
-          d.localR === 3 &&
-          (d.localC === 0 || d.localC === 3));
 
       let p0R = jTargetR;
       let p0C = jTargetC;
@@ -251,9 +246,7 @@ export class LandingExactChoreographer extends WordChoreographer {
         if (isWarp) {
           this.depositVerticalWrapHole(gridBytes, rf, cf, jBaseP, 0.96);
         } else {
-          const lockMix = isAccentDetail
-            ? 0.0
-            : 1.0 - smoothstep(0.015, 0.14, Math.abs(jOffset));
+          const lockMix = 1.0 - smoothstep(0.015, 0.14, Math.abs(jOffset));
           if (lockMix < 0.98) {
             this.depositHole(
               gridBytes,
@@ -336,7 +329,9 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  let time = 4.2;
+  // Arranca tejiendo en pleno Telar de Jacquard (cycle = 4.24 -> Rosa Frambuesa + Amarillo Sol)
+  // para que el usuario vea formarse "Tecté" al entrar (y ya formada si reducedMotion está activo)
+  let time = reducedMotion ? 77.4 : 71.82;
   let lastFrame = performance.now();
   let rafId = 0;
 
