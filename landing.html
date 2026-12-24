@@ -18,10 +18,13 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=5" />
+    <link rel="stylesheet" href="landing.css?v=6" />
   </head>
   <body>
-    <!-- Barra superior que emerge al scrollear: 2 botones · Tecté (1% Molnár) · 2 botones -->
+    <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
+    <canvas id="tecte-flight" aria-hidden="true"></canvas>
+
+    <!-- Navegación flotante SIN FONDO que aparece cuando las bolas aterrizan en el centro -->
     <header
       class="sticky-nav"
       id="sticky-nav"
@@ -36,24 +39,22 @@
 
         <a
           href="#hero"
-          class="nav-brand"
+          class="nav-brand-slot"
+          id="nav-brand-slot"
           aria-label="Volver al inicio de Tecté"
           title="Volver arriba"
-        >
-          <canvas id="nav-logo" width="128" height="52" aria-hidden="true"></canvas>
-        </a>
+        ></a>
 
         <div class="nav-side nav-side--right">
           <a href="#color" class="nav-pill" data-nav="color">Color</a>
-          <a href="index.html" class="nav-pill nav-pill--accent">Laboratorio ↗</a>
+          <a href="index.html" class="nav-pill">Laboratorio ↗</a>
         </div>
       </nav>
     </header>
 
     <main>
-      <!-- Pantalla 1: Hero — escaneo de periódico 1922 + Telar de Jacquard sobre Firma abajo a la izquierda -->
+      <!-- Pantalla 1: Escaneo real de periódico antiguo (1922) sin botones -->
       <section class="hero" id="hero" aria-label="Tecté">
-        <canvas id="poster" aria-hidden="true"></canvas>
         <h1 class="sr-only">Tecté</h1>
       </section>
 
@@ -187,6 +188,6 @@
       </section>
     </main>
 
-    <script type="module" src="js/landing.js?v=5"></script>
+    <script type="module" src="js/landing.js?v=6"></script>
   </body>
 </html>

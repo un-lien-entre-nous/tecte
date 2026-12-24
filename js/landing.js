@@ -1,282 +1,250 @@
 import { compileCursiveWordDots } from './glyphs.js';
-import { mode21JacquardLoom } from './modes/mechanical.js';
-import { clamp } from './modes/utils.js';
+import { clamp, easeInOutCubic, hash01, smoothstep } from './modes/utils.js';
 import { sampleInks, toCssRgb } from './palettes.js';
-import { PosterRenderer } from './renderer.js';
 
-/**
- * Coreografía del Hero:
- * - 21 · Telar de Jacquard directamente sobre Firma Tecté (51×21),
- *   anclada abajo a la izquierda sobreimpresa en el periódico de 1922.
- */
-class HeroJacquardChoreographer {
-  constructor(firmaWord) {
-    this.word = firmaWord;
-    this.cols = 75;
-    this.rows = 45;
-  }
+const flightCanvas = document.getElementById('tecte-flight');
+const heroSection = document.getElementById('hero');
+const stickyNav = document.getElementById('sticky-nav');
+const brandSlot = document.getElementById('nav-brand-slot');
+const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
+const sections = Array.from(document.querySelectorAll('section[id]'));
 
-  setGridDimensions(cols, rows) {
-    this.cols = cols;
-    this.rows = rows;
-  }
+if (flightCanvas && heroSection) {
+  const ctx = flightCanvas.getContext('2d');
+  const reducedMotion = window.matchMedia(
+    '(prefers-reduced-motion: reduce)'
+  ).matches;
 
-  getCenteredWaypoint(k) {
-    const marginLeft = Math.max(2, Math.round(this.cols * 0.05));
-    const marginBottom = Math.max(2, Math.round(this.rows * 0.08));
-    const col = clamp(
-      marginLeft,
-      1,
-      Math.max(1, this.cols - this.word.width - 2)
-    );
-    const row = clamp(
-      this.rows - this.word.height - marginBottom,
-      1,
-      Math.max(1, this.rows - this.word.height - 1)
-    );
+  const inks = sampleInks('munari-cielo');
+  const plateCss = inks.plates.map(toCssRgb);
+  const firma = compileCursiveWordDots('firma');
+  const dots = firma.dots;
+  const N = dots.length;
+
+  // Metadatos orgánicos precalculados para el vuelo de las 478 bolas al scrollear
+  const flightMeta = dots.map((d, i) => {
+    const h1 = hash01(i * 13.7 + 1.3);
+    const h2 = hash01(i * 29.1 + 4.7);
+    const letterLead = (d.dc / firma.width) * 0.24;
     return {
-      row,
-      col,
-      plate: ((k % 4) + 4) % 4,
+      // T despega primero y le siguen e · c · t · é en cinta fluida
+      lag: letterLead + h1 * 0.14,
+      // Arco curvo orgánico hacia arriba y al centro con ligero abanico individual
+      arcAngle: (h2 - 0.5) * 1.45,
+      arcLift: 0.18 + h1 * 0.22,
+      swirlSign: i % 2 === 0 ? 1 : -1,
     };
-  }
+  });
 
-  depositHole(gridBytes, rf, cf, plate, weight) {
-    const r0 = Math.floor(rf);
-    const c0 = Math.floor(cf);
-    const fr = rf - r0;
-    const fc = cf - c0;
+  let vw = window.innerWidth;
+  let vh = window.innerHeight;
+  let dpr = 1;
 
-    const corners = [
-      [r0, c0, (1 - fr) * (1 - fc)],
-      [r0, c0 + 1, (1 - fr) * fc],
-      [r0 + 1, c0, fr * (1 - fc)],
-      [r0 + 1, c0 + 1, fr * fc],
-    ];
+  // Geometría destino (hueco central de la barra superior sin fondo)
+  let navRect = { left: vw * 0.5 - 69, top: 14, width: 138, height: 54 };
 
-    for (let k = 0; k < 4; k++) {
-      const r = corners[k][0];
-      const c = corners[k][1];
-      const w = corners[k][2] * weight;
-      if (r < 0 || r >= this.rows || c < 0 || c >= this.cols || w <= 0.005) {
-        continue;
-      }
-      const idx = (r * this.cols + c) * 4 + plate;
-      const v = Math.min(255, Math.round(w * 255));
-      if (v > gridBytes[idx]) {
-        gridBytes[idx] = v;
-      }
-    }
-  }
+  // Estado de scroll suavizado para que las bolas tengan inercia física
+  let targetScrollT = 0;
+  let smoothScrollT = 0;
+  let navVisible = false;
 
-  depositVerticalWrapHole(gridBytes, rf, cf, plate, weight) {
-    const r0 = Math.floor(rf);
-    const c0 = Math.floor(cf);
-    const fr = rf - r0;
-    const fc = cf - c0;
+  // Empieza justo cuando el Telar de Jacquard teje la firma gigante
+  let time = 4.2;
+  let lastFrame = performance.now();
+  let rafId = 0;
 
-    const corners = [
-      [r0, c0, (1 - fr) * (1 - fc)],
-      [r0, c0 + 1, (1 - fr) * fc],
-      [r0 + 1, c0, fr * (1 - fc)],
-      [r0 + 1, c0 + 1, fr * fc],
-    ];
+  function measureLayout() {
+    vw = Math.max(1, window.innerWidth);
+    vh = Math.max(1, window.innerHeight);
+    dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 
-    for (let k = 0; k < 4; k++) {
-      const r = ((corners[k][0] % this.rows) + this.rows) % this.rows;
-      const c = corners[k][1];
-      const w = corners[k][2] * weight;
-      if (c < 0 || c >= this.cols || w <= 0.005) {
-        continue;
-      }
-      const idx = (r * this.cols + c) * 4 + plate;
-      const v = Math.min(255, Math.round(w * 255));
-      if (v > gridBytes[idx]) {
-        gridBytes[idx] = v;
+    flightCanvas.width = Math.round(vw * dpr);
+    flightCanvas.height = Math.round(vh * dpr);
+    flightCanvas.style.width = `${vw}px`;
+    flightCanvas.style.height = `${vh}px`;
+
+    if (brandSlot) {
+      const r = brandSlot.getBoundingClientRect();
+      if (r.width > 20 && r.height > 10) {
+        navRect = {
+          left: r.left,
+          top: r.top,
+          width: r.width,
+          height: r.height,
+        };
+      } else {
+        navRect = { left: vw * 0.5 - 69, top: 14, width: 138, height: 54 };
       }
     }
+    syncScrollTarget();
   }
 
-  writeGrid(gridBytes, time) {
-    gridBytes.fill(0);
-    mode21JacquardLoom(this, gridBytes, time);
-  }
-}
-
-/**
- * Logo compacto de la barra superior:
- * - Renderiza Firma Tecté (51×21) en escala pequeña con el efecto continuo
- *   10 · Desorden 1% (Molnár) en Munari Cielo (relevo cromático por barrido).
- */
-class NavMolnarLogo {
-  constructor(canvas, firmaWord, inks) {
-    this.canvas = canvas;
-    this.ctx = canvas.getContext('2d');
-    this.word = firmaWord;
-    this.plateCss = inks.plates.map(toCssRgb);
-    this.cssW = 124;
-    this.cssH = 50;
-    this.dpr = 1;
-    this.resize();
+  function syncScrollTarget() {
+    const heroH = Math.max(1, heroSection.offsetHeight || vh);
+    const y = window.scrollY || window.pageYOffset || 0;
+    targetScrollT = clamp(y / (heroH * 0.82), 0, 1);
   }
 
-  resize() {
-    const rect = this.canvas.getBoundingClientRect();
-    this.cssW = Math.max(84, Math.round(rect.width || 124));
-    this.cssH = Math.max(34, Math.round(rect.height || 50));
-    this.dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
-    this.canvas.width = Math.round(this.cssW * this.dpr);
-    this.canvas.height = Math.round(this.cssH * this.dpr);
-  }
-
-  render(time) {
-    const ctx = this.ctx;
+  function renderFrame(t, scrollT) {
     if (!ctx) return;
 
-    ctx.setTransform(this.dpr, 0, 0, this.dpr, 0, 0);
-    ctx.clearRect(0, 0, this.cssW, this.cssH);
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    ctx.clearRect(0, 0, vw, vh);
 
-    const dots = this.word.dots;
-    const N = dots.length;
-
-    const padX = 8;
-    const padY = 6;
-    const cell = Math.min(
-      (this.cssW - padX * 2) / this.word.width,
-      (this.cssH - padY * 2) / this.word.height
+    // 1. Geometría GIGANTE del Hero (abajo a la izquierda, sin miedo al zoom!)
+    const heroCell = Math.min(
+      (vw * 0.88) / firma.width,
+      (vh * 0.62) / firma.height
     );
-    const originX = (this.cssW - this.word.width * cell) * 0.5;
-    const originY = (this.cssH - this.word.height * cell) * 0.5;
-    const radius = cell * 0.62;
+    const heroWordW = firma.width * heroCell;
+    const heroWordH = firma.height * heroCell;
+    const heroOriginX = Math.max(16, vw * 0.035);
+    const heroOriginY = vh - heroWordH - Math.max(18, vh * 0.045);
+    const heroRadius = heroCell * 0.64;
 
-    // Relevo cromático continuo 1% Molnár (Munari Cielo)
-    const pos = time * (N / 18.0);
-    const halfWindow = Math.max(4.0, N * 0.045);
+    // 2. Geometría compacta del logo central en la barra superior
+    const navPadX = 6;
+    const navPadY = 5;
+    const navCell = Math.min(
+      (navRect.width - navPadX * 2) / firma.width,
+      (navRect.height - navPadY * 2) / firma.height
+    );
+    const navOriginX =
+      navRect.left + (navRect.width - firma.width * navCell) * 0.5;
+    const navOriginY =
+      navRect.top + (navRect.height - firma.height * navCell) * 0.5;
+    const navRadius = navCell * 0.64;
 
+    // Parámetros de 21 · Telar de Jacquard (Hero)
+    const jPeriod = 18.0;
+    const jCycle = t / jPeriod + 0.25;
+
+    // Parámetros de 10 · Desorden 1% (Molnár) (Centro superior)
+    const mPos = t * (N / 18.5);
+    const mHalfWindow = Math.max(4.0, N * 0.045);
+
+    // Batched por las 4 tintas planas de Munari Cielo
     const buckets = [[], [], [], []];
 
     for (let i = 0; i < N; i++) {
       const d = dots[i];
-      const homeX = originX + (d.dc + 0.5) * cell;
-      const homeY = originY + (d.dr + 0.5) * cell;
+      const fm = flightMeta[i];
 
-      const visitFloat = (pos - i) / N;
+      // Progreso individual escalonado de esta bola (0 = Hero gigante, 1 = Centro arriba)
+      const localT = clamp(
+        (scrollT * 1.38 - fm.lag) / (1.38 - 0.38),
+        0,
+        1
+      );
+      const u = easeInOutCubic(localT);
+      const heroWeight = 1.0 - smoothstep(0.02, 0.38, localT);
+      const navWeight = smoothstep(0.72, 0.98, localT);
+
+      // --- Posición Hero (21 · Telar de Jacquard GIGANTE abajo a la izquierda) ---
+      const baseHeroX = heroOriginX + (d.dc + 0.5) * heroCell;
+      const baseHeroY = heroOriginY + (d.dr + 0.5) * heroCell;
+      let hx = baseHeroX;
+      let hy = baseHeroY;
+      let heroPlate = 0;
+
+      if (heroWeight > 0.001) {
+        const isWarp = i % 2 === 0;
+        const jLag =
+          (isWarp ? d.dc / firma.width : d.dr / firma.height) * 0.16;
+        const lCycle = Math.max(0, jCycle - jLag);
+        const jk = Math.floor(lCycle);
+        const jlf = lCycle - jk;
+
+        let offset = 0;
+        if (jlf < 0.36) {
+          offset = -(1.0 - easeInOutCubic(jlf / 0.36));
+        } else if (jlf > 0.64) {
+          offset = easeInOutCubic((jlf - 0.64) / 0.36);
+        }
+
+        const baseP = ((jk % 4) + 4) % 4;
+        const nextP = (baseP + 1) % 4;
+        const jPlate = jlf < 0.85 ? baseP : nextP;
+        const weftP = (jPlate + 1) % 4;
+
+        if (isWarp) {
+          const rawY = baseHeroY + offset * vh * heroWeight;
+          hy = ((rawY % vh) + vh) % vh;
+          heroPlate = jPlate;
+        } else {
+          const rawX = baseHeroX + offset * vw * heroWeight;
+          hx = ((rawX % vw) + vw) % vw;
+          const isAccent = d.letterIndex === 4 && d.localR <= 1;
+          const locked = !isAccent && Math.abs(offset) < 0.06;
+          heroPlate = locked ? jPlate : weftP;
+        }
+      }
+
+      // --- Posición Destino (Centro arriba con efecto 1% Molnár) ---
+      const baseNavX = navOriginX + (d.dc + 0.5) * navCell;
+      const baseNavY = navOriginY + (d.dr + 0.5) * navCell;
+      let nx = baseNavX;
+      let ny = baseNavY;
+
+      const visitFloat = (mPos - i) / N;
       const m = Math.round(visitFloat);
-      const delta = pos - (i + m * N);
+      const delta = mPos - (i + m * N);
+      const pBefore = ((m % 4) + 4) % 4;
+      const pAfter = (((m + 1) % 4) + 4) % 4;
+      let navPlate = delta <= 0 ? pBefore : pAfter;
 
-      const plateBefore = ((m % 4) + 4) % 4;
-      const plateAfter = (((m + 1) % 4) + 4) % 4;
-
-      if (delta <= -halfWindow) {
-        buckets[plateBefore].push(homeX, homeY);
-        continue;
+      if (navWeight > 0.001 && delta > -mHalfWindow && delta < mHalfWindow) {
+        const wU = (delta + mHalfWindow) / (2.0 * mHalfWindow);
+        const excursion = 0.5 - 0.5 * Math.cos(wU * Math.PI * 2.0);
+        const angle = i * 2.39996 + m * 1.17;
+        nx =
+          baseNavX +
+          Math.cos(angle) * navCell * 2.5 * excursion * navWeight;
+        ny =
+          baseNavY +
+          Math.sin(angle) * navCell * 2.3 * excursion * navWeight;
+        navPlate = wU < 0.28 ? pBefore : pAfter;
       }
-      if (delta >= halfWindow) {
-        buckets[plateAfter].push(homeX, homeY);
-        continue;
-      }
 
-      const u = (delta + halfWindow) / (2.0 * halfWindow);
-      const excursion = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);
-      const angle = i * 2.39996 + m * 1.17;
+      // --- Vuelo curvo en abanico mientras el usuario scrollea ---
+      const midLift = Math.sin(u * Math.PI);
+      const dx = nx - hx;
+      const dy = ny - hy;
+      const dist = Math.hypot(dx, dy);
 
-      const x = clamp(
-        homeX + Math.cos(angle) * cell * 2.4 * excursion,
-        radius,
-        this.cssW - radius
-      );
-      const y = clamp(
-        homeY + Math.sin(angle) * cell * 2.2 * excursion,
-        radius,
-        this.cssH - radius
-      );
+      // Vector perpendicular + elevación en cinta fluida hacia el centro
+      const perpX = dist > 1 ? -dy / dist : 0;
+      const perpY = dist > 1 ? dx / dist : -1;
+      const swirl = midLift * dist * fm.arcLift * fm.swirlSign * 0.42;
+      const fanX = Math.sin(fm.arcAngle) * midLift * Math.min(vw, vh) * 0.07;
 
-      const activePlate = u < 0.28 ? plateBefore : plateAfter;
-      buckets[activePlate].push(x, y);
+      const x = hx + dx * u + perpX * swirl + fanX;
+      const y = hy + dy * u + perpY * swirl - midLift * vh * 0.06;
+
+      // Radio se reduce con gracia del gigante Hero al logo compacto (+ ligera respiración en vuelo)
+      const r =
+        heroRadius +
+        (navRadius - heroRadius) * u +
+        midLift * heroRadius * 0.08;
+
+      const plate = u < 0.45 ? heroPlate : navPlate;
+      buckets[plate].push(x, y, r);
     }
 
     for (let p = 0; p < 4; p++) {
-      const pts = buckets[p];
-      if (!pts.length) continue;
-      ctx.fillStyle = this.plateCss[p];
+      const list = buckets[p];
+      if (!list.length) continue;
+      ctx.fillStyle = plateCss[p];
       ctx.beginPath();
-      for (let j = 0; j < pts.length; j += 2) {
-        const x = pts[j];
-        const y = pts[j + 1];
-        ctx.moveTo(x + radius, y);
-        ctx.arc(x, y, radius, 0, Math.PI * 2);
+      for (let j = 0; j < list.length; j += 3) {
+        const x = list[j];
+        const y = list[j + 1];
+        const r = list[j + 2];
+        ctx.moveTo(x + r, y);
+        ctx.arc(x, y, r, 0, Math.PI * 2);
       }
       ctx.fill();
     }
-  }
-}
-
-const heroSection = document.getElementById('hero');
-const posterCanvas = document.getElementById('poster');
-const stickyNav = document.getElementById('sticky-nav');
-const navLogoCanvas = document.getElementById('nav-logo');
-const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
-const sections = Array.from(document.querySelectorAll('section[id]'));
-
-if (heroSection && posterCanvas) {
-  const reducedMotion = window.matchMedia(
-    '(prefers-reduced-motion: reduce)'
-  ).matches;
-  const inks = sampleInks('munari-cielo');
-  const firmaWord = compileCursiveWordDots('firma');
-
-  const heroChoreographer = new HeroJacquardChoreographer(firmaWord);
-  const heroRenderer = new PosterRenderer(posterCanvas, heroChoreographer);
-  const navLogo = navLogoCanvas
-    ? new NavMolnarLogo(navLogoCanvas, firmaWord, inks)
-    : null;
-
-  let heroElapsed = 4.2;
-  let navElapsed = 0;
-  let lastFrame = performance.now();
-  let heroVisible = true;
-  let navVisible = false;
-  let rafId = 0;
-
-  function syncScrollState() {
-    const heroH = Math.max(1, heroSection.offsetHeight || window.innerHeight);
-    const y = window.scrollY || window.pageYOffset || 0;
-    const progress = clamp(y / (heroH * 0.72), 0, 1);
-
-    // Mientras scrolleas, el Tecté grande se encoge y sube suavemente hacia la barra
-    if (!reducedMotion) {
-      const scale = 1.0 - progress * 0.22;
-      const shiftY = -progress * 42;
-      posterCanvas.style.transform = `translate3d(0, ${shiftY.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
-      posterCanvas.style.opacity = String((1.0 - progress * 0.55).toFixed(3));
-    }
-
-    const shouldShowNav = y > heroH * 0.58;
-    if (shouldShowNav !== navVisible) {
-      navVisible = shouldShowNav;
-      if (stickyNav) {
-        stickyNav.dataset.visible = navVisible ? 'true' : 'false';
-      }
-      if (navVisible && navLogo) {
-        navLogo.render(navElapsed);
-      }
-    }
-  }
-
-  function updateSize() {
-    const rect = heroSection.getBoundingClientRect();
-    heroRenderer.resize(
-      Math.max(1, rect.width || window.innerWidth),
-      Math.max(1, rect.height || window.innerHeight),
-      window.devicePixelRatio
-    );
-    heroRenderer.render(inks, heroElapsed);
-
-    if (navLogo) {
-      navLogo.resize();
-      navLogo.render(navElapsed);
-    }
-    syncScrollState();
   }
 
   function tick(now) {
@@ -284,27 +252,30 @@ if (heroSection && posterCanvas) {
     lastFrame = now;
 
     if (!reducedMotion) {
-      if (heroVisible) {
-        heroElapsed += dt;
-        heroRenderer.render(inks, heroElapsed);
+      time += dt;
+      // Seguimiento suave e interrumpible del scroll
+      const alpha = 1.0 - Math.exp(-dt * 11.0);
+      smoothScrollT += (targetScrollT - smoothScrollT) * alpha;
+      if (Math.abs(targetScrollT - smoothScrollT) < 0.0005) {
+        smoothScrollT = targetScrollT;
       }
-      if (navVisible && navLogo) {
-        navElapsed += dt;
-        navLogo.render(navElapsed);
+    } else {
+      smoothScrollT = targetScrollT;
+    }
+
+    const shouldShowNav = smoothScrollT > 0.72;
+    if (shouldShowNav !== navVisible) {
+      navVisible = shouldShowNav;
+      if (stickyNav) {
+        stickyNav.dataset.visible = navVisible ? 'true' : 'false';
       }
     }
+
+    renderFrame(time, smoothScrollT);
     rafId = requestAnimationFrame(tick);
   }
 
   if ('IntersectionObserver' in window) {
-    const heroObs = new IntersectionObserver(
-      (entries) => {
-        heroVisible = entries.some((e) => e.isIntersecting);
-      },
-      { threshold: 0.01 }
-    );
-    heroObs.observe(heroSection);
-
     const secObs = new IntersectionObserver(
       (entries) => {
         for (const entry of entries) {
@@ -322,10 +293,12 @@ if (heroSection && posterCanvas) {
     }
   }
 
-  window.addEventListener('scroll', syncScrollState, { passive: true });
-  window.addEventListener('resize', updateSize, { passive: true });
+  window.addEventListener('scroll', syncScrollTarget, { passive: true });
+  window.addEventListener('resize', measureLayout, { passive: true });
 
-  updateSize();
+  measureLayout();
+  smoothScrollT = targetScrollT;
+  renderFrame(time, smoothScrollT);
   lastFrame = performance.now();
   rafId = requestAnimationFrame(tick);
 
