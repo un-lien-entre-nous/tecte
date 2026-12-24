@@ -18,25 +18,33 @@
       href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=19" />
+    <link rel="stylesheet" href="landing.css?v=20" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
     <canvas id="tecte-flight" aria-hidden="true"></canvas>
 
-    <!-- Navegación flotante SIN FONDO con 5 arquitecturas intercambiables -->
+    <!-- Navegación flotante SIN FONDO: corriente silenciosa (rauno.me / Andy Matuschak / paco.me / Emil Kowalski) -->
     <header
       class="sticky-nav"
       id="sticky-nav"
       aria-label="Navegación principal"
       data-visible="false"
-      data-nav-style="munari"
+      data-nav-style="rauno"
     >
       <nav class="sticky-nav-inner" id="sticky-nav-inner">
-        <!-- Capa fantasma compartida para Modo 03 (rauno.me) -->
+        <!-- Pastilla fantasma compartida (01 · Cursor Fantasma) -->
         <div
           class="rauno-ghost"
           id="rauno-ghost"
+          aria-hidden="true"
+          data-open="false"
+        ></div>
+
+        <!-- Hilo óptico inferior compartido (03 · Atenuación Óptica) -->
+        <div
+          class="paco-thread"
+          id="paco-thread"
           aria-hidden="true"
           data-open="false"
         ></div>
@@ -48,16 +56,12 @@
             data-nav="acerca"
             data-index="0"
             data-ink="pink"
-            data-metric="x:01 · wght 600"
           >
-            <span class="nav-fill" aria-hidden="true"></span>
-            <span class="nav-punch" aria-hidden="true"></span>
-            <span class="nav-idx" aria-hidden="true">01</span>
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Acerca de</span>
-            <span class="nav-nodes" aria-hidden="true"
-              ><i></i><i></i><i></i><i></i
-            ></span>
+            <sup class="nav-sup" aria-hidden="true">1</sup>
+            <kbd class="nav-kbd" aria-hidden="true">1</kbd>
+            <span class="nav-tick" aria-hidden="true"></span>
           </a>
 
           <a
@@ -66,16 +70,12 @@
             data-nav="proyectos"
             data-index="1"
             data-ink="yellow"
-            data-metric="x:02 · wght 600"
           >
-            <span class="nav-fill" aria-hidden="true"></span>
-            <span class="nav-punch" aria-hidden="true"></span>
-            <span class="nav-idx" aria-hidden="true">02</span>
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Proyectos</span>
-            <span class="nav-nodes" aria-hidden="true"
-              ><i></i><i></i><i></i><i></i
-            ></span>
+            <sup class="nav-sup" aria-hidden="true">2</sup>
+            <kbd class="nav-kbd" aria-hidden="true">2</kbd>
+            <span class="nav-tick" aria-hidden="true"></span>
           </a>
         </div>
 
@@ -94,16 +94,12 @@
             data-nav="servicios"
             data-index="2"
             data-ink="green"
-            data-metric="x:03 · wght 600"
           >
-            <span class="nav-fill" aria-hidden="true"></span>
-            <span class="nav-punch" aria-hidden="true"></span>
-            <span class="nav-idx" aria-hidden="true">03</span>
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Servicios</span>
-            <span class="nav-nodes" aria-hidden="true"
-              ><i></i><i></i><i></i><i></i
-            ></span>
+            <sup class="nav-sup" aria-hidden="true">3</sup>
+            <kbd class="nav-kbd" aria-hidden="true">3</kbd>
+            <span class="nav-tick" aria-hidden="true"></span>
           </a>
 
           <a
@@ -112,50 +108,28 @@
             data-nav="contacto"
             data-index="3"
             data-ink="blue"
-            data-metric="x:04 · wght 600"
           >
-            <span class="nav-fill" aria-hidden="true"></span>
-            <span class="nav-punch" aria-hidden="true"></span>
-            <span class="nav-idx" aria-hidden="true">04</span>
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Contacto</span>
-            <span class="nav-nodes" aria-hidden="true"
-              ><i></i><i></i><i></i><i></i
-            ></span>
+            <sup class="nav-sup" aria-hidden="true">4</sup>
+            <kbd class="nav-kbd" aria-hidden="true">4</kbd>
+            <span class="nav-tick" aria-hidden="true"></span>
           </a>
-        </div>
 
-        <!-- Capa duplicada recortada por clip-path para Modo 01 (Regleta Troquelada Munari) -->
-        <div
-          class="munari-clip-layer"
-          id="munari-clip-layer"
-          aria-hidden="true"
-        >
-          <div class="nav-side nav-side--left">
-            <span class="munari-mirror" data-mirror="0" data-ink="pink">
-              <span class="nav-punch"></span>
-              <span class="nav-label">Acerca de</span>
-            </span>
-            <span class="munari-mirror" data-mirror="1" data-ink="yellow">
-              <span class="nav-punch"></span>
-              <span class="nav-label">Proyectos</span>
-            </span>
-          </div>
-          <span class="nav-brand-spacer"></span>
-          <div class="nav-side nav-side--right">
-            <span class="munari-mirror" data-mirror="2" data-ink="green">
-              <span class="nav-punch"></span>
-              <span class="nav-label">Servicios</span>
-            </span>
-            <span class="munari-mirror" data-mirror="3" data-ink="blue">
-              <span class="nav-punch"></span>
-              <span class="nav-label">Contacto</span>
-            </span>
-          </div>
+          <!-- Disparador silencioso de paleta de comandos (solo en 06 · Atajos & Comando) -->
+          <button
+            type="button"
+            class="cmd-trigger"
+            id="cmd-trigger"
+            aria-label="Abrir paleta de comandos (⌘K)"
+            title="Buscar o saltar (⌘K o /)"
+          >
+            <kbd>⌘K</kbd>
+          </button>
         </div>
       </nav>
 
-      <!-- Previsualización flotante origin-aware para Modo 05 (Notas Matuschak) -->
+      <!-- Previsualización flotante origin-aware (02 · Notas Apiladas Matuschak) -->
       <div
         class="matuschak-preview"
         id="matuschak-preview"
@@ -169,9 +143,40 @@
         <p id="mp-body"></p>
         <span class="matuschak-preview-hint">Clic para apilar nota ↓</span>
       </div>
+
+      <!-- Hoja única morfable con crossfade + blur (05 · Hoja Morfable) -->
+      <div
+        class="morph-sheet"
+        id="morph-sheet"
+        aria-live="polite"
+        data-open="false"
+      >
+        <div class="morph-sheet-inner" id="morph-sheet-inner">
+          <div class="morph-sheet-meta">
+            <span class="morph-dot" id="morph-dot"></span>
+            <span class="morph-tag" id="morph-tag">01 / 04</span>
+          </div>
+          <strong class="morph-title" id="morph-title">Acerca de Tecté</strong>
+          <p class="morph-desc" id="morph-desc"></p>
+        </div>
+      </div>
+
+      <!-- Glosa editorial sin caja conectada por hilo capilar (07 · Glosa & Hilo) -->
+      <div
+        class="sidenote-gloss"
+        id="sidenote-gloss"
+        aria-live="polite"
+        data-open="false"
+      >
+        <span class="sidenote-stem" id="sidenote-stem" aria-hidden="true"></span>
+        <div class="sidenote-content" id="sidenote-content">
+          <span class="sidenote-num" id="sn-num">1.</span>
+          <p class="sidenote-text" id="sn-text"></p>
+        </div>
+      </div>
     </header>
 
-    <!-- Mesa de notas apiladas horizontalmente (solo cuando el usuario abre notas en Modo 05) -->
+    <!-- Mesa de notas apiladas horizontalmente (02 · Notas Apiladas Matuschak) -->
     <section
       class="matuschak-deck"
       id="matuschak-deck"
@@ -179,13 +184,37 @@
       hidden
     ></section>
 
-    <!-- Selector discreto de los 5 estilos de navegación (esquina inferior derecha, estilo Lab) -->
-    <aside class="nav-lab" id="nav-lab" aria-label="Selector de estilo de botones">
+    <!-- Paleta de comandos instantánea sin latencia (06 · Atajos & Comando ⌘K) -->
+    <div class="cmd-backdrop" id="cmd-backdrop" hidden>
+      <div
+        class="cmd-dialog"
+        id="cmd-dialog"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Paleta de navegación rápida"
+      >
+        <div class="cmd-input-row">
+          <input
+            type="text"
+            class="cmd-input"
+            id="cmd-input"
+            placeholder="Ir a sección o acción…"
+            autocomplete="off"
+            spellcheck="false"
+          />
+          <kbd class="cmd-esc">ESC</kbd>
+        </div>
+        <div class="cmd-list" id="cmd-list" role="listbox"></div>
+      </div>
+    </div>
+
+    <!-- Selector discreto en esquina inferior derecha -->
+    <aside class="nav-lab" id="nav-lab" aria-label="Selector de navegación">
       <div
         class="nav-lab-drawer"
         id="nav-lab-drawer"
         role="region"
-        aria-label="5 diseños de navegación"
+        aria-label="Corriente Rauno & Matuschak"
         hidden
       ></div>
 
@@ -194,7 +223,7 @@
           type="button"
           class="nav-lab-jump"
           id="nav-lab-jump"
-          title="Ir a ver los botones arriba"
+          title="Ir a ver la navegación arriba"
         >
           Ver botones ↓
         </button>
@@ -218,7 +247,7 @@
           >
             <span class="nav-lab-code" id="nav-active-code">01</span>
             <span class="nav-lab-title" id="nav-active-title"
-              >Regleta Munari</span
+              >Cursor Fantasma</span
             >
             <span class="nav-lab-chev" aria-hidden="true">▴</span>
           </button>
@@ -247,6 +276,6 @@
       <div class="white-stage" aria-hidden="true"></div>
     </main>
 
-    <script type="module" src="js/landing.js?v=19"></script>
+    <script type="module" src="js/landing.js?v=20"></script>
   </body>
 </html>

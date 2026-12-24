@@ -431,39 +431,53 @@ export class LandingExactChoreographer extends WordChoreographer {
 
 const NAV_STYLES = [
   {
-    id: 'munari',
-    code: '01',
-    title: 'Regleta Munari',
-    ref: 'Bruno Munari · clip-path troquelado',
-  },
-  {
-    id: 'specimen',
-    code: '02',
-    title: 'Espécimen & Nodos',
-    ref: 'ABCDinamo · Glyphs App',
-  },
-  {
     id: 'rauno',
-    code: '03',
+    code: '01',
     title: 'Cursor Fantasma',
     ref: 'rauno.me · magnético silencioso',
   },
   {
-    id: 'mistral',
-    code: '04',
-    title: 'Serigrafía Mistral',
-    ref: 'Mistral.ai · Karel Martens',
+    id: 'matuschak',
+    code: '02',
+    title: 'Notas Apiladas',
+    ref: 'andymatuschak.org · cuaderno vivo',
   },
   {
-    id: 'matuschak',
+    id: 'paco',
+    code: '03',
+    title: 'Atenuación Óptica',
+    ref: 'paco.me · resta de contraste + hilo',
+  },
+  {
+    id: 'dock',
+    code: '04',
+    title: 'Proximidad Física',
+    ref: 'rauno.me/craft · resorte continuo',
+  },
+  {
+    id: 'morph',
     code: '05',
-    title: 'Notas Matuschak',
-    ref: 'andymatuschak.org · notas apiladas',
+    title: 'Hoja Morfable',
+    ref: 'Emil Kowalski · contenedor único + blur',
+  },
+  {
+    id: 'command',
+    code: '06',
+    title: 'Atajos & Comando ⌘K',
+    ref: 'rauno.me · Raycast sin latencia',
+  },
+  {
+    id: 'sidenote',
+    code: '07',
+    title: 'Glosa & Hilo',
+    ref: 'Matuschak · nota marginal sobre papel',
   },
 ];
 
 const MATUSCHAK_NOTES = {
   acerca: {
+    num: '1.',
+    tag: '01 / 04',
     sec: '§ 01',
     ink: '#ff2a85',
     title: 'Acerca de Tecté',
@@ -474,6 +488,8 @@ const MATUSCHAK_NOTES = {
     nextLabel: 'Ver nota relacionada: § 02 Proyectos →',
   },
   proyectos: {
+    num: '2.',
+    tag: '02 / 04',
     sec: '§ 02',
     ink: '#ffc400',
     title: 'Proyectos & Obras',
@@ -484,6 +500,8 @@ const MATUSCHAK_NOTES = {
     nextLabel: 'Ver nota relacionada: § 03 Servicios →',
   },
   servicios: {
+    num: '3.',
+    tag: '03 / 04',
     sec: '§ 03',
     ink: '#00c264',
     title: 'Servicios de Diseño e Ingeniería',
@@ -494,6 +512,8 @@ const MATUSCHAK_NOTES = {
     nextLabel: 'Ver nota relacionada: § 04 Contacto →',
   },
   contacto: {
+    num: '4.',
+    tag: '04 / 04',
     sec: '§ 04',
     ink: '#0099ff',
     title: 'Contacto directo',
@@ -511,16 +531,24 @@ const heroTrack = hasDOM ? document.getElementById('hero') : null;
 const stickyNav = hasDOM ? document.getElementById('sticky-nav') : null;
 const navInner = hasDOM ? document.getElementById('sticky-nav-inner') : null;
 const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
-const munariClipLayer = hasDOM
-  ? document.getElementById('munari-clip-layer')
-  : null;
 const raunoGhost = hasDOM ? document.getElementById('rauno-ghost') : null;
+const pacoThread = hasDOM ? document.getElementById('paco-thread') : null;
 const matuschakPreview = hasDOM
   ? document.getElementById('matuschak-preview')
   : null;
 const matuschakDeck = hasDOM
   ? document.getElementById('matuschak-deck')
   : null;
+const morphSheet = hasDOM ? document.getElementById('morph-sheet') : null;
+const morphInner = hasDOM ? document.getElementById('morph-sheet-inner') : null;
+const sidenoteGloss = hasDOM ? document.getElementById('sidenote-gloss') : null;
+const sidenoteContent = hasDOM
+  ? document.getElementById('sidenote-content')
+  : null;
+const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
+const cmdBackdrop = hasDOM ? document.getElementById('cmd-backdrop') : null;
+const cmdInput = hasDOM ? document.getElementById('cmd-input') : null;
+const cmdList = hasDOM ? document.getElementById('cmd-list') : null;
 const navLinks = hasDOM
   ? Array.from(document.querySelectorAll('[data-nav]'))
   : [];
@@ -563,7 +591,27 @@ if (flightCanvas && heroTrack) {
   let mpIntentTimer = 0;
   let mpCooldownTimer = 0;
   let mpIsWarm = false;
+  let morphCurrentId = '';
+  let morphSwapTimer = 0;
+  let sidenoteCurrentId = '';
+  let sidenotePinnedId = '';
+  let sidenoteSwapTimer = 0;
   const stackedNoteIds = [];
+
+  // Física de resorte continuo para 04 · Proximidad Física (rauno.me/craft)
+  let pointerX = -9999;
+  let pointerY = -9999;
+  let pointerInNav = false;
+  const dockSprings = navLinks.map(() => ({
+    val: 0,
+    vel: 0,
+    target: 0,
+  }));
+
+  // Estado de paleta de comandos 06 · Atajos & Comando ⌘K
+  let cmdOpen = false;
+  let cmdFocusIdx = 0;
+  let emailCopiedFlag = false;
 
   const navJumpBtn = document.getElementById('nav-lab-jump');
   const navPrevBtn = document.getElementById('nav-prev');
@@ -580,12 +628,12 @@ if (flightCanvas && heroTrack) {
   let rafId = 0;
 
   function computePillClipInset(pill, radiusPx) {
-    if (!navInner || !pill) return `inset(0 100% 0 0 round ${radiusPx}px)`;
+    if (!navInner || !pill) return `inset(50% 50% 50% 50% round ${radiusPx}px)`;
     const side = pill.parentElement;
     const totalW = navInner.offsetWidth;
     const totalH = navInner.offsetHeight;
     if (totalW <= 0 || totalH <= 0) {
-      return `inset(0 100% 0 0 round ${radiusPx}px)`;
+      return `inset(50% 50% 50% 50% round ${radiusPx}px)`;
     }
     const left = (side ? side.offsetLeft : 0) + pill.offsetLeft;
     const top = (side ? side.offsetTop : 0) + pill.offsetTop;
@@ -594,17 +642,7 @@ if (flightCanvas && heroTrack) {
     return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radiusPx}px)`;
   }
 
-  function syncMunariClip() {
-    if (!munariClipLayer) return;
-    if (NAV_STYLES[activeStyleIdx].id !== 'munari') return;
-    const targetPill =
-      hoveredNavPill ||
-      navLinks.find((el) => el.dataset.nav === activeNavId) ||
-      navLinks[0];
-    if (!targetPill) return;
-    munariClipLayer.style.clipPath = computePillClipInset(targetPill, 999);
-  }
-
+  // --- 01 · Cursor Fantasma (rauno.me) ---
   function showRaunoGhostOn(pill) {
     if (!raunoGhost || !pill) return;
     clearTimeout(raunoWarmTimer);
@@ -634,6 +672,203 @@ if (flightCanvas && heroTrack) {
     }, 260);
   }
 
+  // --- 03 · Atenuación Óptica + Hilo (paco.me) ---
+  function syncPacoThread() {
+    if (!pacoThread || !navInner) return;
+    if (NAV_STYLES[activeStyleIdx].id !== 'paco' || !navVisible) {
+      pacoThread.dataset.open = 'false';
+      navInner.dataset.dimming = 'false';
+      return;
+    }
+    navInner.dataset.dimming = hoveredNavPill ? 'true' : 'false';
+    const target =
+      hoveredNavPill ||
+      navLinks.find((el) => el.dataset.nav === activeNavId) ||
+      navLinks[0];
+    if (!target) return;
+
+    const side = target.parentElement;
+    const labelEl = target.querySelector('.nav-label') || target;
+    const totalW = navInner.offsetWidth;
+    const totalH = navInner.offsetHeight;
+    if (totalW <= 0 || totalH <= 0) return;
+
+    const left =
+      (side ? side.offsetLeft : 0) + target.offsetLeft + labelEl.offsetLeft;
+    const width = labelEl.offsetWidth;
+    const lineBottom =
+      (side ? side.offsetTop : 0) + target.offsetTop + target.offsetHeight - 4;
+    const lineTop = lineBottom - 1.5;
+    const right = Math.max(0, totalW - (left + width));
+    const bottom = Math.max(0, totalH - lineBottom);
+
+    pacoThread.style.clipPath = `inset(${lineTop}px ${right}px ${bottom}px ${left}px)`;
+    pacoThread.dataset.open = 'true';
+  }
+
+  // --- 04 · Proximidad Física (rauno.me/craft) ---
+  function resetDockTransforms() {
+    navLinks.forEach((pill, idx) => {
+      dockSprings[idx].val = 0;
+      dockSprings[idx].vel = 0;
+      dockSprings[idx].target = 0;
+      pill.style.transform = '';
+      const tickEl = pill.querySelector('.nav-tick');
+      if (tickEl) tickEl.style.transform = '';
+    });
+  }
+
+  function stepDockPhysics(dt) {
+    const isDock =
+      NAV_STYLES[activeStyleIdx].id === 'dock' && navVisible && !reducedMotion;
+    if (!isDock) return;
+
+    const stiffness = 250;
+    const damping = 22;
+
+    navLinks.forEach((pill, idx) => {
+      const sp = dockSprings[idx];
+      if (pointerInNav) {
+        const r = pill.getBoundingClientRect();
+        const cx = r.left + r.width * 0.5;
+        const cy = r.top + r.height * 0.5;
+        const dist = Math.hypot(pointerX - cx, (pointerY - cy) * 1.4);
+        // Campana gaussiana suave dentro de 130px
+        sp.target = dist < 150 ? Math.exp(-(dist * dist) / (2 * 52 * 52)) : 0;
+      } else {
+        sp.target = 0;
+      }
+
+      const force = (sp.target - sp.val) * stiffness - sp.vel * damping;
+      sp.vel += force * dt;
+      sp.val += sp.vel * dt;
+      if (Math.abs(sp.val) < 0.001 && Math.abs(sp.vel) < 0.001 && sp.target === 0) {
+        sp.val = 0;
+        sp.vel = 0;
+      }
+
+      const lift = -sp.val * 4.5;
+      const sc = 1 + sp.val * 0.085;
+      pill.style.transform =
+        sp.val === 0
+          ? ''
+          : `translate3d(0, ${lift.toFixed(2)}px, 0) scale(${sc.toFixed(4)})`;
+
+      const tickEl = pill.querySelector('.nav-tick');
+      if (tickEl) {
+        const tickScale = 0.5 + sp.val * 1.15;
+        tickEl.style.transform = `translateX(-50%) scaleX(${tickScale.toFixed(3)})`;
+      }
+    });
+  }
+
+  // --- 05 · Hoja Morfable (Emil Kowalski) ---
+  function openMorphSheetOn(pill) {
+    if (!morphSheet || !morphInner || !pill || !navVisible) return;
+    const id = pill.dataset.nav;
+    const note = MATUSCHAK_NOTES[id];
+    if (!note) return;
+
+    const r = pill.getBoundingClientRect();
+    const sheetW = morphSheet.offsetWidth || 304;
+    const x = clamp(r.left + r.width * 0.5 - sheetW * 0.5, 16, vw - sheetW - 16);
+    const wasClosed = morphSheet.dataset.open !== 'true';
+
+    if (wasClosed) {
+      morphSheet.dataset.instantPos = 'true';
+      morphSheet.style.setProperty('--ms-x', `${Math.round(x)}px`);
+      morphSheet.style.top = `${Math.round(r.bottom + 10)}px`;
+      populateMorphContent(note);
+      morphCurrentId = id;
+      void morphSheet.offsetWidth;
+      morphSheet.dataset.open = 'true';
+      requestAnimationFrame(() => {
+        morphSheet.dataset.instantPos = 'false';
+      });
+      return;
+    }
+
+    morphSheet.style.setProperty('--ms-x', `${Math.round(x)}px`);
+    morphSheet.style.top = `${Math.round(r.bottom + 10)}px`;
+
+    if (morphCurrentId !== id) {
+      morphCurrentId = id;
+      clearTimeout(morphSwapTimer);
+      morphInner.classList.add('is-swapping');
+      morphSwapTimer = window.setTimeout(() => {
+        populateMorphContent(note);
+        morphInner.classList.remove('is-swapping');
+      }, 75);
+    }
+  }
+
+  function populateMorphContent(note) {
+    const dot = document.getElementById('morph-dot');
+    const tag = document.getElementById('morph-tag');
+    const title = document.getElementById('morph-title');
+    const desc = document.getElementById('morph-desc');
+    if (dot) dot.style.background = note.ink;
+    if (tag) tag.textContent = note.tag;
+    if (title) title.textContent = note.title;
+    if (desc) desc.textContent = note.preview;
+  }
+
+  function hideMorphSheet() {
+    if (!morphSheet) return;
+    morphSheet.dataset.open = 'false';
+    morphCurrentId = '';
+  }
+
+  // --- 07 · Glosa & Hilo sobre papel (Matuschak + Tufte) ---
+  function syncSidenoteGloss() {
+    if (!sidenoteGloss || !sidenoteContent) return;
+    if (NAV_STYLES[activeStyleIdx].id !== 'sidenote' || !navVisible) {
+      sidenoteGloss.dataset.open = 'false';
+      return;
+    }
+
+    const targetId =
+      (hoveredNavPill && hoveredNavPill.dataset.nav) || sidenotePinnedId;
+    if (!targetId) {
+      sidenoteGloss.dataset.open = 'false';
+      return;
+    }
+
+    const pill = navLinks.find((el) => el.dataset.nav === targetId);
+    const note = MATUSCHAK_NOTES[targetId];
+    if (!pill || !note) return;
+
+    const r = pill.getBoundingClientRect();
+    const glossW = sidenoteGloss.offsetWidth || 280;
+    const x = clamp(r.left + r.width * 0.5 - glossW * 0.5, 18, vw - glossW - 18);
+
+    sidenoteGloss.style.setProperty('--sn-x', `${Math.round(x)}px`);
+    sidenoteGloss.style.top = `${Math.round(r.bottom + 4)}px`;
+    sidenoteGloss.style.setProperty('--sn-ink', note.ink);
+
+    const setCopy = () => {
+      const numEl = document.getElementById('sn-num');
+      const txtEl = document.getElementById('sn-text');
+      if (numEl) numEl.textContent = note.num;
+      if (txtEl) txtEl.textContent = note.body;
+    };
+
+    if (sidenoteGloss.dataset.open !== 'true') {
+      setCopy();
+      sidenoteCurrentId = targetId;
+      sidenoteGloss.dataset.open = 'true';
+    } else if (sidenoteCurrentId !== targetId) {
+      sidenoteCurrentId = targetId;
+      clearTimeout(sidenoteSwapTimer);
+      sidenoteContent.classList.add('is-swapping');
+      sidenoteSwapTimer = window.setTimeout(() => {
+        setCopy();
+        sidenoteContent.classList.remove('is-swapping');
+      }, 70);
+    }
+  }
+
+  // --- 02 · Notas Apiladas (Andy Matuschak) ---
   function hideMatuschakPreview() {
     clearTimeout(mpIntentTimer);
     if (!matuschakPreview) return;
@@ -739,7 +974,7 @@ if (flightCanvas && heroTrack) {
       linkBtn.textContent = note.nextLabel;
       linkBtn.addEventListener('click', () => {
         stackMatuschakNote(note.nextId);
-        setActiveNav(note.nextId);
+        setActiveNav(note.nextId, false);
       });
 
       card.append(top, h3, p, linkBtn);
@@ -760,17 +995,158 @@ if (flightCanvas && heroTrack) {
     renderMatuschakDeck();
   }
 
-  function setActiveNav(id) {
+  // --- 06 · Paleta de Comandos ⌘K (Rauno / Raycast) ---
+  function getCommandItems() {
+    const q = ((cmdInput && cmdInput.value) || '').trim().toLowerCase();
+    const all = [
+      {
+        id: 'acerca',
+        label: 'Ir a Acerca de',
+        hint: '1',
+        ink: '#ff2a85',
+        run: () => {
+          setActiveNav('acerca', true);
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'proyectos',
+        label: 'Ir a Proyectos',
+        hint: '2',
+        ink: '#ffc400',
+        run: () => {
+          setActiveNav('proyectos', true);
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'servicios',
+        label: 'Ir a Servicios',
+        hint: '3',
+        ink: '#00c264',
+        run: () => {
+          setActiveNav('servicios', true);
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'contacto',
+        label: 'Ir a Contacto',
+        hint: '4',
+        ink: '#0099ff',
+        run: () => {
+          setActiveNav('contacto', true);
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'copy-mail',
+        label: emailCopiedFlag
+          ? 'Correo copiado al portapapeles ✓'
+          : 'Copiar correo hola@tecte.example',
+        hint: '↵',
+        ink: '#141518',
+        run: () => {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
+          }
+          emailCopiedFlag = true;
+          renderCommandList();
+          window.setTimeout(() => {
+            emailCopiedFlag = false;
+            closeCommandPalette();
+          }, 420);
+        },
+      },
+      {
+        id: 'open-lab',
+        label: 'Abrir Laboratorio de 25 movimientos ↗',
+        hint: 'Lab',
+        ink: '#8c929c',
+        run: () => {
+          window.location.href = 'index.html';
+        },
+      },
+    ];
+    if (!q) return all;
+    return all.filter((it) => it.label.toLowerCase().includes(q));
+  }
+
+  function renderCommandList() {
+    if (!cmdList) return;
+    const items = getCommandItems();
+    if (cmdFocusIdx >= items.length) cmdFocusIdx = Math.max(0, items.length - 1);
+    cmdList.innerHTML = '';
+
+    items.forEach((it, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'cmd-row' + (idx === cmdFocusIdx ? ' is-focused' : '');
+
+      const left = document.createElement('span');
+      left.className = 'cmd-row-left';
+
+      const dot = document.createElement('span');
+      dot.className = 'cmd-row-dot';
+      dot.style.background = it.ink;
+
+      const txt = document.createElement('span');
+      txt.textContent = it.label;
+      left.append(dot, txt);
+
+      const hint = document.createElement('span');
+      hint.className = 'cmd-row-hint';
+      hint.textContent = it.hint;
+
+      btn.append(left, hint);
+      btn.addEventListener('pointerenter', () => {
+        cmdFocusIdx = idx;
+        const rows = cmdList.querySelectorAll('.cmd-row');
+        rows.forEach((r, rIdx) => r.classList.toggle('is-focused', rIdx === idx));
+      });
+      btn.addEventListener('click', () => it.run());
+      cmdList.appendChild(btn);
+    });
+  }
+
+  function openCommandPalette(viaKeyboard) {
+    if (!cmdBackdrop) return;
+    scrollToRevealNavIfNeeded();
+    cmdOpen = true;
+    cmdFocusIdx = 0;
+    cmdBackdrop.dataset.viaKbd = viaKeyboard ? 'true' : 'false';
+    cmdBackdrop.hidden = false;
+    if (cmdInput) {
+      cmdInput.value = '';
+      renderCommandList();
+      requestAnimationFrame(() => cmdInput.focus());
+    }
+  }
+
+  function closeCommandPalette() {
+    if (!cmdBackdrop) return;
+    cmdOpen = false;
+    cmdBackdrop.hidden = true;
+  }
+
+  function setActiveNav(id, viaKeyboard = false) {
     activeNavId = id;
+    if (viaKeyboard && stickyNav) {
+      stickyNav.dataset.kbdTrigger = 'true';
+      requestAnimationFrame(() => {
+        stickyNav.dataset.kbdTrigger = 'false';
+      });
+    }
     for (const link of navLinks) {
       const isTarget = link.dataset.nav === id;
       link.classList.toggle('is-active', isTarget);
-      if (isTarget && NAV_STYLES[activeStyleIdx].id === 'rauno') {
-        link.classList.add('is-Morphing');
-        window.setTimeout(() => link.classList.remove('is-Morphing'), 140);
+      if (isTarget && !viaKeyboard && NAV_STYLES[activeStyleIdx].id === 'rauno') {
+        link.classList.add('is-morphing');
+        window.setTimeout(() => link.classList.remove('is-morphing'), 140);
       }
     }
-    syncMunariClip();
+    syncPacoThread();
+    syncSidenoteGloss();
   }
 
   function scrollToRevealNavIfNeeded() {
@@ -781,6 +1157,18 @@ if (flightCanvas && heroTrack) {
         behavior: reducedMotion ? 'auto' : 'smooth',
       });
     }
+  }
+
+  function closeAllFloatingSurfaces() {
+    hideRaunoGhost();
+    hideMatuschakPreview();
+    hideMorphSheet();
+    closeCommandPalette();
+    if (pacoThread) pacoThread.dataset.open = 'false';
+    if (navInner) navInner.dataset.dimming = 'false';
+    if (sidenoteGloss) sidenoteGloss.dataset.open = 'false';
+    resetDockTransforms();
+    renderMatuschakDeck();
   }
 
   function applyNavStyle(index, autoReveal = false) {
@@ -801,13 +1189,13 @@ if (flightCanvas && heroTrack) {
       }
     }
 
-    hideMatuschakPreview();
-    hideRaunoGhost();
-    renderMatuschakDeck();
+    sidenotePinnedId = item.id === 'sidenote' ? activeNavId : '';
+    closeAllFloatingSurfaces();
 
     requestAnimationFrame(() => {
       measureBrandSlotOnly();
-      syncMunariClip();
+      syncPacoThread();
+      syncSidenoteGloss();
     });
 
     if (autoReveal) scrollToRevealNavIfNeeded();
@@ -832,7 +1220,7 @@ if (flightCanvas && heroTrack) {
     navDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = '5 estilos de navegación (1–5 o [ ])';
+    heading.textContent = 'Corriente Rauno & Matuschak ([ y ])';
     navDrawer.appendChild(heading);
 
     NAV_STYLES.forEach((st, idx) => {
@@ -890,6 +1278,20 @@ if (flightCanvas && heroTrack) {
       setDrawerOpen(!isOpen);
     });
   }
+  if (cmdTrigger) {
+    cmdTrigger.addEventListener('click', () => openCommandPalette(false));
+  }
+  if (cmdBackdrop) {
+    cmdBackdrop.addEventListener('pointerdown', (e) => {
+      if (e.target === cmdBackdrop) closeCommandPalette();
+    });
+  }
+  if (cmdInput) {
+    cmdInput.addEventListener('input', () => {
+      cmdFocusIdx = 0;
+      renderCommandList();
+    });
+  }
 
   document.addEventListener('pointerdown', (e) => {
     const lab = document.getElementById('nav-lab');
@@ -899,16 +1301,61 @@ if (flightCanvas && heroTrack) {
   });
 
   window.addEventListener('keydown', (e) => {
+    if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      if (cmdOpen) closeCommandPalette();
+      else openCommandPalette(true);
+      return;
+    }
+
+    if (cmdOpen) {
+      const items = getCommandItems();
+      if (e.key === 'Escape') {
+        e.preventDefault();
+        closeCommandPalette();
+      } else if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        cmdFocusIdx = items.length ? (cmdFocusIdx + 1) % items.length : 0;
+        renderCommandList();
+      } else if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        cmdFocusIdx = items.length
+          ? (cmdFocusIdx - 1 + items.length) % items.length
+          : 0;
+        renderCommandList();
+      } else if (e.key === 'Enter' && items[cmdFocusIdx]) {
+        e.preventDefault();
+        items[cmdFocusIdx].run();
+      }
+      return;
+    }
+
     if (e.metaKey || e.ctrlKey || e.altKey) return;
+
+    if (e.key === '/' && NAV_STYLES[activeStyleIdx].id === 'command') {
+      e.preventDefault();
+      openCommandPalette(true);
+      return;
+    }
+
     if (e.key === '[') {
       applyNavStyle(activeStyleIdx - 1, true);
     } else if (e.key === ']') {
       applyNavStyle(activeStyleIdx + 1, true);
-    } else if (e.key >= '1' && e.key <= '5') {
-      applyNavStyle(Number(e.key) - 1, true);
+    } else if (
+      e.key >= '1' &&
+      e.key <= '4' &&
+      navVisible &&
+      NAV_STYLES[activeStyleIdx].id === 'command'
+    ) {
+      const targetPill = navLinks[Number(e.key) - 1];
+      if (targetPill) setActiveNav(targetPill.dataset.nav, true);
     } else if (e.key === 'Escape') {
       setDrawerOpen(false);
       hideMatuschakPreview();
+      hideMorphSheet();
+      sidenotePinnedId = '';
+      syncSidenoteGloss();
     }
   });
 
@@ -916,51 +1363,75 @@ if (flightCanvas && heroTrack) {
     pill.addEventListener('pointerenter', () => {
       hoveredNavPill = pill;
       const modeId = NAV_STYLES[activeStyleIdx].id;
-      if (modeId === 'munari') {
-        syncMunariClip();
-      } else if (modeId === 'rauno') {
+      if (modeId === 'rauno') {
         showRaunoGhostOn(pill);
       } else if (modeId === 'matuschak') {
         openMatuschakPreviewFor(pill);
+      } else if (modeId === 'paco') {
+        syncPacoThread();
+      } else if (modeId === 'morph') {
+        openMorphSheetOn(pill);
+      } else if (modeId === 'sidenote') {
+        syncSidenoteGloss();
       }
     });
 
     pill.addEventListener('pointerleave', () => {
       if (hoveredNavPill === pill) hoveredNavPill = null;
       const modeId = NAV_STYLES[activeStyleIdx].id;
-      if (modeId === 'munari') {
-        syncMunariClip();
-      } else if (modeId === 'matuschak') {
+      if (modeId === 'matuschak') {
         hideMatuschakPreview();
+      } else if (modeId === 'paco') {
+        syncPacoThread();
+      } else if (modeId === 'sidenote') {
+        syncSidenoteGloss();
       }
     });
 
     pill.addEventListener('click', (e) => {
       e.preventDefault();
       const id = pill.dataset.nav;
-      setActiveNav(id);
-      if (NAV_STYLES[activeStyleIdx].id === 'matuschak') {
+      setActiveNav(id, false);
+      const modeId = NAV_STYLES[activeStyleIdx].id;
+      if (modeId === 'matuschak') {
         hideMatuschakPreview();
         stackMatuschakNote(id);
+      } else if (modeId === 'morph') {
+        openMorphSheetOn(pill);
+      } else if (modeId === 'sidenote') {
+        sidenotePinnedId = sidenotePinnedId === id ? '' : id;
+        syncSidenoteGloss();
       }
     });
   }
 
   if (navInner) {
+    navInner.addEventListener('pointermove', (e) => {
+      pointerX = e.clientX;
+      pointerY = e.clientY;
+      pointerInNav = true;
+    });
+
     navInner.addEventListener('pointerleave', () => {
       hoveredNavPill = null;
-      syncMunariClip();
+      pointerInNav = false;
       hideRaunoGhost();
       hideMatuschakPreview();
+      hideMorphSheet();
+      syncPacoThread();
+      syncSidenoteGloss();
     });
   }
 
   if (brandSlot) {
     brandSlot.addEventListener('pointerenter', () => {
       hoveredNavPill = null;
-      syncMunariClip();
+      pointerInNav = false;
       hideRaunoGhost();
       hideMatuschakPreview();
+      hideMorphSheet();
+      syncPacoThread();
+      syncSidenoteGloss();
     });
   }
 
@@ -1005,7 +1476,8 @@ if (flightCanvas && heroTrack) {
         navRect = { left: vw * 0.5 - 170, top: 18, width: 340, height: 132 };
       }
     }
-    syncMunariClip();
+    syncPacoThread();
+    syncSidenoteGloss();
     syncScrollTarget();
   }
 
@@ -1086,6 +1558,7 @@ if (flightCanvas && heroTrack) {
     if (!reducedMotion) {
       time += dt;
       choreographer.stepViralMolnar(dt);
+      stepDockPhysics(dt);
       const alpha = 1.0 - Math.exp(-dt * 11.5);
       smoothScrollT += (targetScrollT - smoothScrollT) * alpha;
       // Garantía física: si el usuario ya scrolleó más allá de la pista fijada del periódico,
@@ -1110,12 +1583,11 @@ if (flightCanvas && heroTrack) {
         navJumpBtn.dataset.atNav = navVisible ? 'true' : 'false';
       }
       if (navVisible) {
-        syncMunariClip();
+        syncPacoThread();
+        syncSidenoteGloss();
         renderMatuschakDeck();
       } else {
-        hideRaunoGhost();
-        hideMatuschakPreview();
-        renderMatuschakDeck();
+        closeAllFloatingSurfaces();
       }
     }
 
@@ -1129,7 +1601,8 @@ if (flightCanvas && heroTrack) {
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {
       measureBrandSlotOnly();
-      syncMunariClip();
+      syncPacoThread();
+      syncSidenoteGloss();
     });
   }
 
