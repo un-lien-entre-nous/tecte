@@ -142,10 +142,14 @@ function buildAbacusSlots(word) {
 
 export class WordChoreographer {
   constructor() {
-    this.word = compileWordDots();
     this.cols = 45;
     this.rows = 25;
-    this.modeId = 21;
+    this.modeId = 10;
+    this.setWord(compileWordDots());
+  }
+
+  setWord(wordData) {
+    this.word = wordData;
 
     this.dotThresholds = this.word.dots.map((d, idx) => {
       const wave =

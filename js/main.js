@@ -1,4 +1,9 @@
 import { MODE_CATALOG, WordChoreographer } from './choreography.js';
+import {
+  TYPOGRAPHY_STYLES,
+  compileCursiveWordDots,
+  compileWordDots,
+} from './glyphs.js';
 import { COLOR_CHORDS, sampleInks, toCssRgb } from './palettes.js';
 import { PosterRenderer } from './renderer.js';
 
@@ -13,7 +18,7 @@ const activeTitleEl = document.getElementById('active-title');
 
 const chordPillBtn = document.getElementById('chord-pill');
 const chordLabelEl = document.getElementById('chord-label');
-const skewToggleBtn = document.getElementById('skew-toggle');
+const typoPillBtn = document.getElementById('typo-pill');
 const swatchEls = Array.from(document.querySelectorAll('#chord-swatches .swatch'));
 
 const choreographer = new WordChoreographer();
@@ -23,23 +28,45 @@ let elapsed = 0;
 let lastFrame = performance.now();
 let rafId = 0;
 let chordIndex = 0;
-let isItalic = true;
+let typoIndex = 0;
 
-function applySkew(italic) {
-  isItalic = italic;
-  renderer.setSkew(isItalic ? 0.24 : 0.0);
-  if (skewToggleBtn) {
-    skewToggleBtn.classList.toggle('is-italic', isItalic);
-    skewToggleBtn.setAttribute('aria-pressed', isItalic ? 'true' : 'false');
-    skewToggleBtn.textContent = isItalic ? 'Cursiva' : 'Recta';
+function applyTypography(index) {
+  typoIndex =
+    ((index % TYPOGRAPHY_STYLES.length) + TYPOGRAPHY_STYLES.length) %
+    TYPOGRAPHY_STYLES.length;
+  const style = TYPOGRAPHY_STYLES[typoIndex];
+  const wordData =
+    style.id === 'modular'
+      ? compileWordDots()
+      : compileCursiveWordDots(style.id);
+
+  choreographer.setWord(wordData);
+  renderer.setSkew(0.0);
+
+  if (typoPillBtn) {
+    const isScript = style.id !== 'modular';
+    typoPillBtn.classList.toggle('is-italic', isScript);
+    typoPillBtn.textContent = style.shortLabel;
   }
-  drawFrame();
+
+  updateSize();
+
+  if (style.id !== 'modular' && document.fonts && document.fonts.load) {
+    const fontSpec = `${style.fontStyle} ${style.fontWeight} 64px ${style.fontFamily}`;
+    if (!document.fonts.check(fontSpec)) {
+      document.fonts.load(fontSpec, 'Tecté').then(() => {
+        if (TYPOGRAPHY_STYLES[typoIndex]?.id === style.id) {
+          applyTypography(typoIndex);
+        }
+      });
+    }
+  }
 }
 
-if (skewToggleBtn) {
-  skewToggleBtn.addEventListener('click', (e) => {
+if (typoPillBtn) {
+  typoPillBtn.addEventListener('click', (e) => {
     e.stopPropagation();
-    applySkew(!isItalic);
+    applyTypography(typoIndex + 1);
   });
 }
 
@@ -191,9 +218,17 @@ window.addEventListener('resize', updateSize, { passive: true });
 
 buildCatalogUI();
 applyChord(0);
-applySkew(false);
 selectMode(10); // Inicia en 10 · Desorden 1% (Molnár) con relevo cromático por barrido
-updateSize();
+applyTypography(0); // Inicia en Cursiva Elegante (Parisienne) integrada al motor WebGL2
+
+if (document.fonts && document.fonts.ready) {
+  document.fonts.ready.then(() => {
+    if (TYPOGRAPHY_STYLES[typoIndex]?.id !== 'modular') {
+      applyTypography(typoIndex);
+    }
+  });
+}
+
 lastFrame = performance.now();
 rafId = requestAnimationFrame(tick);
 

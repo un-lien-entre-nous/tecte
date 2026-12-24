@@ -355,12 +355,20 @@ export class PosterRenderer {
     this.canvas.style.width = `${cssW}px`;
     this.canvas.style.height = `${cssH}px`;
 
-    const idealCssCell = Math.max(22, Math.min(cssW / 45, cssH / 24));
-    const maxCssCellForWord = cssW / 34;
-    const cellCss = Math.max(9, Math.min(idealCssCell, maxCssCellForWord));
+    const wordW = this.choreographer.word?.width ?? 30;
+    const wordH = this.choreographer.word?.height ?? 9;
+    const targetCols = Math.max(45, Math.round(wordW * 1.48));
+    const targetRows = Math.max(24, Math.round(wordH * 2.15));
+    const minCols = Math.max(34, wordW + 4);
+    const minRows = Math.max(14, wordH + 4);
 
-    const newCols = Math.max(34, Math.floor(cssW / cellCss));
-    const newRows = Math.max(14, Math.floor(cssH / cellCss));
+    const minCell = wordW > 36 ? 6 : 9;
+    const idealCssCell = Math.min(cssW / targetCols, cssH / targetRows);
+    const maxCssCellForWord = Math.min(cssW / minCols, cssH / minRows);
+    const cellCss = Math.max(minCell, Math.min(idealCssCell, maxCssCellForWord));
+
+    const newCols = Math.max(minCols, Math.floor(cssW / cellCss));
+    const newRows = Math.max(minRows, Math.floor(cssH / cellCss));
 
     const cellPx = cellCss * this.dpr;
     const offsetX = Math.floor((this.width - newCols * cellPx) * 0.5);

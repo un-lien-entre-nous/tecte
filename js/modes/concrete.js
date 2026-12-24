@@ -67,8 +67,9 @@ export function mode10MolnarOnePercent(ctx, gridBytes, time) {
 
   // Relevo cromático por barrido continuo: la pequeña onda del ~1% recorre
   // T -> e -> c -> t -> é y va pintando cada letra del siguiente color a su paso.
-  const pos = time * 4.5;
-  const halfWindow = 4.0;
+  const pos = time * (N / 22.5);
+  const halfWindow = Math.max(4.0, N * 0.042);
+  const ampScale = Math.max(1.0, ctx.word.height / 9.0);
 
   for (let i = 0; i < N; i++) {
     const d = dots[i];
@@ -96,8 +97,8 @@ export function mode10MolnarOnePercent(ctx, gridBytes, time) {
     const excursion = 0.5 - 0.5 * Math.cos(u * Math.PI * 2.0);
 
     const angle = i * 2.39996 + m * 1.17;
-    const stepR = Math.sin(angle) * 3.0 * excursion;
-    const stepC = Math.cos(angle) * 3.4 * excursion;
+    const stepR = Math.sin(angle) * 3.0 * ampScale * excursion;
+    const stepC = Math.cos(angle) * 3.4 * ampScale * excursion;
 
     const rf = clamp(homeR + stepR, 1, ctx.rows - 2);
     const cf = clamp(homeC + stepC, 1, ctx.cols - 2);
