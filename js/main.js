@@ -3,6 +3,7 @@ import {
   TYPOGRAPHY_STYLES,
   compileCursiveWordDots,
   compileWordDots,
+  invalidateTypographyCache,
 } from './glyphs.js';
 import { COLOR_CHORDS, sampleInks, toCssRgb } from './palettes.js';
 import { PosterRenderer } from './renderer.js';
@@ -30,18 +31,24 @@ let rafId = 0;
 let chordIndex = 0;
 let typoIndex = 0;
 
+function ensureStyleFontLoaded(style) {
+  if (!style.fontLoadSpec || !document.fonts || !document.fonts.load) return;
+  if (document.fonts.check(style.fontLoadSpec, 'Tecté')) return;
+
+  document.fonts.load(style.fontLoadSpec, 'Tecté').then((loadedFaces) => {
+    if (!loadedFaces || loadedFaces.length === 0) return;
+    invalidateTypographyCache(style.id);
+    if (TYPOGRAPHY_STYLES[typoIndex]?.id === style.id) {
+      applyTypography(typoIndex);
+    }
+  });
+}
+
 function applyTypography(index) {
   typoIndex =
     ((index % TYPOGRAPHY_STYLES.length) + TYPOGRAPHY_STYLES.length) %
     TYPOGRAPHY_STYLES.length;
   const style = TYPOGRAPHY_STYLES[typoIndex];
-  const wordData =
-    style.id === 'modular'
-      ? compileWordDots()
-      : compileCursiveWordDots(style.id);
-
-  choreographer.setWord(wordData);
-  renderer.setSkew(0.0);
 
   if (typoPillBtn) {
     const isScript = style.id !== 'modular';
@@ -49,18 +56,15 @@ function applyTypography(index) {
     typoPillBtn.textContent = style.shortLabel;
   }
 
-  updateSize();
+  const wordData =
+    style.id === 'modular'
+      ? compileWordDots()
+      : compileCursiveWordDots(style.id);
 
-  if (style.id !== 'modular' && document.fonts && document.fonts.load) {
-    const fontSpec = `${style.fontStyle} ${style.fontWeight} 64px ${style.fontFamily}`;
-    if (!document.fonts.check(fontSpec)) {
-      document.fonts.load(fontSpec, 'Tecté').then(() => {
-        if (TYPOGRAPHY_STYLES[typoIndex]?.id === style.id) {
-          applyTypography(typoIndex);
-        }
-      });
-    }
-  }
+  choreographer.setWord(wordData);
+  renderer.setSkew(0.0);
+  updateSize();
+  ensureStyleFontLoaded(style);
 }
 
 if (typoPillBtn) {
@@ -221,12 +225,11 @@ applyChord(0);
 selectMode(10); // Inicia en 10 · Desorden 1% (Molnár) con relevo cromático por barrido
 applyTypography(0); // Inicia en Cursiva Elegante (Parisienne) integrada al motor WebGL2
 
-if (document.fonts && document.fonts.ready) {
-  document.fonts.ready.then(() => {
-    if (TYPOGRAPHY_STYLES[typoIndex]?.id !== 'modular') {
-      applyTypography(typoIndex);
-    }
-  });
+// Precarga en segundo plano todas las fuentes cursivas sin bloquear el hilo principal
+for (const style of TYPOGRAPHY_STYLES) {
+  if (style.fontLoadSpec) {
+    ensureStyleFontLoaded(style);
+  }
 }
 
 lastFrame = performance.now();

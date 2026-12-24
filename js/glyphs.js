@@ -68,44 +68,48 @@ export const TYPOGRAPHY_STYLES = [
     label: 'Cursiva · Parisienne',
     shortLabel: 'Parisienne',
     fontFamily: '"Parisienne", Georgia, serif',
+    fontLoadSpec: '400 64px "Parisienne"',
     fontWeight: '400',
     fontStyle: 'normal',
-    targetRows: 22,
-    strokeRatio: 0.026,
-    threshold: 0.22,
+    targetRows: 19,
+    strokeRatio: 0.028,
+    threshold: 0.24,
   },
   {
     id: 'allura',
     label: 'Cursiva · Allura',
     shortLabel: 'Allura',
     fontFamily: '"Allura", Georgia, serif',
+    fontLoadSpec: '400 64px "Allura"',
     fontWeight: '400',
     fontStyle: 'normal',
-    targetRows: 23,
-    strokeRatio: 0.026,
-    threshold: 0.22,
+    targetRows: 20,
+    strokeRatio: 0.030,
+    threshold: 0.23,
   },
   {
     id: 'pinyon',
     label: 'Cursiva · Pinyon',
     shortLabel: 'Pinyon',
     fontFamily: '"Pinyon Script", Georgia, serif',
+    fontLoadSpec: '400 64px "Pinyon Script"',
     fontWeight: '400',
     fontStyle: 'normal',
-    targetRows: 24,
-    strokeRatio: 0.032,
-    threshold: 0.20,
+    targetRows: 20,
+    strokeRatio: 0.036,
+    threshold: 0.21,
   },
   {
     id: 'cormorant',
     label: 'Cursiva · Cormorant',
     shortLabel: 'Cormorant',
     fontFamily: '"Cormorant Garamond", Georgia, serif',
+    fontLoadSpec: 'italic 600 64px "Cormorant Garamond"',
     fontWeight: '600',
     fontStyle: 'italic',
-    targetRows: 21,
+    targetRows: 18,
     strokeRatio: 0.020,
-    threshold: 0.24,
+    threshold: 0.26,
   },
   {
     id: 'modular',
@@ -113,6 +117,16 @@ export const TYPOGRAPHY_STYLES = [
     shortLabel: 'Modular',
   },
 ];
+
+const compiledWordCache = new Map();
+
+export function invalidateTypographyCache(styleId) {
+  if (styleId) {
+    compiledWordCache.delete(styleId);
+  } else {
+    compiledWordCache.clear();
+  }
+}
 
 const KERN = {
   'T:e': 0, // la 'e' entra ópticamente bajo el ala derecha de la 'T' (2 huecos al tallo)
@@ -174,19 +188,21 @@ export function compileCursiveWordDots(styleId = 'parisienne') {
     return compileWordDots();
   }
 
-  const word = 'Tecté';
-  const targetRows = style.targetRows || 22;
-  const ss = 4; // supermuestreo 4× por celda de retícula
-  const padCells = 8;
+  if (compiledWordCache.has(styleId)) {
+    return compiledWordCache.get(styleId);
+  }
 
+  const word = 'Tecté';
+  const targetRows = style.targetRows || 19;
+
+  // Lienzo amplio para no recortar nunca florituras, ascendentes ni tilde
   const canvas = document.createElement('canvas');
-  canvas.width = 140 * ss;
-  canvas.height = (targetRows + padCells * 2) * ss;
+  canvas.width = 960;
+  canvas.height = 360;
   const ctx = canvas.getContext('2d', { willReadFrequently: true });
   if (!ctx) return compileWordDots();
 
-  // Escala inicial de fuente para medir caja real
-  const probeSize = targetRows * ss * 1.15;
+  const probeSize = 148;
   const makeFont = (px) => `${style.fontStyle} ${style.fontWeight} ${px}px ${style.fontFamily}`;
 
   ctx.clearRect(0, 0, canvas.width, canvas.height);
@@ -194,13 +210,13 @@ export function compileCursiveWordDots(styleId = 'parisienne') {
   ctx.textAlign = 'left';
   ctx.textBaseline = 'alphabetic';
 
-  const baseX = padCells * ss;
-  const baseY = Math.round(canvas.height * 0.68);
+  const baseX = 120;
+  const baseY = 235;
   ctx.fillStyle = '#000000';
   ctx.strokeStyle = '#000000';
   ctx.lineJoin = 'round';
   ctx.lineCap = 'round';
-  ctx.lineWidth = Math.max(1, probeSize * style.strokeRatio);
+  ctx.lineWidth = Math.max(1.5, probeSize * style.strokeRatio);
   ctx.strokeText(word, baseX, baseY);
   ctx.fillText(word, baseX, baseY);
 
@@ -324,9 +340,11 @@ export function compileCursiveWordDots(styleId = 'parisienne') {
   });
 
   const dots = trimmed.map((d, id) => ({ id, ...d }));
-  return {
+  const result = {
     dots,
     width: maxC - minC + 1,
     height: maxR - minR + 1,
   };
+  compiledWordCache.set(styleId, result);
+  return result;
 }

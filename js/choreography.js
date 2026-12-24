@@ -73,31 +73,42 @@ export const MODE_CATALOG = [
 ];
 
 function buildConnectedGrowthOrder(dots, startIndex) {
-  const visited = new Uint8Array(dots.length);
-  const order = [];
-  visited[startIndex] = 1;
-  order.push(dots[startIndex]);
+  const n = dots.length;
+  if (n === 0) return [];
 
-  while (order.length < dots.length) {
+  // Algoritmo de Prim en O(N²) (antes O(N³)) para cambio instantáneo de tipografía
+  const visited = new Uint8Array(n);
+  const minDist = new Float32Array(n);
+  minDist.fill(Infinity);
+
+  const order = new Array(n);
+  let current = Math.max(0, Math.min(n - 1, startIndex));
+
+  for (let step = 0; step < n; step++) {
+    visited[current] = 1;
+    order[step] = dots[current];
+
+    const a = dots[current];
     let bestNext = -1;
     let bestDist = Infinity;
 
-    for (let v = 0; v < order.length; v++) {
-      const a = order[v];
-      for (let u = 0; u < dots.length; u++) {
-        if (visited[u]) continue;
-        const b = dots[u];
-        const d2 = (a.dr - b.dr) ** 2 + (a.dc - b.dc) ** 2;
-        if (d2 < bestDist) {
-          bestDist = d2;
-          bestNext = u;
-        }
+    for (let u = 0; u < n; u++) {
+      if (visited[u]) continue;
+      const b = dots[u];
+      const dr = a.dr - b.dr;
+      const dc = a.dc - b.dc;
+      const d2 = dr * dr + dc * dc;
+      if (d2 < minDist[u]) {
+        minDist[u] = d2;
+      }
+      if (minDist[u] < bestDist) {
+        bestDist = minDist[u];
+        bestNext = u;
       }
     }
 
     if (bestNext === -1) break;
-    visited[bestNext] = 1;
-    order.push(dots[bestNext]);
+    current = bestNext;
   }
 
   return order;
