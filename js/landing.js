@@ -294,7 +294,7 @@ function applyAccent(meta) {
   const root = document.documentElement.style;
   root.setProperty('--accent', meta.accent);
   root.setProperty('--accent-ink', meta.accentInk);
-  kickerTextEl.textContent = meta.kicker;
+  if (kickerTextEl) kickerTextEl.textContent = meta.kicker;
 }
 
 function openSection(sectionId) {
@@ -321,13 +321,15 @@ function openSection(sectionId) {
     );
   }
 
-  stageEl.dataset.active = sectionId;
-  stageEl.hidden = false;
-  heroHint.classList.add('is-hidden');
+  if (stageEl) {
+    stageEl.dataset.active = sectionId;
+    stageEl.hidden = false;
+  }
+  if (heroHint) heroHint.classList.add('is-hidden');
   choreographer.setSectionState(true, meta.plate);
 
   requestAnimationFrame(() => {
-    stageEl.dataset.open = 'true';
+    if (stageEl) stageEl.dataset.open = 'true';
   });
 }
 
@@ -339,13 +341,13 @@ function closeSection() {
     btn.setAttribute('aria-expanded', 'false');
   }
 
-  stageEl.dataset.open = 'false';
-  heroHint.classList.remove('is-hidden');
+  if (stageEl) stageEl.dataset.open = 'false';
+  if (heroHint) heroHint.classList.remove('is-hidden');
   choreographer.setSectionState(false, -1);
 
   clearTimeout(closeTimer);
   closeTimer = window.setTimeout(() => {
-    if (!activeSection) {
+    if (!activeSection && stageEl) {
       stageEl.hidden = true;
     }
   }, 240);
@@ -381,7 +383,7 @@ for (const btn of previewPlateButtons) {
   });
 }
 
-closeBtn.addEventListener('click', closeSection);
+if (closeBtn) closeBtn.addEventListener('click', closeSection);
 
 window.addEventListener('keydown', (e) => {
   if (e.key === 'Escape' && activeSection) {
@@ -389,11 +391,13 @@ window.addEventListener('keydown', (e) => {
   }
 });
 
-stageEl.addEventListener('click', (e) => {
-  if (e.target === stageEl) {
-    closeSection();
-  }
-});
+if (stageEl) {
+  stageEl.addEventListener('click', (e) => {
+    if (e.target === stageEl) {
+      closeSection();
+    }
+  });
+}
 
 if (contactForm) {
   contactForm.addEventListener('submit', (e) => {
