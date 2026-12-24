@@ -6,17 +6,23 @@ import { clamp, easeInOutCubic, hash01, smoothstep } from './modes/utils.js';
 import { sampleInks } from './palettes.js';
 import { PosterRenderer } from './renderer.js';
 
+const LETTER_STAGGER = [0.0, 0.085, 0.155, 0.215, 0.265];
+
 /**
- * Coreografía 100% idéntica byte a byte al Laboratorio:
- * - En scroll = 0 (Hero): ejecuta directamente `mode21JacquardLoom` sobre
- *   coordenadas enteras exactas (mismos radios SDF, mismos puentes líquidos
- *   smin y mismos anillos Martens de centro blanco que en el Lab), con zoom
- *   gigante abajo a la izquierda sobre el periódico de 1922.
- * - En scroll = 1 (Centro superior sin fondo): ejecuta directamente
- *   `mode10MolnarOnePercent` sobre coordenadas enteras exactas.
- * - En 0 < scroll < 1: cada bola viaja suavemente en espacio SDF entre su
- *   estado exacto de Jacquard y su estado exacto de 1% Molnár mientras
- *   `u_gridFrame` hace zoom continuo hacia el hueco central superior.
+ * Coreografía en 3 actos sobre el motor WebGL2 SDF original (WordChoreographer):
+ * - Acto 0 (scroll = 0): `mode21JacquardLoom` idéntico byte a byte al Lab,
+ *   gigante abajo a la izquierda sobre el periódico de 1922 fijado.
+ * - Acto I (0.00 -> 0.32, SIN encoger la cámara): las 478 bolas grandes se
+ *   deshilan letra por letra (T -> e -> c -> t -> é -> ´) siguiendo su hilo
+ *   de urdimbre vertical o trama horizontal del telar, abriéndose en 4 cintas
+ *   cromáticas (Munari Cielo) que se trenzan sobre el periódico provocando
+ *   cruces reales con anillos Martens de centro blanco.
+ * - Acto II (0.30 -> 0.86): con la palabra ya disuelta en 4 corrientes de bolas
+ *   trenzadas (nunca escalando un bloque rígido), el vórtice converge hacia el
+ *   hueco central superior mientras la retícula condensa su escala.
+ * - Acto III (0.74 -> 1.00): las bolas cristalizan y se funden (smin) letra por
+ *   letra en el centro superior para entregar `mode10MolnarOnePercent` idéntico
+ *   byte a byte al Lab, justo antes de que el periódico suba al hacer scroll.
  */
 export class LandingExactChoreographer extends WordChoreographer {
   constructor(firmaWord) {
@@ -32,13 +38,29 @@ export class LandingExactChoreographer extends WordChoreographer {
     this.navCol = 4;
     this.waypointMode = 'hero';
 
+    const N = this.word.dots.length;
     this.flightMeta = this.word.dots.map((d, i) => {
       const h1 = hash01(i * 13.7 + 1.3);
       const h2 = hash01(i * 29.1 + 4.7);
+      const h3 = hash01(i * 43.9 + 9.2);
+      const isAcute = d.letterIndex === 4 && d.localR <= 2;
+
+      // Desfase no uniforme: brechas que se acortan de T hacia é, con la tilde al final
+      const baseLag = isAcute
+        ? 0.315
+        : LETTER_STAGGER[d.letterIndex] ?? 0.2;
+      const lag =
+        baseLag + (d.dc / this.word.width) * 0.045 + h1 * 0.045;
+
+      const streamPlate = (d.letterIndex + (i % 2) * 2 + (h3 > 0.5 ? 1 : 0)) & 3;
+
       return {
-        lag: (d.dc / this.word.width) * 0.24 + h1 * 0.14,
-        arcR: (h1 - 0.5) * 7.5 - (i % 2 === 0 ? 3.2 : -2.4),
-        arcC: (h2 - 0.5) * 10.0,
+        lag,
+        h1,
+        h2,
+        h3,
+        streamPlate,
+        orbitPhase: (i / N) * Math.PI * 2.2 + streamPlate * (Math.PI * 0.5),
       };
     });
   }
@@ -66,7 +88,7 @@ export class LandingExactChoreographer extends WordChoreographer {
   writeGrid(gridBytes, time) {
     gridBytes.fill(0);
 
-    // Extremos exactos: ejecuta las funciones originales del Lab sin alterar 1 solo bit
+    // Extremos exactos: 0 bytes de diferencia respecto al Lab
     if (this.scrollT <= 0.0005) {
       this.waypointMode = 'hero';
       mode21JacquardLoom(this, gridBytes, time);
@@ -79,7 +101,6 @@ export class LandingExactChoreographer extends WordChoreographer {
       return;
     }
 
-    // Vuelo intermedio continuo entre el estado exacto de Jacquard y el de 1% Molnár
     const dots = this.word.dots;
     const N = dots.length;
     const sT = this.scrollT;
@@ -91,14 +112,17 @@ export class LandingExactChoreographer extends WordChoreographer {
     const mHalfWindow = Math.max(4.0, N * 0.042);
     const mAmpScale = Math.max(1.0, this.word.height / 9.0);
 
+    const navMidR = this.navRow + this.word.height * 0.48;
+    const navMidC = this.navCol + this.word.width * 0.5;
+
     for (let i = 0; i < N; i++) {
       const d = dots[i];
       const fm = this.flightMeta[i];
 
-      const localT = clamp((sT * 1.38 - fm.lag) / (1.38 - 0.38), 0, 1);
+      const localT = clamp((sT - fm.lag) / (1.0 - 0.39), 0, 1);
       const u = easeInOutCubic(localT);
 
-      // 1. Posición y color exactos de mode21JacquardLoom
+      // --- 1. Estado origen exacto: 21 · Telar de Jacquard ---
       const isWarp = i % 2 === 0;
       const jLag =
         (isWarp ? d.dc / this.word.width : d.dr / this.word.height) * 0.16;
@@ -125,17 +149,17 @@ export class LandingExactChoreographer extends WordChoreographer {
           d.localR === 3 &&
           (d.localC === 0 || d.localC === 3));
 
-      let jR = jTargetR;
-      let jC = jTargetC;
+      let p0R = jTargetR;
+      let p0C = jTargetC;
       if (isWarp) {
         const rawR = jTargetR + jOffset * this.rows;
-        jR = ((rawR % this.rows) + this.rows) % this.rows;
+        p0R = ((rawR % this.rows) + this.rows) % this.rows;
       } else {
         const rawC = jTargetC + jOffset * this.cols;
-        jC = ((rawC % this.cols) + this.cols) % this.cols;
+        p0C = ((rawC % this.cols) + this.cols) % this.cols;
       }
 
-      // 2. Posición y color exactos de mode10MolnarOnePercent
+      // --- 2. Estado destino exacto: 10 · Desorden 1% (Molnár) ---
       const mHomeR = this.navRow + d.dr;
       const mHomeC = this.navCol + d.dc;
       const visitFloat = (mPos - i) / N;
@@ -144,20 +168,20 @@ export class LandingExactChoreographer extends WordChoreographer {
       const mBefore = ((m % 4) + 4) % 4;
       const mAfter = (((m + 1) % 4) + 4) % 4;
 
-      let mR = mHomeR;
-      let mC = mHomeC;
+      let p3R = mHomeR;
+      let p3C = mHomeC;
       let mPlate = delta <= 0 ? mBefore : mAfter;
 
       if (delta > -mHalfWindow && delta < mHalfWindow) {
         const wU = (delta + mHalfWindow) / (2.0 * mHalfWindow);
         const excursion = 0.5 - 0.5 * Math.cos(wU * Math.PI * 2.0);
         const angle = i * 2.39996 + m * 1.17;
-        mR = clamp(
+        p3R = clamp(
           mHomeR + Math.sin(angle) * 3.0 * mAmpScale * excursion,
           1,
           this.rows - 2
         );
-        mC = clamp(
+        p3C = clamp(
           mHomeC + Math.cos(angle) * 3.4 * mAmpScale * excursion,
           1,
           this.cols - 2
@@ -165,12 +189,65 @@ export class LandingExactChoreographer extends WordChoreographer {
         mPlate = wU < 0.28 ? mBefore : mAfter;
       }
 
-      // 3. Interpolación curva en cinta de bolas entre ambos estados exactos
-      const pulse = Math.sin(u * Math.PI);
-      const rf = jR + (mR - jR) * u + fm.arcR * pulse;
-      const cf = clamp(jC + (mC - jC) * u + fm.arcC * pulse, 0, this.cols - 1);
+      // --- 3. Trayectoria Bézier cúbica en 3 actos ---
+      // P1 (Deshilado del Telar): la urdimbre sube por su columna del periódico;
+      // la trama se desliza horizontalmente abriendo toda la página.
+      let p1R;
+      let p1C;
+      if (isWarp) {
+        p1R = 1.5 + fm.h1 * (this.rows * 0.34);
+        p1C = clamp(
+          p0C + (fm.h2 - 0.35) * 14.0,
+          1.5,
+          this.cols - 2.5
+        );
+      } else {
+        p1R = clamp(
+          p0R - 5.0 - fm.h1 * (this.rows * 0.38),
+          1.5,
+          this.rows - 2.5
+        );
+        p1C = clamp(
+          this.cols * (0.22 + 0.68 * fm.h2),
+          1.5,
+          this.cols - 2.5
+        );
+      }
 
-      if (u < 0.5) {
+      // P2 (Trenzado de 4 cintas cromáticas en vórtice alrededor del centro)
+      const swirlAng = fm.orbitPhase + time * 0.55;
+      const radC = 11.5 + fm.h1 * 11.0;
+      const radR = 6.5 + fm.h2 * 6.5;
+      const p2R = clamp(
+        navMidR + Math.sin(swirlAng) * radR,
+        1.5,
+        this.rows - 2.5
+      );
+      const p2C = clamp(
+        navMidC + Math.cos(swirlAng) * radC,
+        1.5,
+        this.cols - 2.5
+      );
+
+      const omu = 1.0 - u;
+      const b0 = omu * omu * omu;
+      const b1 = 3.0 * omu * omu * u;
+      const b2 = 3.0 * omu * u * u;
+      const b3 = u * u * u;
+
+      const rf = b0 * p0R + b1 * p1R + b2 * p2R + b3 * p3R;
+      const cf = clamp(
+        b0 * p0C + b1 * p1C + b2 * p2C + b3 * p3C,
+        0.0,
+        this.cols - 1.0
+      );
+
+      // Colorimetría por acto:
+      // - Despegue (u < 0.22): conserva las tintas del Telar de Jacquard.
+      // - Trenza en vuelo (0.22 <= u < 0.74): las 4 cintas de Munari Cielo se cruzan
+      //   generando chispas Martens de centro blanco sobre el periódico.
+      // - Cristalización (u >= 0.74): adopta el relevo cromático 1% Molnár al aterrizar.
+      if (u < 0.22) {
         if (isWarp) {
           this.depositVerticalWrapHole(gridBytes, rf, cf, jBaseP, 0.96);
         } else {
@@ -196,6 +273,14 @@ export class LandingExactChoreographer extends WordChoreographer {
             );
           }
         }
+      } else if (u < 0.74) {
+        this.depositHole(
+          gridBytes,
+          clamp(rf, 0, this.rows - 1),
+          cf,
+          fm.streamPlate,
+          0.95
+        );
       } else {
         this.depositHole(
           gridBytes,
@@ -211,7 +296,7 @@ export class LandingExactChoreographer extends WordChoreographer {
 
 const hasDOM = typeof document !== 'undefined';
 const flightCanvas = hasDOM ? document.getElementById('tecte-flight') : null;
-const heroSection = hasDOM ? document.getElementById('hero') : null;
+const heroTrack = hasDOM ? document.getElementById('hero') : null;
 const stickyNav = hasDOM ? document.getElementById('sticky-nav') : null;
 const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
 const navLinks = hasDOM
@@ -221,7 +306,7 @@ const sections = hasDOM
   ? Array.from(document.querySelectorAll('section[id]'))
   : [];
 
-if (flightCanvas && heroSection) {
+if (flightCanvas && heroTrack) {
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
@@ -244,6 +329,7 @@ if (flightCanvas && heroSection) {
   let cellCssHero = 24;
   let offXHero = 0;
   let offYHero = 0;
+  let pinDistance = vh * 1.45;
 
   let navRect = { left: vw * 0.5 - 126, top: 18, width: 252, height: 99 };
   let targetScrollT = 0;
@@ -261,7 +347,10 @@ if (flightCanvas && heroSection) {
 
     renderer.resizeViewport(vw, vh, dpr);
 
-    // Retícula entera exacta a pantalla completa con zoom gigante (~86% de ancho para Firma 51×21)
+    // Distancia de fijación del periódico: toda la transformación termina ANTES de que el periódico suba
+    pinDistance = Math.max(vh * 0.8, (heroTrack.offsetHeight || vh * 2.45) - vh);
+
+    // Retícula entera exacta a pantalla completa con zoom gigante (~86% de ancho)
     const idealCell = Math.min(
       (vw * 0.86) / firma.width,
       (vh * 0.62) / firma.height
@@ -296,15 +385,18 @@ if (flightCanvas && heroSection) {
   }
 
   function syncScrollTarget() {
-    const heroH = Math.max(1, heroSection.offsetHeight || vh);
     const y = window.scrollY || window.pageYOffset || 0;
-    targetScrollT = clamp(y / (heroH * 0.82), 0, 1);
+    // Completa el 100% de la coreografía en el 86% del recorrido fijado, dejando 14% de colchón
+    // sobre el periódico antes de que empiece a desplazarse hacia arriba.
+    targetScrollT = clamp(y / (pinDistance * 0.86), 0, 1);
   }
 
   function renderAtScroll(t, scrollT) {
-    const camU = easeInOutCubic(scrollT);
+    // La cámara NO encoge durante el primer 30% del scroll: deja ver el deshilado gigante
+    // de las bolas sobre todo el periódico, y solo condensa cuando la palabra ya se disolvió en cintas.
+    const zoomRaw = clamp((scrollT - 0.28) / 0.60, 0, 1);
+    const camU = easeInOutCubic(zoomRaw);
 
-    // Escala destino del logo compacto en el centro superior sin fondo
     const cellCssNav = Math.min(
       (navRect.width - 8) / firma.width,
       (navRect.height - 6) / firma.height
@@ -317,47 +409,32 @@ if (flightCanvas && heroSection) {
     const offYNav =
       navCenterY - (choreographer.navRow + firma.height * 0.5) * cellCssNav;
 
-    // Centro de la firma en el Hero (abajo a la izquierda)
-    const heroCenterX =
-      offXHero + (choreographer.heroCol + firma.width * 0.5) * cellCssHero;
-    const heroCenterY =
-      offYHero + (choreographer.heroRow + firma.height * 0.5) * cellCssHero;
+    const gridMidXHero = offXHero + gridCols * 0.5 * cellCssHero;
+    const gridMidYHero = offYHero + gridRows * 0.5 * cellCssHero;
+    const gridMidXNav = offXNav + gridCols * 0.5 * cellCssNav;
+    const gridMidYNav = offYNav + gridRows * 0.5 * cellCssNav;
 
-    // Zoom óptico logarítmico continuo entre la retícula gigante y el logo compacto
     const cellCss =
       cellCssHero * Math.pow(cellCssNav / cellCssHero, camU);
 
-    // Interpola el punto focal en pantalla con una ligera elevación curva
-    const focusWordCol =
-      choreographer.heroCol +
-      (choreographer.navCol - choreographer.heroCol) * camU +
-      firma.width * 0.5;
-    const focusWordRow =
-      choreographer.heroRow +
-      (choreographer.navRow - choreographer.heroRow) * camU +
-      firma.height * 0.5;
-
-    const focusScreenX = heroCenterX + (navCenterX - heroCenterX) * camU;
-    const focusScreenY =
-      heroCenterY +
-      (navCenterY - heroCenterY) * camU -
-      Math.sin(camU * Math.PI) * vh * 0.045;
+    const midScreenX = gridMidXHero + (gridMidXNav - gridMidXHero) * camU;
+    const midScreenY = gridMidYHero + (gridMidYNav - gridMidYHero) * camU;
 
     const offXCss =
       scrollT <= 0.0005
         ? offXHero
         : scrollT >= 0.9995
           ? offXNav
-          : focusScreenX - focusWordCol * cellCss;
+          : midScreenX - gridCols * 0.5 * cellCss;
     const offYCss =
       scrollT <= 0.0005
         ? offYHero
         : scrollT >= 0.9995
           ? offYNav
-          : focusScreenY - focusWordRow * cellCss;
+          : midScreenY - gridRows * 0.5 * cellCss;
 
-    // Desvanece los puntitos grises de fondo fuera del Hero para que arriba no exista ningún fondo
-    const dotFade = smoothstep(0.04, 0.45, scrollT);
+    // La trama gris de fondo solo vive dentro del periódico y desaparece por completo antes de salir
+    const dotFade = smoothstep(0.28, 0.78, scrollT);
     liveInks.dot[0] = baseInks.dot[0] + (1.0 - baseInks.dot[0]) * dotFade;
     liveInks.dot[1] = baseInks.dot[1] + (1.0 - baseInks.dot[1]) * dotFade;
     liveInks.dot[2] = baseInks.dot[2] + (1.0 - baseInks.dot[2]) * dotFade;
@@ -379,18 +456,25 @@ if (flightCanvas && heroSection) {
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
 
+    const y = window.scrollY || window.pageYOffset || 0;
+
     if (!reducedMotion) {
       time += dt;
-      const alpha = 1.0 - Math.exp(-dt * 10.5);
+      const alpha = 1.0 - Math.exp(-dt * 11.5);
       smoothScrollT += (targetScrollT - smoothScrollT) * alpha;
-      if (Math.abs(targetScrollT - smoothScrollT) < 0.0004) {
+      // Garantía física: si el usuario ya scrolleó más allá de la pista fijada del periódico,
+      // ninguna bola puede quedar fuera del logo central.
+      if (y >= pinDistance) {
+        smoothScrollT = 1.0;
+      } else if (Math.abs(targetScrollT - smoothScrollT) < 0.0004) {
         smoothScrollT = targetScrollT;
       }
     } else {
       smoothScrollT = targetScrollT;
     }
 
-    const shouldShowNav = smoothScrollT > 0.72;
+    // Los 4 botones emergen desde detrás del logo central justo cuando las últimas letras cristalizan
+    const shouldShowNav = smoothScrollT > 0.86;
     if (shouldShowNav !== navVisible) {
       navVisible = shouldShowNav;
       if (stickyNav) {
@@ -416,7 +500,7 @@ if (flightCanvas && heroSection) {
       { rootMargin: '-40% 0px -45% 0px', threshold: 0.01 }
     );
     for (const sec of sections) {
-      if (sec.id !== 'hero') secObs.observe(sec);
+      secObs.observe(sec);
     }
   }
 

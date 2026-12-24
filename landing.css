@@ -114,28 +114,34 @@ a:focus-visible {
   -webkit-user-select: none;
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(0, -10px, 0) scale(0.95);
-  transition: opacity 220ms var(--ease-out), transform 260ms var(--ease-out),
+  transition: opacity 150ms var(--ease-out), transform 150ms var(--ease-out),
     background-color 150ms var(--ease-out), color 150ms var(--ease-out);
+}
+
+.nav-side--left .nav-pill {
+  transform: translate3d(16px, 0, 0) scale(0.96);
+}
+
+.nav-side--right .nav-pill {
+  transform: translate3d(-16px, 0, 0) scale(0.96);
 }
 
 .sticky-nav[data-visible='true'] .nav-pill {
   pointer-events: auto;
   opacity: 1;
   transform: translate3d(0, 0, 0) scale(1);
+  transition: opacity 220ms var(--ease-out), transform 250ms var(--ease-out),
+    background-color 150ms var(--ease-out), color 150ms var(--ease-out);
 }
 
-.sticky-nav[data-visible='true'] .nav-side--left .nav-pill:first-child {
-  transition-delay: 50ms;
-}
-.sticky-nav[data-visible='true'] .nav-side--left .nav-pill:last-child {
-  transition-delay: 20ms;
-}
+.sticky-nav[data-visible='true'] .nav-side--left .nav-pill:last-child,
 .sticky-nav[data-visible='true'] .nav-side--right .nav-pill:first-child {
-  transition-delay: 20ms;
+  transition-delay: 0ms;
 }
+
+.sticky-nav[data-visible='true'] .nav-side--left .nav-pill:first-child,
 .sticky-nav[data-visible='true'] .nav-side--right .nav-pill:last-child {
-  transition-delay: 50ms;
+  transition-delay: 45ms;
 }
 
 .nav-pill:active {
@@ -171,9 +177,17 @@ a:focus-visible {
   pointer-events: auto;
 }
 
-/* Pantalla 1: Escaneo real de periódico antiguo (1922) */
-.hero {
+/* Pista de scroll fijada: el periódico nunca se corta mientras las bolas viajan al centro */
+.hero-track {
   position: relative;
+  width: 100%;
+  height: 245svh;
+  background-color: var(--paper);
+}
+
+.hero-sticky {
+  position: sticky;
+  top: 0;
   width: 100%;
   height: 100svh;
   min-height: 540px;

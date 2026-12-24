@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=10" />
+    <link rel="stylesheet" href="landing.css?v=11" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -53,10 +53,12 @@
     </header>
 
     <main>
-      <!-- Pantalla 1: Escaneo real de periódico antiguo (1922) sin botones -->
-      <section class="hero" id="hero" aria-label="Tecté">
-        <h1 class="sr-only">Tecté</h1>
-      </section>
+      <!-- Pista de scroll fijada: el periódico permanece a pantalla completa durante toda la metamorfosis -->
+      <div class="hero-track" id="hero">
+        <section class="hero-sticky" aria-label="Tecté">
+          <h1 class="sr-only">Tecté</h1>
+        </section>
+      </div>
 
       <!-- Pantalla 2: Qué es Tecté -->
       <section
@@ -188,6 +190,6 @@
       </section>
     </main>
 
-    <script type="module" src="js/landing.js?v=10"></script>
+    <script type="module" src="js/landing.js?v=11"></script>
   </body>
 </html>
