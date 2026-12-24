@@ -1,4 +1,4 @@
-import { MODE_CATALOG, WordChoreographer } from './choreography.js';
+import { MODE_CATALOG, WordChoreographer } from './choreography.js?v=14';
 import {
   TYPOGRAPHY_STYLES,
   compileCursiveWordDots,

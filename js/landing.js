@@ -1,7 +1,7 @@
 import { WordChoreographer } from './choreography.js';
 import { compileCursiveWordDots } from './glyphs.js';
 import { mode10MolnarOnePercent } from './modes/concrete.js';
-import { mode21JacquardLoom } from './modes/mechanical.js';
+import { mode21JacquardLoom } from './modes/mechanical.js?v=14';
 import { clamp, easeInOutCubic, hash01, smoothstep } from './modes/utils.js';
 import { sampleInks } from './palettes.js';
 import { PosterRenderer } from './renderer.js';

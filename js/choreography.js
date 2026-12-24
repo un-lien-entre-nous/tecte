@@ -35,7 +35,7 @@ import {
   mode22AbacusRails,
   mode23DendriticFrost,
   mode24BauhausBlocks,
-} from './modes/mechanical.js';
+} from './modes/mechanical.js?v=14';
 import { clamp, hash01, smoothstep } from './modes/utils.js';
 
 export const MODE_CATALOG = [
