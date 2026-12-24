@@ -1,64 +1,11 @@
 import { WordChoreographer } from './choreography.js';
 import { compileCursiveWordDots } from './glyphs.js';
 import { mode21JacquardLoom } from './modes/mechanical.js?v=14';
-import { clamp, easeInOutCubic, easeInOutSine, hash01, smoothstep } from './modes/utils.js';
+import { clamp, easeInOutCubic, hash01, smoothstep } from './modes/utils.js';
 import { sampleInks } from './palettes.js';
 import { PosterRenderer } from './renderer.js';
 
 const LETTER_STAGGER = [0.0, 0.085, 0.155, 0.215, 0.265];
-
-/**
- * Calcula un orden de contagio orgánico (tipo virus) desde un punto semilla
- * recorriendo los trazos conectados de la palabra mediante Dijkstra con ruido
- * suave, para que la propagación serpenteé por las letras y nunca sea un barrido lineal.
- */
-function buildViralContagionOrder(dots, seedIndex, mapId) {
-  const N = dots.length;
-  const dist = new Float32Array(N);
-  const visited = new Uint8Array(N);
-  dist.fill(1e9);
-  dist[seedIndex] = 0;
-
-  for (let step = 0; step < N; step++) {
-    let u = -1;
-    let best = 1e9;
-    for (let i = 0; i < N; i++) {
-      if (!visited[i] && dist[i] < best) {
-        best = dist[i];
-        u = i;
-      }
-    }
-    if (u === -1) break;
-    visited[u] = 1;
-
-    const du = dots[u];
-    const baseD = dist[u];
-    for (let v = 0; v < N; v++) {
-      if (visited[v]) continue;
-      const dv = dots[v];
-      const dr = dv.dr - du.dr;
-      const dc = dv.dc - du.dc;
-      const euclid = Math.hypot(dr, dc);
-      // Pasos locales a lo largo del trazo son baratos; saltos entre trazos/tilde son más costosos
-      const stepCost =
-        euclid <= 2.35
-          ? euclid * (0.78 + 0.65 * hash01(u * 17.3 + v * 31.7 + mapId * 11.1))
-          : euclid * 2.6 + 4.5;
-      const nd = baseD + stepCost;
-      if (nd < dist[v]) dist[v] = nd;
-    }
-  }
-
-  let maxD = 0.001;
-  for (let i = 0; i < N; i++) {
-    if (dist[i] > maxD) maxD = dist[i];
-  }
-  const norm = new Float32Array(N);
-  for (let i = 0; i < N; i++) {
-    norm[i] = dist[i] / maxD;
-  }
-  return norm;
-}
 
 /**
  * Coreografía en 3 actos sobre el motor WebGL2 SDF original (WordChoreographer):
@@ -116,108 +63,173 @@ export class LandingExactChoreographer extends WordChoreographer {
       };
     });
 
-    // 8 semillas repartidas en distintas letras/zonas para el 1% Molnár viral del logo pequeño
-    this.viralSeeds = [0.48, 0.18, 0.78, 0.32, 0.91, 0.07, 0.63, 0.41].map(
-      (frac) => Math.min(N - 1, Math.floor(frac * N))
-    );
-    this.viralMaps = new Array(this.viralSeeds.length).fill(null);
-    this.viralSessionOffset = Math.floor(Math.random() * this.viralSeeds.length);
-    this._viralScratch = { r: 0, c: 0, plate: 1 };
-  }
+    // Vecindario local por punto (radio <= 3.6 celdas) para el 1% Molnár aleatorio y redundante
+    this.neighbors = this.word.dots.map((di, i) => {
+      const list = [];
+      for (let j = 0; j < N; j++) {
+        if (i === j) continue;
+        const dj = this.word.dots[j];
+        if (Math.hypot(dj.dr - di.dr, dj.dc - di.dc) <= 3.6) {
+          list.push(j);
+        }
+      }
+      if (list.length === 0) list.push(i);
+      return list;
+    });
 
-  getViralMap(mapIdx) {
-    if (!this.viralMaps[mapIdx]) {
-      this.viralMaps[mapIdx] = buildViralContagionOrder(
-        this.word.dots,
-        this.viralSeeds[mapIdx],
-        mapIdx
-      );
-    }
-    return this.viralMaps[mapIdx];
+    // Estado vivo del 1% Molnár: cada punto guarda su tinta y su micro-intercambio activo
+    this.dotPlate = new Uint8Array(N);
+    this.dotPlate.fill(1); // Arranca en Amarillo Sol
+    this.dotActiveT = new Float32Array(N);
+    this.dotOffR = new Float32Array(N);
+    this.dotOffC = new Float32Array(N);
+
+    this.viralTargetPlate = 2; // Primer contagio hacia Verde Hoja
+    this.viralFocus = Math.floor(Math.random() * N);
+    this.viralPulseAcc = 0;
+    this.viralDwellCount = 0;
+    this._viralScratch = { r: 0, c: 0, plate: 1 };
+
+    // Semilla inicial ya despierta para que nunca arranque quieto
+    for (let k = 0; k < 4; k++) this._triggerViralPulse();
   }
 
   /**
-   * 1% Molnár viral pausado para el logo pequeño:
-   * - Nace en una letra/zona aleatoria distinta en cada ciclo.
-   * - Se "come" la letra por trozos pequeños: avanza un poco, se queda en ese
-   *   lado mordisqueando suavemente mientras cambia de color, y luego avanza al
-   *   siguiente trozo poco a poco.
+   * Un pulso constante del 1% Molnár:
+   * - Se queda en la zona actual generando redundancia (revisita y vuelve a intercambiar piezas).
+   * - Intercambia pares vecinos cercanos (~1.5-2.1 celdas) pintándolos del color objetivo.
+   * - Al comerse la mayor parte del trozo local, se desplaza orgánicamente al vecino
+   *   más cercano sin contagiar, a ritmo 100% constante y sin detenerse nunca.
    */
-  sampleViralMolnarDot(i, time, out) {
+  _triggerViralPulse() {
+    const dots = this.word.dots;
+    const N = dots.length;
+    const targetP = this.viralTargetPlate;
+    const patch = this.neighbors[this.viralFocus];
+
+    const uninfectedLocal = [];
+    for (let k = 0; k < patch.length; k++) {
+      const idx = patch[k];
+      if (this.dotPlate[idx] !== targetP) uninfectedLocal.push(idx);
+    }
+    if (this.dotPlate[this.viralFocus] !== targetP) {
+      uninfectedLocal.push(this.viralFocus);
+    }
+
+    // 55% come un punto aún sin cambiar en la zona; 45% redundancia (vuelve a mover uno del mismo lugar)
+    let a;
+    if (uninfectedLocal.length > 0 && Math.random() < 0.58) {
+      a = uninfectedLocal[Math.floor(Math.random() * uninfectedLocal.length)];
+    } else {
+      a = patch[Math.floor(Math.random() * patch.length)];
+    }
+
+    const neighA = this.neighbors[a];
+    const b = neighA[Math.floor(Math.random() * neighA.length)];
+
+    const da = dots[a];
+    const db = dots[b];
+    const rawDr = db.dr - da.dr;
+    const rawDc = db.dc - da.dc;
+    const dist = Math.hypot(rawDr, rawDc) || 1;
+    const scale = Math.min(2.0, Math.max(1.15, dist * 0.72)) / dist;
+    const jR = (Math.random() - 0.5) * 0.7;
+    const jC = (Math.random() - 0.5) * 0.7;
+
+    this.dotPlate[a] = targetP;
+    if (this.dotActiveT[a] <= 0) {
+      this.dotActiveT[a] = 0.001;
+      this.dotOffR[a] = rawDr * scale + jR;
+      this.dotOffC[a] = rawDc * scale + jC;
+    }
+
+    // La pieza vecina baila en sentido contrario (intercambio real de piezas)
+    if (b !== a && this.dotActiveT[b] <= 0) {
+      this.dotActiveT[b] = 0.001;
+      this.dotOffR[b] = -rawDr * scale - jR;
+      this.dotOffC[b] = -rawDc * scale - jC;
+    }
+
+    this.viralDwellCount++;
+
+    // Se queda un rato largo en el mismo lado (mínimo 12 pulsos, hasta ~24) antes de moverse al trozo contiguo
+    const shouldMoveFocus =
+      (uninfectedLocal.length <= 1 && this.viralDwellCount >= 10) ||
+      this.viralDwellCount >= 22;
+
+    if (shouldMoveFocus) {
+      const df = dots[this.viralFocus];
+      // Busca los 5 puntos sin contagiar más cercanos para avanzar por trozos contiguos con leve azar
+      const nearest = [];
+      for (let i = 0; i < N; i++) {
+        if (this.dotPlate[i] === targetP) continue;
+        const di = dots[i];
+        const d2 = (di.dr - df.dr) * (di.dr - df.dr) + (di.dc - df.dc) * (di.dc - df.dc);
+        if (nearest.length < 5) {
+          nearest.push({ i, d2 });
+          nearest.sort((x, y) => x.d2 - y.d2);
+        } else if (d2 < nearest[4].d2) {
+          nearest[4] = { i, d2 };
+          nearest.sort((x, y) => x.d2 - y.d2);
+        }
+      }
+
+      if (nearest.length === 0) {
+        // Toda la palabra cambió de color: sin pausa, arranca el siguiente color en un lugar aleatorio
+        this.viralTargetPlate = (this.viralTargetPlate + 1) % 4;
+        this.viralFocus = Math.floor(Math.random() * N);
+      } else {
+        const pick = nearest[Math.floor(Math.random() * nearest.length)];
+        this.viralFocus = pick.i;
+      }
+      this.viralDwellCount = 0;
+    }
+  }
+
+  stepViralMolnar(dt) {
+    const N = this.word.dots.length;
+    const excursionSpeed = 1.0 / 0.68; // Duración constante de cada intercambio (0.68 s)
+    for (let i = 0; i < N; i++) {
+      if (this.dotActiveT[i] > 0) {
+        this.dotActiveT[i] += dt * excursionSpeed;
+        if (this.dotActiveT[i] >= 1.0) this.dotActiveT[i] = 0;
+      }
+    }
+
+    // Ritmo 100% constante (sin acelerar ni frenar nunca)
+    const pulseInterval = 0.095;
+    this.viralPulseAcc += dt;
+    let guard = 0;
+    while (this.viralPulseAcc >= pulseInterval && guard < 4) {
+      this.viralPulseAcc -= pulseInterval;
+      this._triggerViralPulse();
+      guard++;
+    }
+  }
+
+  sampleViralMolnarDot(i, out) {
     const d = this.word.dots[i];
     const homeR = this.navRow + d.dr;
     const homeC = this.navCol + d.dc;
+    const t = this.dotActiveT[i];
 
-    const genDuration = 42.0;
-    const gen = Math.floor(time / genDuration);
-    const g = (((time % genDuration) + genDuration) % genDuration) / genDuration;
-
-    const plateBefore = ((gen + 1) % 4 + 4) % 4;
-    const plateAfter = ((gen + 2) % 4 + 4) % 4;
-
-    const mapIdx =
-      ((gen * 3 + this.viralSessionOffset) % this.viralSeeds.length +
-        this.viralSeeds.length) %
-      this.viralSeeds.length;
-    const normDist = this.getViralMap(mapIdx)[i];
-
-    // Avance por trozos con pausas largas en cada mordida (10 trozos en 90% del ciclo, 10% calma)
-    const lead = 0.012;
-    const band = 0.048;
-    const startFront = -lead - 0.005;
-    const endFront = 1.0 + band + 0.015;
-    let front;
-
-    if (g >= 0.9) {
-      front = endFront;
-    } else {
-      const chunks = 10;
-      const s = (g / 0.9) * chunks;
-      const chunkIdx = Math.floor(s);
-      const f = s - chunkIdx;
-      // 28% avanza suavemente al siguiente trozo; 72% se queda en ese lado comiéndolo poco a poco
-      const stepFrac =
-        f < 0.28
-          ? 0.85 * easeInOutSine(f / 0.28)
-          : 0.85 + 0.15 * ((f - 0.28) / 0.72);
-      const progress = (chunkIdx + stepFrac) / chunks;
-      front = startFront + (endFront - startFront) * progress;
-    }
-
-    const delta = front - normDist;
-
-    if (delta <= -lead) {
+    out.plate = this.dotPlate[i];
+    if (t <= 0) {
       out.r = homeR;
       out.c = homeC;
-      out.plate = plateBefore;
       return;
     }
 
-    if (delta >= band) {
-      out.r = homeR;
-      out.c = homeC;
-      out.plate = plateAfter;
-      return;
-    }
-
-    const u = (delta + lead) / (band + lead);
-    const env = Math.sin(u * Math.PI);
-
-    // Movimiento contenido y sereno: micro-temblor táctil sin salir disparado
-    const phase = time * 1.45 + i * 2.39996 + gen * 1.73;
-    const stepR = Math.sin(phase) * 1.55 * env;
-    const stepC = Math.cos(phase * 0.83 + 1.1) * 1.8 * env;
-
-    out.r = clamp(homeR + stepR, 1, this.rows - 2);
-    out.c = clamp(homeC + stepC, 1, this.cols - 2);
-    out.plate = u < 0.24 ? plateBefore : plateAfter;
+    const env = Math.sin(t * Math.PI);
+    out.r = clamp(homeR + this.dotOffR[i] * env, 1, this.rows - 2);
+    out.c = clamp(homeC + this.dotOffC[i] * env, 1, this.cols - 2);
   }
 
-  writeViralMolnar(gridBytes, time) {
+  writeViralMolnar(gridBytes) {
     const N = this.word.dots.length;
     const out = this._viralScratch;
     for (let i = 0; i < N; i++) {
-      this.sampleViralMolnarDot(i, time, out);
+      this.sampleViralMolnarDot(i, out);
       this.depositHole(gridBytes, out.r, out.c, out.plate, 0.98);
     }
   }
@@ -254,7 +266,7 @@ export class LandingExactChoreographer extends WordChoreographer {
 
     if (this.scrollT >= 0.9995) {
       this.waypointMode = 'nav';
-      this.writeViralMolnar(gridBytes, time);
+      this.writeViralMolnar(gridBytes);
       return;
     }
 
@@ -309,7 +321,7 @@ export class LandingExactChoreographer extends WordChoreographer {
       }
 
       // --- 2. Estado destino exacto: 1% Molnár viral ---
-      this.sampleViralMolnarDot(i, time, viralOut);
+      this.sampleViralMolnarDot(i, viralOut);
       const p3R = viralOut.r;
       const p3C = viralOut.c;
       const mPlate = viralOut.plate;
@@ -585,6 +597,7 @@ if (flightCanvas && heroTrack) {
 
     if (!reducedMotion) {
       time += dt;
+      choreographer.stepViralMolnar(dt);
       const alpha = 1.0 - Math.exp(-dt * 11.5);
       smoothScrollT += (targetScrollT - smoothScrollT) * alpha;
       // Garantía física: si el usuario ya scrolleó más allá de la pista fijada del periódico,
