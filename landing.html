@@ -18,18 +18,51 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=4" />
+    <link rel="stylesheet" href="landing.css?v=5" />
   </head>
   <body>
+    <!-- Barra superior que emerge al scrollear: 2 botones · Tecté (1% Molnár) · 2 botones -->
+    <header
+      class="sticky-nav"
+      id="sticky-nav"
+      aria-label="Navegación principal"
+      data-visible="false"
+    >
+      <nav class="sticky-nav-inner">
+        <div class="nav-side nav-side--left">
+          <a href="#principio" class="nav-pill" data-nav="principio">Principio</a>
+          <a href="#obras" class="nav-pill" data-nav="obras">Obras</a>
+        </div>
+
+        <a
+          href="#hero"
+          class="nav-brand"
+          aria-label="Volver al inicio de Tecté"
+          title="Volver arriba"
+        >
+          <canvas id="nav-logo" width="128" height="52" aria-hidden="true"></canvas>
+        </a>
+
+        <div class="nav-side nav-side--right">
+          <a href="#color" class="nav-pill" data-nav="color">Color</a>
+          <a href="index.html" class="nav-pill nav-pill--accent">Laboratorio ↗</a>
+        </div>
+      </nav>
+    </header>
+
     <main>
-      <!-- Pantalla 1: Hero — Firma Tecté abajo a la izquierda sobre trama halftone viva -->
+      <!-- Pantalla 1: Hero — escaneo de periódico 1922 + Telar de Jacquard sobre Firma abajo a la izquierda -->
       <section class="hero" id="hero" aria-label="Tecté">
         <canvas id="poster" aria-hidden="true"></canvas>
         <h1 class="sr-only">Tecté</h1>
       </section>
 
       <!-- Pantalla 2: Qué es Tecté -->
-      <section class="screen screen--manifesto" aria-labelledby="s-manifiesto">
+      <section
+        class="screen screen--manifesto"
+        id="principio"
+        aria-labelledby="s-manifiesto"
+      >
         <div class="wrap">
           <p class="eyebrow">
             <span class="dot dot--yellow" aria-hidden="true"></span>
@@ -43,9 +76,9 @@
             <div class="col">
               <h3>Claridad sin ruido</h3>
               <p>
-                Construimos software que respira sobre papel blanco. Sin
-                adornos gratuitos, sin sombras pesadas y sin fricción entre la
-                idea y el uso cotidiano.
+                Construimos software que respira sobre papel. Sin adornos
+                gratuitos, sin sombras pesadas y sin fricción entre la idea y el
+                uso cotidiano.
               </p>
             </div>
             <div class="col">
@@ -61,7 +94,7 @@
       </section>
 
       <!-- Pantalla 3: Índice de obras -->
-      <section class="screen screen--works" aria-labelledby="s-obras">
+      <section class="screen screen--works" id="obras" aria-labelledby="s-obras">
         <div class="wrap">
           <p class="eyebrow">
             <span class="dot dot--blue" aria-hidden="true"></span>
@@ -96,8 +129,8 @@
               <div class="work-body">
                 <h3>Cuaderno de color</h3>
                 <p>
-                  Investigación de tintas planas luminosas sobre papel blanco
-                  puro con cruces ópticos sin degradados.
+                  Investigación de tintas planas luminosas sobre papel de
+                  archivo con cruces ópticos sin degradados.
                 </p>
               </div>
               <span class="work-meta">Investigación</span>
@@ -107,16 +140,20 @@
       </section>
 
       <!-- Pantalla 4: Sistema cromático Munari Cielo + Cierre -->
-      <section class="screen screen--palette" aria-labelledby="s-color">
+      <section
+        class="screen screen--palette"
+        id="color"
+        aria-labelledby="s-color"
+      >
         <div class="wrap">
           <p class="eyebrow">
             <span class="dot dot--green" aria-hidden="true"></span>
             03 · Munari Cielo
           </p>
-          <h2 id="s-color" class="section-title">Cuatro tintas sobre blanco</h2>
+          <h2 id="s-color" class="section-title">Cuatro tintas sobre papel</h2>
           <p class="lead">
             Todo el universo visual de Tecté nace de cuatro tintas planas
-            oxigenadas sobre papel <code>#FFFFFF</code>.
+            oxigenadas sobre papel cálido <code>#F4EDDE</code>.
           </p>
 
           <div class="ink-grid">
@@ -150,6 +187,6 @@
       </section>
     </main>
 
-    <script type="module" src="js/landing.js?v=4"></script>
+    <script type="module" src="js/landing.js?v=5"></script>
   </body>
 </html>

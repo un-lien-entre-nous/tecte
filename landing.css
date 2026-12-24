@@ -11,6 +11,8 @@
   --yellow: #ffc400;
   --green: #00c264;
   --blue: #0099ff;
+
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
 
 *,
@@ -38,6 +40,134 @@ body {
   overflow-x: hidden;
 }
 
+a {
+  touch-action: manipulation;
+}
+
+a:focus-visible {
+  outline: 2px solid var(--ink);
+  outline-offset: 3px;
+}
+
+/* Barra superior que aparece al scrollear con Tecté (1% Molnár) al centro */
+.sticky-nav {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  z-index: 40;
+  padding: calc(10px + env(safe-area-inset-top, 0px)) clamp(16px, 4vw, 48px)
+    10px;
+  background: rgba(244, 237, 222, 0.92);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border-bottom: 1px solid var(--rule);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, -100%, 0);
+  transition: opacity 200ms var(--ease-out), transform 260ms var(--ease-out);
+}
+
+.sticky-nav[data-visible='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.sticky-nav-inner {
+  max-width: 1120px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  gap: clamp(10px, 2.4vw, 28px);
+}
+
+.nav-side {
+  display: flex;
+  align-items: center;
+  gap: clamp(8px, 1.4vw, 14px);
+}
+
+.nav-side--left {
+  justify-content: flex-end;
+}
+
+.nav-side--right {
+  justify-content: flex-start;
+}
+
+.nav-pill {
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 40px;
+  padding: 0 18px;
+  border-radius: 12px;
+  background: rgba(28, 26, 22, 0.07);
+  color: var(--ink);
+  font-size: 13.5px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+  white-space: nowrap;
+  user-select: none;
+  -webkit-user-select: none;
+  transition: background-color 150ms var(--ease-out),
+    color 150ms var(--ease-out), transform 130ms var(--ease-out);
+}
+
+.nav-pill:active {
+  transform: scale(0.96);
+}
+
+.nav-pill.is-active {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.nav-pill--accent {
+  background: rgba(28, 26, 22, 0.07);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .nav-pill:not(.is-active):hover {
+    background: rgba(28, 26, 22, 0.13);
+    transform: translateY(-1px);
+  }
+
+  .nav-pill:hover:active {
+    transform: scale(0.96);
+  }
+}
+
+.nav-brand {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px 6px;
+  border-radius: 12px;
+  text-decoration: none;
+  transform: scale(0.92);
+  opacity: 0;
+  transition: transform 280ms var(--ease-out), opacity 220ms var(--ease-out);
+}
+
+.sticky-nav[data-visible='true'] .nav-brand {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.nav-brand:active {
+  transform: scale(0.95);
+}
+
+#nav-logo {
+  display: block;
+  width: 124px;
+  height: 50px;
+}
+
 /* Pantalla 1: Hero — escaneo real de periódico antiguo (1922) + sobreimpresión Martens */
 .hero {
   position: relative;
@@ -59,6 +189,8 @@ body {
   height: 100%;
   background: transparent;
   mix-blend-mode: multiply;
+  transform-origin: 22% 82%;
+  will-change: transform, opacity;
 }
 
 /* Secciones editoriales: una idea por pantalla, márgenes iguales */
@@ -66,9 +198,10 @@ body {
   min-height: 100svh;
   display: flex;
   align-items: center;
-  padding: clamp(72px, 11vh, 128px) 0;
+  padding: clamp(96px, 12vh, 136px) 0 clamp(72px, 10vh, 120px);
   background: var(--paper);
   border-top: 1px solid var(--rule);
+  scroll-margin-top: 64px;
 }
 
 .wrap {
@@ -262,6 +395,21 @@ body {
 }
 
 @media (max-width: 760px) {
+  .sticky-nav-inner {
+    gap: 8px;
+  }
+
+  .nav-pill {
+    min-height: 36px;
+    padding: 0 10px;
+    font-size: 12px;
+  }
+
+  #nav-logo {
+    width: 94px;
+    height: 38px;
+  }
+
   .two-col {
     grid-template-columns: 1fr;
   }
@@ -290,6 +438,12 @@ body {
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+
+  .sticky-nav,
+  .nav-brand,
+  .nav-pill {
+    transition-duration: 0.01ms !important;
   }
 }
 
