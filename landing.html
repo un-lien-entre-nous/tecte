@@ -4,12 +4,12 @@
     <meta charset="utf-8" />
     <meta
       name="viewport"
-      content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
     />
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Tecté — diseño de software modular, tipografía halftone interactiva y sistemas visuales sobre papel blanco."
+      content="Tecté — diseño de software modular, tipografía viva y herramientas digitales con claridad y sonrisa."
     />
     <title>Tecté</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,278 +18,138 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=2" />
+    <link rel="stylesheet" href="landing.css?v=3" />
   </head>
   <body>
-    <main class="landing-stage" aria-label="Tecté — portada interactiva">
-      <canvas id="poster" aria-hidden="true"></canvas>
-      <h1 class="sr-only">Tecté</h1>
+    <main>
+      <!-- Pantalla 1: Hero — Firma Tecté abajo a la izquierda sobre trama halftone viva -->
+      <section class="hero" id="hero" aria-label="Tecté">
+        <canvas id="poster" aria-hidden="true"></canvas>
+        <h1 class="sr-only">Tecté</h1>
+      </section>
 
-      <!-- Cápsulas de margen encajadas en la retícula halftone -->
-      <nav class="margin-nav" aria-label="Navegación principal">
-        <button
-          type="button"
-          class="margin-pill pill--yellow"
-          data-section="acerca"
-          data-plate="1"
-          aria-expanded="false"
-          aria-controls="editorial-stage"
-        >
-          Acerca de
-        </button>
-
-        <button
-          type="button"
-          class="margin-pill pill--blue"
-          data-section="proyectos"
-          data-plate="3"
-          aria-expanded="false"
-          aria-controls="editorial-stage"
-        >
-          Proyectos
-        </button>
-
-        <button
-          type="button"
-          class="margin-pill pill--green"
-          data-section="sistema"
-          data-plate="2"
-          aria-expanded="false"
-          aria-controls="editorial-stage"
-        >
-          Sistema
-        </button>
-
-        <button
-          type="button"
-          class="margin-pill pill--pink"
-          data-section="contacto"
-          data-plate="0"
-          aria-expanded="false"
-          aria-controls="editorial-stage"
-        >
-          Contacto
-        </button>
-      </nav>
-
-      <!-- Acceso discreto al laboratorio y control de pausa de animación -->
-      <div class="top-utility">
-        <a href="index.html" class="utility-pill" title="Volver al laboratorio">
-          ← Lab
-        </a>
-        <button
-          type="button"
-          class="utility-pill"
-          id="motion-toggle"
-          aria-pressed="false"
-          title="Pausar o reanudar movimiento"
-        >
-          Pausar
-        </button>
-      </div>
-
-      <!-- Lámina editorial abierta sobre papel blanco (sin cajas ni pestañas) -->
-      <section
-        id="editorial-stage"
-        class="editorial-stage"
-        aria-live="polite"
-        data-open="false"
-        data-active="acerca"
-        hidden
-      >
-        <div class="editorial-sheet" id="editorial-sheet">
-          <header class="sheet-bar">
-            <span class="sheet-kicker">
-              <span class="kicker-dot" aria-hidden="true"></span>
-              <span id="sheet-kicker-text">01 · Acerca de</span>
-            </span>
-
-            <button
-              type="button"
-              class="sheet-close"
-              id="close-section"
-              aria-label="Volver a Tecté"
-            >
-              × Tecté
-            </button>
-          </header>
-
-          <!-- Acerca de -->
-          <article class="sheet-body" data-panel="acerca">
-            <h2 class="display-title">
-              Software modular<br />con luz y sonrisa.
-            </h2>
-            <p class="display-lead">
-              En <strong>Tecté</strong> diseñamos herramientas digitales desde la
-              lógica táctil de la imprenta: tintas planas, geometría clara y
-              movimiento sereno que despierta curiosidad.
-            </p>
-            <div class="editorial-columns">
-              <div class="editorial-col">
-                <h3>Retícula viva</h3>
-                <p>
-                  Cada punto de nuestra marca puede ser letra, margen o botón.
-                  La identidad no decora la interfaz: la construye.
-                </p>
-              </div>
-              <div class="editorial-col">
-                <h3>Color con pulso</h3>
-                <p>
-                  Trabajamos sobre papel blanco puro con cuatro tintas
-                  luminosas inspiradas en Bruno Munari y Karel Martens.
-                </p>
-              </div>
+      <!-- Pantalla 2: Qué es Tecté -->
+      <section class="screen screen--manifesto" aria-labelledby="s-manifiesto">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="dot dot--yellow" aria-hidden="true"></span>
+            01 · Principio
+          </p>
+          <h2 id="s-manifiesto" class="display">
+            Herramientas digitales hechas con la calma de la imprenta y la
+            curiosidad del juego.
+          </h2>
+          <div class="two-col">
+            <div class="col">
+              <h3>Claridad sin ruido</h3>
+              <p>
+                Construimos software que respira sobre papel blanco. Sin
+                adornos gratuitos, sin sombras pesadas y sin fricción entre la
+                idea y el uso cotidiano.
+              </p>
             </div>
-          </article>
-
-          <!-- Proyectos -->
-          <article class="sheet-body" data-panel="proyectos" hidden>
-            <h2 class="display-title">Obras en órbita.</h2>
-            <ol class="index-list">
-              <li class="index-item">
-                <span class="index-num">01</span>
-                <div class="index-copy">
-                  <h3>Tecté · Identidad Halftone</h3>
-                  <p>
-                    Motor WebGL2 de 102 puntos modulares y 25 estudios de
-                    movimiento lento sobre papel blanco.
-                  </p>
-                </div>
-                <a href="index.html" class="index-pill">Abrir 25 estudios</a>
-              </li>
-              <li class="index-item">
-                <span class="index-num">02</span>
-                <div class="index-copy">
-                  <h3>Cuaderno de Márgenes</h3>
-                  <p>
-                    Coreografía interactiva donde la tipografía se repliega a
-                    los bordes para abrir espacio de lectura.
-                  </p>
-                </div>
-                <span class="index-tag">En curso</span>
-              </li>
-              <li class="index-item">
-                <span class="index-num">03</span>
-                <div class="index-copy">
-                  <h3>Estudio de Color · Munari Cielo</h3>
-                  <p>
-                    Sistema de cuatro tintas planas con cruces de contraste
-                    óptico sin degradados.
-                  </p>
-                </div>
-                <button
-                  type="button"
-                  class="index-pill"
-                  data-jump="sistema"
-                >
-                  Ver paleta
-                </button>
-              </li>
-            </ol>
-          </article>
-
-          <!-- Sistema -->
-          <article class="sheet-body" data-panel="sistema" hidden>
-            <h2 class="display-title">Munari Cielo.</h2>
-            <p class="display-lead">
-              Cuatro tintas planas sobre <code>#FFFFFF</code>. Toca cualquier
-              círculo para teñir los rieles del margen en vivo.
-            </p>
-            <div class="swatch-row">
-              <button
-                type="button"
-                class="ink-dot-btn"
-                data-preview-plate="0"
-              >
-                <span class="ink-circle" style="background: #ff2a85"></span>
-                <span class="ink-name">Rosa Frambuesa</span>
-                <span class="ink-hex">#FF2A85</span>
-              </button>
-              <button
-                type="button"
-                class="ink-dot-btn"
-                data-preview-plate="1"
-              >
-                <span class="ink-circle" style="background: #ffc400"></span>
-                <span class="ink-name">Amarillo Sol</span>
-                <span class="ink-hex">#FFC400</span>
-              </button>
-              <button
-                type="button"
-                class="ink-dot-btn"
-                data-preview-plate="2"
-              >
-                <span class="ink-circle" style="background: #00c264"></span>
-                <span class="ink-name">Verde Hoja</span>
-                <span class="ink-hex">#00C264</span>
-              </button>
-              <button
-                type="button"
-                class="ink-dot-btn"
-                data-preview-plate="3"
-              >
-                <span class="ink-circle" style="background: #0099ff"></span>
-                <span class="ink-name">Azul Piscina</span>
-                <span class="ink-hex">#0099FF</span>
-              </button>
+            <div class="col">
+              <h3>Geometría con sonrisa</h3>
+              <p>
+                Tomamos el rigor de la retícula modular y las tintas planas de
+                Bruno Munari y Karel Martens para convertir cada interfaz en un
+                espacio vivo y cercano.
+              </p>
             </div>
-          </article>
-
-          <!-- Contacto -->
-          <article class="sheet-body" data-panel="contacto" hidden>
-            <h2 class="display-title">Hablemos.</h2>
-            <p class="display-lead">
-              ¿Tienes una idea, una colaboración o quieres seguir el desarrollo
-              de Tecté? Escríbenos una línea.
-            </p>
-            <form class="line-form" id="contact-form" novalidate>
-              <label class="line-field">
-                <span>Correo</span>
-                <input
-                  id="contact-email"
-                  type="email"
-                  placeholder="hola@tecte.example"
-                  autocomplete="email"
-                  autocapitalize="none"
-                  autocorrect="off"
-                />
-              </label>
-              <label class="line-field">
-                <span>Mensaje</span>
-                <input
-                  id="contact-note"
-                  type="text"
-                  placeholder="Cuéntanos qué quieres construir..."
-                  enterkeyhint="send"
-                />
-              </label>
-              <div class="form-actions">
-                <button type="submit" class="cta-pill">Enviar mensaje</button>
-                <a
-                  href="https://github.com/un-lien-entre-nous/tecte"
-                  target="_blank"
-                  rel="noreferrer"
-                  class="ghost-link"
-                >
-                  github.com/un-lien-entre-nous/tecte ↗
-                </a>
-              </div>
-              <p
-                class="form-feedback"
-                id="contact-feedback"
-                aria-live="polite"
-              ></p>
-            </form>
-          </article>
+          </div>
         </div>
       </section>
 
-      <!-- Pista discreta en el estado Hero -->
-      <p class="hero-hint" id="hero-hint">
-        Elige una cápsula en las esquinas
-      </p>
+      <!-- Pantalla 3: Índice de obras -->
+      <section class="screen screen--works" aria-labelledby="s-obras">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="dot dot--blue" aria-hidden="true"></span>
+            02 · Obras
+          </p>
+          <h2 id="s-obras" class="section-title">En qué trabajamos</h2>
+          <ol class="works-list">
+            <li class="work-row">
+              <span class="work-num">01</span>
+              <div class="work-body">
+                <h3>Identidad Halftone</h3>
+                <p>
+                  Motor WebGL2 en tiempo real que transforma nuestra firma y
+                  tipografía modular en 25 coreografías de movimiento sereno.
+                </p>
+              </div>
+              <span class="work-meta">Sistema visual</span>
+            </li>
+            <li class="work-row">
+              <span class="work-num">02</span>
+              <div class="work-body">
+                <h3>Lectura y lenguaje</h3>
+                <p>
+                  Herramientas ligeras para leer, explorar y aprender idiomas
+                  directamente en el navegador, pensadas para concentrarse.
+                </p>
+              </div>
+              <span class="work-meta">Producto</span>
+            </li>
+            <li class="work-row">
+              <span class="work-num">03</span>
+              <div class="work-body">
+                <h3>Cuaderno de color</h3>
+                <p>
+                  Investigación de tintas planas luminosas sobre papel blanco
+                  puro con cruces ópticos sin degradados.
+                </p>
+              </div>
+              <span class="work-meta">Investigación</span>
+            </li>
+          </ol>
+        </div>
+      </section>
+
+      <!-- Pantalla 4: Sistema cromático Munari Cielo + Cierre -->
+      <section class="screen screen--palette" aria-labelledby="s-color">
+        <div class="wrap">
+          <p class="eyebrow">
+            <span class="dot dot--green" aria-hidden="true"></span>
+            03 · Munari Cielo
+          </p>
+          <h2 id="s-color" class="section-title">Cuatro tintas sobre blanco</h2>
+          <p class="lead">
+            Todo el universo visual de Tecté nace de cuatro tintas planas
+            oxigenadas sobre papel <code>#FFFFFF</code>.
+          </p>
+
+          <div class="ink-grid">
+            <div class="ink-item">
+              <span class="ink-swatch dot--pink" aria-hidden="true"></span>
+              <strong>Rosa Frambuesa</strong>
+              <span>#FF2A85</span>
+            </div>
+            <div class="ink-item">
+              <span class="ink-swatch dot--yellow" aria-hidden="true"></span>
+              <strong>Amarillo Sol</strong>
+              <span>#FFC400</span>
+            </div>
+            <div class="ink-item">
+              <span class="ink-swatch dot--green" aria-hidden="true"></span>
+              <strong>Verde Hoja</strong>
+              <span>#00C264</span>
+            </div>
+            <div class="ink-item">
+              <span class="ink-swatch dot--blue" aria-hidden="true"></span>
+              <strong>Azul Piscina</strong>
+              <span>#0099FF</span>
+            </div>
+          </div>
+
+          <footer class="closing-footer">
+            <span>Tecté · 2026</span>
+            <span>hola@tecte.example</span>
+          </footer>
+        </div>
+      </section>
     </main>
 
-    <script type="module" src="js/landing.js?v=2"></script>
+    <script type="module" src="js/landing.js?v=3"></script>
   </body>
 </html>
