@@ -137,20 +137,20 @@ export class LandingExactChoreographer extends WordChoreographer {
   }
 
   /**
-   * 1% Molnár viral para el logo pequeño:
-   * - Nace en una letra/zona aleatoria distinta en cada ciclo (nunca barrido izq -> der).
-   * - Se queda un momento bailando en esa zona mientras cambia de color.
-   * - Se propaga como un virus por los trazos conectados, desplazando el foco inquieto
-   *   hasta transformar toda la palabra al siguiente color.
+   * 1% Molnár viral pausado para el logo pequeño:
+   * - Nace en una letra/zona aleatoria distinta en cada ciclo.
+   * - Se "come" la letra por trozos pequeños: avanza un poco, se queda en ese
+   *   lado mordisqueando suavemente mientras cambia de color, y luego avanza al
+   *   siguiente trozo poco a poco.
    */
   sampleViralMolnarDot(i, time, out) {
     const d = this.word.dots[i];
     const homeR = this.navRow + d.dr;
     const homeC = this.navCol + d.dc;
 
-    const genDuration = 16.0;
+    const genDuration = 42.0;
     const gen = Math.floor(time / genDuration);
-    const g = ((time % genDuration) + genDuration) % genDuration / genDuration;
+    const g = (((time % genDuration) + genDuration) % genDuration) / genDuration;
 
     const plateBefore = ((gen + 1) % 4 + 4) % 4;
     const plateAfter = ((gen + 2) % 4 + 4) % 4;
@@ -161,24 +161,29 @@ export class LandingExactChoreographer extends WordChoreographer {
       this.viralSeeds.length;
     const normDist = this.getViralMap(mapIdx)[i];
 
-    // Frente de contagio:
-    // 0.00..0.05 despierta en la semilla aleatoria
-    // 0.05..0.25 se queda bailando y cambiando color en ese primer foco
-    // 0.25..0.88 se propaga orgánicamente por las letras sin quedarse quieto
-    // 0.88..1.00 respira un instante ya transformada antes de la siguiente semilla
+    // Avance por trozos con pausas largas en cada mordida (10 trozos en 90% del ciclo, 10% calma)
+    const lead = 0.012;
+    const band = 0.048;
+    const startFront = -lead - 0.005;
+    const endFront = 1.0 + band + 0.015;
     let front;
-    if (g < 0.05) {
-      front = -0.025 + 0.08 * easeInOutSine(g / 0.05);
-    } else if (g < 0.25) {
-      front = 0.055 + 0.045 * ((g - 0.05) / 0.2);
-    } else if (g < 0.88) {
-      front = 0.1 + 1.05 * easeInOutSine((g - 0.25) / 0.63);
+
+    if (g >= 0.9) {
+      front = endFront;
     } else {
-      front = 1.15;
+      const chunks = 10;
+      const s = (g / 0.9) * chunks;
+      const chunkIdx = Math.floor(s);
+      const f = s - chunkIdx;
+      // 28% avanza suavemente al siguiente trozo; 72% se queda en ese lado comiéndolo poco a poco
+      const stepFrac =
+        f < 0.28
+          ? 0.85 * easeInOutSine(f / 0.28)
+          : 0.85 + 0.15 * ((f - 0.28) / 0.72);
+      const progress = (chunkIdx + stepFrac) / chunks;
+      front = startFront + (endFront - startFront) * progress;
     }
 
-    const band = 0.125;
-    const lead = 0.02;
     const delta = front - normDist;
 
     if (delta <= -lead) {
@@ -197,16 +202,15 @@ export class LandingExactChoreographer extends WordChoreographer {
 
     const u = (delta + lead) / (band + lead);
     const env = Math.sin(u * Math.PI);
-    const ampScale = Math.max(1.0, this.word.height / 9.0);
 
-    // Baile vivo continuo tipo 1% Molnár original mientras el foco viral pasa por este punto
-    const phase = time * 4.6 + i * 2.39996 + gen * 1.73;
-    const stepR = Math.sin(phase) * 2.5 * ampScale * env;
-    const stepC = Math.cos(phase * 0.87 + 1.1) * 2.9 * ampScale * env;
+    // Movimiento contenido y sereno: micro-temblor táctil sin salir disparado
+    const phase = time * 1.45 + i * 2.39996 + gen * 1.73;
+    const stepR = Math.sin(phase) * 1.55 * env;
+    const stepC = Math.cos(phase * 0.83 + 1.1) * 1.8 * env;
 
     out.r = clamp(homeR + stepR, 1, this.rows - 2);
     out.c = clamp(homeC + stepC, 1, this.cols - 2);
-    out.plate = u < 0.2 ? plateBefore : plateAfter;
+    out.plate = u < 0.24 ? plateBefore : plateAfter;
   }
 
   writeViralMolnar(gridBytes, time) {
