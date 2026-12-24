@@ -199,6 +199,13 @@ a:focus-visible {
   overflow: hidden;
 }
 
+/* Espacio blanco limpio al scrollear debajo del periódico */
+.white-stage {
+  min-height: 110svh;
+  width: 100%;
+  background: var(--paper);
+}
+
 /* Secciones editoriales */
 .screen {
   min-height: 100svh;

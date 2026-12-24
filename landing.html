@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=12" />
+    <link rel="stylesheet" href="landing.css?v=13" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -60,134 +60,8 @@
         </section>
       </div>
 
-      <!-- Pantalla 2: Qué es Tecté -->
-      <section
-        class="screen screen--manifesto"
-        id="principio"
-        aria-labelledby="s-manifiesto"
-      >
-        <div class="wrap">
-          <p class="eyebrow">
-            <span class="dot dot--yellow" aria-hidden="true"></span>
-            01 · Principio
-          </p>
-          <h2 id="s-manifiesto" class="display">
-            Herramientas digitales hechas con la calma de la imprenta y la
-            curiosidad del juego.
-          </h2>
-          <div class="two-col">
-            <div class="col">
-              <h3>Claridad sin ruido</h3>
-              <p>
-                Construimos software que respira sobre papel. Sin adornos
-                gratuitos, sin sombras pesadas y sin fricción entre la idea y el
-                uso cotidiano.
-              </p>
-            </div>
-            <div class="col">
-              <h3>Geometría con sonrisa</h3>
-              <p>
-                Tomamos el rigor de la retícula modular y las tintas planas de
-                Bruno Munari y Karel Martens para convertir cada interfaz en un
-                espacio vivo y cercano.
-              </p>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <!-- Pantalla 3: Índice de obras -->
-      <section class="screen screen--works" id="obras" aria-labelledby="s-obras">
-        <div class="wrap">
-          <p class="eyebrow">
-            <span class="dot dot--blue" aria-hidden="true"></span>
-            02 · Obras
-          </p>
-          <h2 id="s-obras" class="section-title">En qué trabajamos</h2>
-          <ol class="works-list">
-            <li class="work-row">
-              <span class="work-num">01</span>
-              <div class="work-body">
-                <h3>Identidad Halftone</h3>
-                <p>
-                  Motor WebGL2 en tiempo real que transforma nuestra firma y
-                  tipografía modular en 25 coreografías de movimiento sereno.
-                </p>
-              </div>
-              <span class="work-meta">Sistema visual</span>
-            </li>
-            <li class="work-row">
-              <span class="work-num">02</span>
-              <div class="work-body">
-                <h3>Lectura y lenguaje</h3>
-                <p>
-                  Herramientas ligeras para leer, explorar y aprender idiomas
-                  directamente en el navegador, pensadas para concentrarse.
-                </p>
-              </div>
-              <span class="work-meta">Producto</span>
-            </li>
-            <li class="work-row">
-              <span class="work-num">03</span>
-              <div class="work-body">
-                <h3>Cuaderno de color</h3>
-                <p>
-                  Investigación de tintas planas luminosas sobre papel de
-                  archivo con cruces ópticos sin degradados.
-                </p>
-              </div>
-              <span class="work-meta">Investigación</span>
-            </li>
-          </ol>
-        </div>
-      </section>
-
-      <!-- Pantalla 4: Sistema cromático Munari Cielo + Cierre -->
-      <section
-        class="screen screen--palette"
-        id="color"
-        aria-labelledby="s-color"
-      >
-        <div class="wrap">
-          <p class="eyebrow">
-            <span class="dot dot--green" aria-hidden="true"></span>
-            03 · Munari Cielo
-          </p>
-          <h2 id="s-color" class="section-title">Cuatro tintas sobre papel</h2>
-          <p class="lead">
-            Todo el universo visual de Tecté nace de cuatro tintas planas
-            oxigenadas sobre papel blanco <code>#FFFFFF</code>.
-          </p>
-
-          <div class="ink-grid">
-            <div class="ink-item">
-              <span class="ink-swatch dot--pink" aria-hidden="true"></span>
-              <strong>Rosa Frambuesa</strong>
-              <span>#FF2A85</span>
-            </div>
-            <div class="ink-item">
-              <span class="ink-swatch dot--yellow" aria-hidden="true"></span>
-              <strong>Amarillo Sol</strong>
-              <span>#FFC400</span>
-            </div>
-            <div class="ink-item">
-              <span class="ink-swatch dot--green" aria-hidden="true"></span>
-              <strong>Verde Hoja</strong>
-              <span>#00C264</span>
-            </div>
-            <div class="ink-item">
-              <span class="ink-swatch dot--blue" aria-hidden="true"></span>
-              <strong>Azul Piscina</strong>
-              <span>#0099FF</span>
-            </div>
-          </div>
-
-          <footer class="closing-footer">
-            <span>Tecté · 2026</span>
-            <span>hola@tecte.example</span>
-          </footer>
-        </div>
-      </section>
+      <!-- Espacio blanco limpio al scrollear -->
+      <div class="white-stage" aria-hidden="true"></div>
     </main>
 
     <script type="module" src="js/landing.js?v=18"></script>
