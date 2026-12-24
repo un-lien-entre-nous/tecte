@@ -18,23 +18,65 @@
       href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=14" />
+    <link rel="stylesheet" href="landing.css?v=19" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
     <canvas id="tecte-flight" aria-hidden="true"></canvas>
 
-    <!-- Navegación flotante SIN FONDO que aparece cuando las bolas aterrizan en el centro -->
+    <!-- Navegación flotante SIN FONDO con 5 arquitecturas intercambiables -->
     <header
       class="sticky-nav"
       id="sticky-nav"
       aria-label="Navegación principal"
       data-visible="false"
+      data-nav-style="munari"
     >
-      <nav class="sticky-nav-inner">
+      <nav class="sticky-nav-inner" id="sticky-nav-inner">
+        <!-- Capa fantasma compartida para Modo 03 (rauno.me) -->
+        <div
+          class="rauno-ghost"
+          id="rauno-ghost"
+          aria-hidden="true"
+          data-open="false"
+        ></div>
+
         <div class="nav-side nav-side--left">
-          <a href="#acerca" class="nav-pill" data-nav="acerca">Acerca de</a>
-          <a href="#proyectos" class="nav-pill" data-nav="proyectos">Proyectos</a>
+          <a
+            href="#acerca"
+            class="nav-pill is-active"
+            data-nav="acerca"
+            data-index="0"
+            data-ink="pink"
+            data-metric="x:01 · wght 600"
+          >
+            <span class="nav-fill" aria-hidden="true"></span>
+            <span class="nav-punch" aria-hidden="true"></span>
+            <span class="nav-idx" aria-hidden="true">01</span>
+            <span class="nav-sec-mark" aria-hidden="true">§</span>
+            <span class="nav-label">Acerca de</span>
+            <span class="nav-nodes" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+          </a>
+
+          <a
+            href="#proyectos"
+            class="nav-pill"
+            data-nav="proyectos"
+            data-index="1"
+            data-ink="yellow"
+            data-metric="x:02 · wght 600"
+          >
+            <span class="nav-fill" aria-hidden="true"></span>
+            <span class="nav-punch" aria-hidden="true"></span>
+            <span class="nav-idx" aria-hidden="true">02</span>
+            <span class="nav-sec-mark" aria-hidden="true">§</span>
+            <span class="nav-label">Proyectos</span>
+            <span class="nav-nodes" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+          </a>
         </div>
 
         <a
@@ -46,11 +88,152 @@
         ></a>
 
         <div class="nav-side nav-side--right">
-          <a href="#servicios" class="nav-pill" data-nav="servicios">Servicios</a>
-          <a href="#contacto" class="nav-pill" data-nav="contacto">Contacto</a>
+          <a
+            href="#servicios"
+            class="nav-pill"
+            data-nav="servicios"
+            data-index="2"
+            data-ink="green"
+            data-metric="x:03 · wght 600"
+          >
+            <span class="nav-fill" aria-hidden="true"></span>
+            <span class="nav-punch" aria-hidden="true"></span>
+            <span class="nav-idx" aria-hidden="true">03</span>
+            <span class="nav-sec-mark" aria-hidden="true">§</span>
+            <span class="nav-label">Servicios</span>
+            <span class="nav-nodes" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+          </a>
+
+          <a
+            href="#contacto"
+            class="nav-pill"
+            data-nav="contacto"
+            data-index="3"
+            data-ink="blue"
+            data-metric="x:04 · wght 600"
+          >
+            <span class="nav-fill" aria-hidden="true"></span>
+            <span class="nav-punch" aria-hidden="true"></span>
+            <span class="nav-idx" aria-hidden="true">04</span>
+            <span class="nav-sec-mark" aria-hidden="true">§</span>
+            <span class="nav-label">Contacto</span>
+            <span class="nav-nodes" aria-hidden="true"
+              ><i></i><i></i><i></i><i></i
+            ></span>
+          </a>
+        </div>
+
+        <!-- Capa duplicada recortada por clip-path para Modo 01 (Regleta Troquelada Munari) -->
+        <div
+          class="munari-clip-layer"
+          id="munari-clip-layer"
+          aria-hidden="true"
+        >
+          <div class="nav-side nav-side--left">
+            <span class="munari-mirror" data-mirror="0" data-ink="pink">
+              <span class="nav-punch"></span>
+              <span class="nav-label">Acerca de</span>
+            </span>
+            <span class="munari-mirror" data-mirror="1" data-ink="yellow">
+              <span class="nav-punch"></span>
+              <span class="nav-label">Proyectos</span>
+            </span>
+          </div>
+          <span class="nav-brand-spacer"></span>
+          <div class="nav-side nav-side--right">
+            <span class="munari-mirror" data-mirror="2" data-ink="green">
+              <span class="nav-punch"></span>
+              <span class="nav-label">Servicios</span>
+            </span>
+            <span class="munari-mirror" data-mirror="3" data-ink="blue">
+              <span class="nav-punch"></span>
+              <span class="nav-label">Contacto</span>
+            </span>
+          </div>
         </div>
       </nav>
+
+      <!-- Previsualización flotante origin-aware para Modo 05 (Notas Matuschak) -->
+      <div
+        class="matuschak-preview"
+        id="matuschak-preview"
+        role="tooltip"
+        data-open="false"
+      >
+        <div class="matuschak-preview-head">
+          <span class="matuschak-preview-sec" id="mp-sec">§ 01</span>
+          <strong id="mp-title">Acerca de</strong>
+        </div>
+        <p id="mp-body"></p>
+        <span class="matuschak-preview-hint">Clic para apilar nota ↓</span>
+      </div>
     </header>
+
+    <!-- Mesa de notas apiladas horizontalmente (solo cuando el usuario abre notas en Modo 05) -->
+    <section
+      class="matuschak-deck"
+      id="matuschak-deck"
+      aria-label="Notas apiladas"
+      hidden
+    ></section>
+
+    <!-- Selector discreto de los 5 estilos de navegación (esquina inferior derecha, estilo Lab) -->
+    <aside class="nav-lab" id="nav-lab" aria-label="Selector de estilo de botones">
+      <div
+        class="nav-lab-drawer"
+        id="nav-lab-drawer"
+        role="region"
+        aria-label="5 diseños de navegación"
+        hidden
+      ></div>
+
+      <div class="nav-lab-bar">
+        <button
+          type="button"
+          class="nav-lab-jump"
+          id="nav-lab-jump"
+          title="Ir a ver los botones arriba"
+        >
+          Ver botones ↓
+        </button>
+
+        <div class="nav-lab-stepper">
+          <button
+            type="button"
+            class="nav-lab-step"
+            id="nav-prev"
+            aria-label="Diseño anterior"
+            title="Anterior ([)"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="nav-lab-toggle"
+            id="nav-lab-toggle"
+            aria-expanded="false"
+            aria-controls="nav-lab-drawer"
+          >
+            <span class="nav-lab-code" id="nav-active-code">01</span>
+            <span class="nav-lab-title" id="nav-active-title"
+              >Regleta Munari</span
+            >
+            <span class="nav-lab-chev" aria-hidden="true">▴</span>
+          </button>
+          <button
+            type="button"
+            class="nav-lab-step"
+            id="nav-next"
+            aria-label="Siguiente diseño"
+            title="Siguiente (])"
+          >
+            →
+          </button>
+        </div>
+      </div>
+    </aside>
 
     <main>
       <!-- Pista de scroll fijada: el periódico permanece a pantalla completa durante toda la metamorfosis -->
@@ -64,6 +247,6 @@
       <div class="white-stage" aria-hidden="true"></div>
     </main>
 
-    <script type="module" src="js/landing.js?v=18"></script>
+    <script type="module" src="js/landing.js?v=19"></script>
   </body>
 </html>

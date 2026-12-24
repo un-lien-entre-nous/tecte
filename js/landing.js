@@ -429,16 +429,100 @@ export class LandingExactChoreographer extends WordChoreographer {
   }
 }
 
+const NAV_STYLES = [
+  {
+    id: 'munari',
+    code: '01',
+    title: 'Regleta Munari',
+    ref: 'Bruno Munari · clip-path troquelado',
+  },
+  {
+    id: 'specimen',
+    code: '02',
+    title: 'Espécimen & Nodos',
+    ref: 'ABCDinamo · Glyphs App',
+  },
+  {
+    id: 'rauno',
+    code: '03',
+    title: 'Cursor Fantasma',
+    ref: 'rauno.me · magnético silencioso',
+  },
+  {
+    id: 'mistral',
+    code: '04',
+    title: 'Serigrafía Mistral',
+    ref: 'Mistral.ai · Karel Martens',
+  },
+  {
+    id: 'matuschak',
+    code: '05',
+    title: 'Notas Matuschak',
+    ref: 'andymatuschak.org · notas apiladas',
+  },
+];
+
+const MATUSCHAK_NOTES = {
+  acerca: {
+    sec: '§ 01',
+    ink: '#ff2a85',
+    title: 'Acerca de Tecté',
+    preview:
+      'Estudio y taller de software modular: interfaces que respiran sobre papel blanco con la curiosidad del juego.',
+    body: 'Construimos herramientas digitales con la calma táctil de la imprenta y geometría viva. Cada pieza evita el ruido visual para que pensar, leer y crear en pantalla vuelva a sentirse ligero.',
+    nextId: 'proyectos',
+    nextLabel: 'Ver nota relacionada: § 02 Proyectos →',
+  },
+  proyectos: {
+    sec: '§ 02',
+    ink: '#ffc400',
+    title: 'Proyectos & Obras',
+    preview:
+      'Sistemas tipográficos en tiempo real, herramientas de lectura enfocada y cuadernos interactivos en la web.',
+    body: 'Desde motores WebGL2 de semitono vivo hasta utilidades cotidianas para explorar idiomas y documentos sin fricción. Cada proyecto nace como un experimento jugable antes de volverse producto.',
+    nextId: 'servicios',
+    nextLabel: 'Ver nota relacionada: § 03 Servicios →',
+  },
+  servicios: {
+    sec: '§ 03',
+    ink: '#00c264',
+    title: 'Servicios de Diseño e Ingeniería',
+    preview:
+      'Dirección creativa, ingeniería de diseño (WebGL / UI) e identidades interactivas hechas a medida.',
+    body: 'Acompañamos a equipos y fundadores desde el concepto visual hasta el código de producción: sistemas de diseño propios, micro-interacciones físicas y páginas con voz propia.',
+    nextId: 'contacto',
+    nextLabel: 'Ver nota relacionada: § 04 Contacto →',
+  },
+  contacto: {
+    sec: '§ 04',
+    ink: '#0099ff',
+    title: 'Contacto directo',
+    preview:
+      'Abiertos a colaboraciones, encargos selectos y conversaciones sobre herramientas digitales.',
+    body: 'Escríbenos a hola@tecte.example con una nota breve sobre lo que estás construyendo. Respondemos personalmente cada mensaje en menos de 48 horas.',
+    nextId: 'acerca',
+    nextLabel: 'Volver al origen: § 01 Acerca de →',
+  },
+};
+
 const hasDOM = typeof document !== 'undefined';
 const flightCanvas = hasDOM ? document.getElementById('tecte-flight') : null;
 const heroTrack = hasDOM ? document.getElementById('hero') : null;
 const stickyNav = hasDOM ? document.getElementById('sticky-nav') : null;
+const navInner = hasDOM ? document.getElementById('sticky-nav-inner') : null;
 const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
+const munariClipLayer = hasDOM
+  ? document.getElementById('munari-clip-layer')
+  : null;
+const raunoGhost = hasDOM ? document.getElementById('rauno-ghost') : null;
+const matuschakPreview = hasDOM
+  ? document.getElementById('matuschak-preview')
+  : null;
+const matuschakDeck = hasDOM
+  ? document.getElementById('matuschak-deck')
+  : null;
 const navLinks = hasDOM
   ? Array.from(document.querySelectorAll('[data-nav]'))
-  : [];
-const sections = hasDOM
-  ? Array.from(document.querySelectorAll('section[id]'))
   : [];
 
 if (flightCanvas && heroTrack) {
@@ -471,11 +555,414 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
+  let activeStyleIdx = 0;
+  let activeNavId = 'acerca';
+  let hoveredNavPill = null;
+  let raunoWarmTimer = 0;
+  let raunoIsWarm = false;
+  let mpIntentTimer = 0;
+  let mpCooldownTimer = 0;
+  let mpIsWarm = false;
+  const stackedNoteIds = [];
+
+  const navJumpBtn = document.getElementById('nav-lab-jump');
+  const navPrevBtn = document.getElementById('nav-prev');
+  const navNextBtn = document.getElementById('nav-next');
+  const navToggleBtn = document.getElementById('nav-lab-toggle');
+  const navDrawer = document.getElementById('nav-lab-drawer');
+  const navCodeEl = document.getElementById('nav-active-code');
+  const navTitleEl = document.getElementById('nav-active-title');
+
   // Arranca tejiendo en pleno Telar de Jacquard (cycle = 1.24 -> Amarillo Sol + Verde Hoja)
   // para que la primera "Tecté" se forme en amarillo (y ya formada si reducedMotion está activo)
   let time = reducedMotion ? 23.4 : 17.82;
   let lastFrame = performance.now();
   let rafId = 0;
+
+  function computePillClipInset(pill, radiusPx) {
+    if (!navInner || !pill) return `inset(0 100% 0 0 round ${radiusPx}px)`;
+    const side = pill.parentElement;
+    const totalW = navInner.offsetWidth;
+    const totalH = navInner.offsetHeight;
+    if (totalW <= 0 || totalH <= 0) {
+      return `inset(0 100% 0 0 round ${radiusPx}px)`;
+    }
+    const left = (side ? side.offsetLeft : 0) + pill.offsetLeft;
+    const top = (side ? side.offsetTop : 0) + pill.offsetTop;
+    const right = Math.max(0, totalW - (left + pill.offsetWidth));
+    const bottom = Math.max(0, totalH - (top + pill.offsetHeight));
+    return `inset(${top}px ${right}px ${bottom}px ${left}px round ${radiusPx}px)`;
+  }
+
+  function syncMunariClip() {
+    if (!munariClipLayer) return;
+    if (NAV_STYLES[activeStyleIdx].id !== 'munari') return;
+    const targetPill =
+      hoveredNavPill ||
+      navLinks.find((el) => el.dataset.nav === activeNavId) ||
+      navLinks[0];
+    if (!targetPill) return;
+    munariClipLayer.style.clipPath = computePillClipInset(targetPill, 999);
+  }
+
+  function showRaunoGhostOn(pill) {
+    if (!raunoGhost || !pill) return;
+    clearTimeout(raunoWarmTimer);
+    const clip = computePillClipInset(pill, 11);
+    if (!raunoIsWarm) {
+      raunoGhost.dataset.instant = 'true';
+      raunoGhost.style.clipPath = clip;
+      void raunoGhost.offsetWidth;
+      raunoGhost.dataset.open = 'true';
+      requestAnimationFrame(() => {
+        raunoGhost.dataset.instant = 'false';
+      });
+      raunoIsWarm = true;
+    } else {
+      raunoGhost.dataset.instant = 'false';
+      raunoGhost.dataset.open = 'true';
+      raunoGhost.style.clipPath = clip;
+    }
+  }
+
+  function hideRaunoGhost() {
+    if (!raunoGhost) return;
+    raunoGhost.dataset.open = 'false';
+    clearTimeout(raunoWarmTimer);
+    raunoWarmTimer = window.setTimeout(() => {
+      raunoIsWarm = false;
+    }, 260);
+  }
+
+  function hideMatuschakPreview() {
+    clearTimeout(mpIntentTimer);
+    if (!matuschakPreview) return;
+    matuschakPreview.dataset.open = 'false';
+    clearTimeout(mpCooldownTimer);
+    mpCooldownTimer = window.setTimeout(() => {
+      mpIsWarm = false;
+    }, 280);
+  }
+
+  function openMatuschakPreviewFor(pill) {
+    if (!matuschakPreview || !pill || !navVisible) return;
+    const id = pill.dataset.nav;
+    const note = MATUSCHAK_NOTES[id];
+    if (!note) return;
+
+    const apply = (instant) => {
+      const r = pill.getBoundingClientRect();
+      const centerX = clamp(r.left + r.width * 0.5, 160, vw - 160);
+      const topY = r.bottom + 10;
+
+      const secEl = document.getElementById('mp-sec');
+      const titleEl = document.getElementById('mp-title');
+      const bodyEl = document.getElementById('mp-body');
+      if (secEl) secEl.textContent = note.sec;
+      if (titleEl) titleEl.textContent = note.title;
+      if (bodyEl) bodyEl.textContent = note.preview;
+
+      matuschakPreview.style.setProperty('--mp-ink', note.ink);
+      matuschakPreview.style.left = `${Math.round(centerX)}px`;
+      matuschakPreview.style.top = `${Math.round(topY)}px`;
+
+      if (instant) {
+        matuschakPreview.dataset.instant = 'true';
+        matuschakPreview.dataset.open = 'true';
+        void matuschakPreview.offsetWidth;
+        requestAnimationFrame(() => {
+          matuschakPreview.dataset.instant = 'false';
+        });
+      } else {
+        matuschakPreview.dataset.instant = 'false';
+        matuschakPreview.dataset.open = 'true';
+      }
+      mpIsWarm = true;
+    };
+
+    clearTimeout(mpIntentTimer);
+    clearTimeout(mpCooldownTimer);
+    if (mpIsWarm) {
+      apply(true);
+    } else {
+      mpIntentTimer = window.setTimeout(() => apply(false), 100);
+    }
+  }
+
+  function renderMatuschakDeck() {
+    if (!matuschakDeck) return;
+    const show =
+      navVisible &&
+      NAV_STYLES[activeStyleIdx].id === 'matuschak' &&
+      stackedNoteIds.length > 0;
+    matuschakDeck.hidden = !show;
+    if (!show) return;
+
+    matuschakDeck.innerHTML = '';
+    for (const id of stackedNoteIds) {
+      const note = MATUSCHAK_NOTES[id];
+      if (!note) continue;
+
+      const card = document.createElement('article');
+      card.className = 'matuschak-note';
+      card.style.setProperty('--note-ink', note.ink);
+
+      const top = document.createElement('div');
+      top.className = 'matuschak-note-top';
+
+      const eye = document.createElement('span');
+      eye.className = 'matuschak-note-eyebrow';
+      eye.textContent = `${note.sec} · Nota abierta`;
+
+      const closeBtn = document.createElement('button');
+      closeBtn.type = 'button';
+      closeBtn.className = 'matuschak-note-close';
+      closeBtn.setAttribute('aria-label', `Cerrar nota ${note.title}`);
+      closeBtn.textContent = '×';
+      closeBtn.addEventListener('click', () => {
+        const idx = stackedNoteIds.indexOf(id);
+        if (idx !== -1) stackedNoteIds.splice(idx, 1);
+        renderMatuschakDeck();
+      });
+
+      top.append(eye, closeBtn);
+
+      const h3 = document.createElement('h3');
+      h3.textContent = note.title;
+
+      const p = document.createElement('p');
+      p.textContent = note.body;
+
+      const linkBtn = document.createElement('button');
+      linkBtn.type = 'button';
+      linkBtn.className = 'matuschak-note-link';
+      linkBtn.textContent = note.nextLabel;
+      linkBtn.addEventListener('click', () => {
+        stackMatuschakNote(note.nextId);
+        setActiveNav(note.nextId);
+      });
+
+      card.append(top, h3, p, linkBtn);
+      matuschakDeck.appendChild(card);
+    }
+  }
+
+  function stackMatuschakNote(id) {
+    if (!MATUSCHAK_NOTES[id]) return;
+    const existing = stackedNoteIds.indexOf(id);
+    if (existing !== -1) {
+      stackedNoteIds.splice(existing, 1);
+      renderMatuschakDeck();
+      return;
+    }
+    if (stackedNoteIds.length >= 3) stackedNoteIds.shift();
+    stackedNoteIds.push(id);
+    renderMatuschakDeck();
+  }
+
+  function setActiveNav(id) {
+    activeNavId = id;
+    for (const link of navLinks) {
+      const isTarget = link.dataset.nav === id;
+      link.classList.toggle('is-active', isTarget);
+      if (isTarget && NAV_STYLES[activeStyleIdx].id === 'rauno') {
+        link.classList.add('is-Morphing');
+        window.setTimeout(() => link.classList.remove('is-Morphing'), 140);
+      }
+    }
+    syncMunariClip();
+  }
+
+  function scrollToRevealNavIfNeeded() {
+    const y = window.scrollY || window.pageYOffset || 0;
+    if (y < pinDistance * 0.92) {
+      window.scrollTo({
+        top: Math.ceil(pinDistance * 1.04),
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    }
+  }
+
+  function applyNavStyle(index, autoReveal = false) {
+    activeStyleIdx =
+      ((index % NAV_STYLES.length) + NAV_STYLES.length) % NAV_STYLES.length;
+    const item = NAV_STYLES[activeStyleIdx];
+    if (stickyNav) stickyNav.dataset.navStyle = item.id;
+    if (navCodeEl) navCodeEl.textContent = item.code;
+    if (navTitleEl) navTitleEl.textContent = item.title;
+
+    if (navDrawer) {
+      const opts = navDrawer.querySelectorAll('[data-style-idx]');
+      for (const opt of opts) {
+        opt.classList.toggle(
+          'is-selected',
+          Number(opt.dataset.styleIdx) === activeStyleIdx
+        );
+      }
+    }
+
+    hideMatuschakPreview();
+    hideRaunoGhost();
+    renderMatuschakDeck();
+
+    requestAnimationFrame(() => {
+      measureBrandSlotOnly();
+      syncMunariClip();
+    });
+
+    if (autoReveal) scrollToRevealNavIfNeeded();
+  }
+
+  function measureBrandSlotOnly() {
+    if (brandSlot) {
+      const r = brandSlot.getBoundingClientRect();
+      if (r.width > 20 && r.height > 10) {
+        navRect = {
+          left: r.left,
+          top: r.top,
+          width: r.width,
+          height: r.height,
+        };
+      }
+    }
+  }
+
+  function buildNavLabDrawer() {
+    if (!navDrawer) return;
+    navDrawer.innerHTML = '';
+    const heading = document.createElement('div');
+    heading.className = 'nav-lab-heading';
+    heading.textContent = '5 estilos de navegación (1–5 o [ ])';
+    navDrawer.appendChild(heading);
+
+    NAV_STYLES.forEach((st, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'nav-lab-option' + (idx === activeStyleIdx ? ' is-selected' : '');
+      btn.dataset.styleIdx = String(idx);
+
+      const code = document.createElement('span');
+      code.className = 'nav-lab-opt-code';
+      code.textContent = st.code;
+
+      const name = document.createElement('span');
+      name.className = 'nav-lab-opt-name';
+      name.textContent = st.title;
+
+      const ref = document.createElement('span');
+      ref.className = 'nav-lab-opt-ref';
+      ref.textContent = st.ref;
+
+      btn.append(code, name, ref);
+      btn.addEventListener('click', () => {
+        applyNavStyle(idx, true);
+        setDrawerOpen(false);
+      });
+      navDrawer.appendChild(btn);
+    });
+  }
+
+  function setDrawerOpen(open) {
+    if (!navDrawer || !navToggleBtn) return;
+    navDrawer.hidden = !open;
+    navToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  buildNavLabDrawer();
+
+  if (navJumpBtn) {
+    navJumpBtn.addEventListener('click', () => scrollToRevealNavIfNeeded());
+  }
+  if (navPrevBtn) {
+    navPrevBtn.addEventListener('click', () =>
+      applyNavStyle(activeStyleIdx - 1, true)
+    );
+  }
+  if (navNextBtn) {
+    navNextBtn.addEventListener('click', () =>
+      applyNavStyle(activeStyleIdx + 1, true)
+    );
+  }
+  if (navToggleBtn) {
+    navToggleBtn.addEventListener('click', () => {
+      const isOpen = navToggleBtn.getAttribute('aria-expanded') === 'true';
+      setDrawerOpen(!isOpen);
+    });
+  }
+
+  document.addEventListener('pointerdown', (e) => {
+    const lab = document.getElementById('nav-lab');
+    if (lab && !lab.contains(e.target)) {
+      setDrawerOpen(false);
+    }
+  });
+
+  window.addEventListener('keydown', (e) => {
+    if (e.metaKey || e.ctrlKey || e.altKey) return;
+    if (e.key === '[') {
+      applyNavStyle(activeStyleIdx - 1, true);
+    } else if (e.key === ']') {
+      applyNavStyle(activeStyleIdx + 1, true);
+    } else if (e.key >= '1' && e.key <= '5') {
+      applyNavStyle(Number(e.key) - 1, true);
+    } else if (e.key === 'Escape') {
+      setDrawerOpen(false);
+      hideMatuschakPreview();
+    }
+  });
+
+  for (const pill of navLinks) {
+    pill.addEventListener('pointerenter', () => {
+      hoveredNavPill = pill;
+      const modeId = NAV_STYLES[activeStyleIdx].id;
+      if (modeId === 'munari') {
+        syncMunariClip();
+      } else if (modeId === 'rauno') {
+        showRaunoGhostOn(pill);
+      } else if (modeId === 'matuschak') {
+        openMatuschakPreviewFor(pill);
+      }
+    });
+
+    pill.addEventListener('pointerleave', () => {
+      if (hoveredNavPill === pill) hoveredNavPill = null;
+      const modeId = NAV_STYLES[activeStyleIdx].id;
+      if (modeId === 'munari') {
+        syncMunariClip();
+      } else if (modeId === 'matuschak') {
+        hideMatuschakPreview();
+      }
+    });
+
+    pill.addEventListener('click', (e) => {
+      e.preventDefault();
+      const id = pill.dataset.nav;
+      setActiveNav(id);
+      if (NAV_STYLES[activeStyleIdx].id === 'matuschak') {
+        hideMatuschakPreview();
+        stackMatuschakNote(id);
+      }
+    });
+  }
+
+  if (navInner) {
+    navInner.addEventListener('pointerleave', () => {
+      hoveredNavPill = null;
+      syncMunariClip();
+      hideRaunoGhost();
+      hideMatuschakPreview();
+    });
+  }
+
+  if (brandSlot) {
+    brandSlot.addEventListener('pointerenter', () => {
+      hoveredNavPill = null;
+      syncMunariClip();
+      hideRaunoGhost();
+      hideMatuschakPreview();
+    });
+  }
 
   function measureLayout() {
     vw = Math.max(1, window.innerWidth);
@@ -518,6 +1005,7 @@ if (flightCanvas && heroTrack) {
         navRect = { left: vw * 0.5 - 170, top: 18, width: 340, height: 132 };
       }
     }
+    syncMunariClip();
     syncScrollTarget();
   }
 
@@ -618,32 +1106,32 @@ if (flightCanvas && heroTrack) {
       if (stickyNav) {
         stickyNav.dataset.visible = navVisible ? 'true' : 'false';
       }
+      if (navJumpBtn) {
+        navJumpBtn.dataset.atNav = navVisible ? 'true' : 'false';
+      }
+      if (navVisible) {
+        syncMunariClip();
+        renderMatuschakDeck();
+      } else {
+        hideRaunoGhost();
+        hideMatuschakPreview();
+        renderMatuschakDeck();
+      }
     }
 
     renderAtScroll(time, smoothScrollT);
     rafId = requestAnimationFrame(tick);
   }
 
-  if ('IntersectionObserver' in window) {
-    const secObs = new IntersectionObserver(
-      (entries) => {
-        for (const entry of entries) {
-          if (!entry.isIntersecting) continue;
-          const id = entry.target.id;
-          for (const link of navLinks) {
-            link.classList.toggle('is-active', link.dataset.nav === id);
-          }
-        }
-      },
-      { rootMargin: '-40% 0px -45% 0px', threshold: 0.01 }
-    );
-    for (const sec of sections) {
-      secObs.observe(sec);
-    }
-  }
-
   window.addEventListener('scroll', syncScrollTarget, { passive: true });
   window.addEventListener('resize', measureLayout, { passive: true });
+
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(() => {
+      measureBrandSlotOnly();
+      syncMunariClip();
+    });
+  }
 
   measureLayout();
   smoothScrollT = targetScrollT;
