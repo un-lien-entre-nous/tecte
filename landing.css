@@ -161,8 +161,8 @@ a:focus-visible {
 /* Hueco central donde aterrizan las 478 bolas en 1% Molnár */
 .nav-brand-slot {
   display: block;
-  width: 138px;
-  height: 54px;
+  width: 168px;
+  height: 66px;
   border-radius: 12px;
   pointer-events: none;
 }
@@ -395,8 +395,8 @@ a:focus-visible {
   }
 
   .nav-brand-slot {
-    width: 98px;
-    height: 40px;
+    width: 112px;
+    height: 44px;
   }
 
   .two-col {

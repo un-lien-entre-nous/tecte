@@ -345,6 +345,36 @@ export class PosterRenderer {
     );
   }
 
+  resizeViewport(viewportWidth, viewportHeight, dpr = 1) {
+    this.dpr = Math.min(2, Math.max(1, dpr));
+    const cssW = Math.max(1, Math.floor(viewportWidth));
+    const cssH = Math.max(1, Math.floor(viewportHeight));
+
+    this.width = Math.floor(cssW * this.dpr);
+    this.height = Math.floor(cssH * this.dpr);
+    this.canvas.width = this.width;
+    this.canvas.height = this.height;
+    this.canvas.style.width = `${cssW}px`;
+    this.canvas.style.height = `${cssH}px`;
+
+    if (this.gl) {
+      this.gl.viewport(0, 0, this.width, this.height);
+    }
+  }
+
+  setCustomGridFrame(cols, rows, offsetXPx, offsetYPx, cellPx) {
+    const dimsChanged = cols !== this.cols || rows !== this.rows;
+    this.cols = cols;
+    this.rows = rows;
+    this.gridFrame = [offsetXPx, offsetYPx, cellPx];
+    this.choreographer.setGridDimensions(cols, rows);
+
+    if (dimsChanged) {
+      this.gridBytes = new Uint8Array(cols * rows * 4);
+      this.allocateGridTexture();
+    }
+  }
+
   resize(viewportWidth, viewportHeight, dpr = 1) {
     this.dpr = Math.min(2, Math.max(1, dpr));
     const cssW = Math.max(1, Math.floor(viewportWidth));

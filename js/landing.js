@@ -1,6 +1,221 @@
 import { compileCursiveWordDots } from './glyphs.js';
 import { clamp, easeInOutCubic, hash01, smoothstep } from './modes/utils.js';
-import { sampleInks, toCssRgb } from './palettes.js';
+import { sampleInks } from './palettes.js';
+import { PosterRenderer } from './renderer.js';
+
+const GRID_COLS = 150;
+const GRID_ROWS = 90;
+
+/**
+ * Coreografía 100% WebGL2 SDF original (PosterRenderer con smin, puentes
+ * líquidos y anillos Martens de centro blanco en los cruces):
+ * - En scroll = 0 (Hero): Firma Tecté GIGANTE abajo a la izquierda con
+ *   21 · Telar de Jacquard auténtico sobre el periódico de 1922.
+ * - Mientras scrolleas (0 < scroll < 1): las bolas de tinta se desprenden en
+ *   cinta escalonada, se separan y vuelven a fusionarse en vuelo curvo hacia
+ *   el centro superior mientras la lente hace zoom continuo.
+ * - En scroll = 1 (Barra superior sin fondo): Firma Tecté compacta al centro
+ *   ejecutando 10 · Desorden 1% (Molnár) con calidad WebGL2 SDF intacta.
+ */
+class LandingWebGLChoreographer {
+  constructor(firmaWord) {
+    this.word = firmaWord;
+    this.cols = GRID_COLS;
+    this.rows = GRID_ROWS;
+
+    this.scrollT = 0;
+    this.visCols = 64;
+    this.visRows = 40;
+    this.wordColBase = 2;
+    this.wordRowBase = 15;
+
+    const N = this.word.dots.length;
+    this.flightMeta = this.word.dots.map((d, i) => {
+      const h1 = hash01(i * 13.7 + 1.3);
+      const h2 = hash01(i * 29.1 + 4.7);
+      return {
+        lag: (d.dc / this.word.width) * 0.24 + h1 * 0.14,
+        swirlR: (h1 - 0.5) * 15.0,
+        swirlC: (h2 - 0.5) * 22.0,
+        arcSign: i % 2 === 0 ? 1 : -1,
+      };
+    });
+    this.dotCount = N;
+  }
+
+  setGridDimensions(cols, rows) {
+    this.cols = cols;
+    this.rows = rows;
+  }
+
+  setFrameState(scrollT, visCols, visRows, wordColBase, wordRowBase) {
+    this.scrollT = scrollT;
+    this.visCols = visCols;
+    this.visRows = visRows;
+    this.wordColBase = wordColBase;
+    this.wordRowBase = wordRowBase;
+  }
+
+  depositHole(gridBytes, rf, cf, plate, weight) {
+    const r0 = Math.floor(rf);
+    const c0 = Math.floor(cf);
+    const fr = rf - r0;
+    const fc = cf - c0;
+
+    const corners = [
+      [r0, c0, (1 - fr) * (1 - fc)],
+      [r0, c0 + 1, (1 - fr) * fc],
+      [r0 + 1, c0, fr * (1 - fc)],
+      [r0 + 1, c0 + 1, fr * fc],
+    ];
+
+    for (let k = 0; k < 4; k++) {
+      const r = corners[k][0];
+      const c = corners[k][1];
+      const w = corners[k][2] * weight;
+      if (r < 0 || r >= this.rows || c < 0 || c >= this.cols || w <= 0.005) {
+        continue;
+      }
+      const idx = (r * this.cols + c) * 4 + plate;
+      const v = Math.min(255, Math.round(w * 255));
+      if (v > gridBytes[idx]) {
+        gridBytes[idx] = v;
+      }
+    }
+  }
+
+  writeGrid(gridBytes, time) {
+    gridBytes.fill(0);
+
+    const dots = this.word.dots;
+    const N = this.dotCount;
+    const sT = this.scrollT;
+
+    const jPeriod = 18.0;
+    const jCycle = time / jPeriod + 0.25;
+
+    const mPos = time * (N / 20.0);
+    const mHalfWindow = Math.max(4.0, N * 0.042);
+    const mAmpScale = Math.max(1.0, this.word.height / 9.0);
+
+    const wrapCols = Math.max(this.word.width + 6, this.visCols);
+    const wrapRows = Math.max(this.word.height + 6, this.visRows);
+
+    for (let i = 0; i < N; i++) {
+      const d = dots[i];
+      const fm = this.flightMeta[i];
+
+      const baseR = this.wordRowBase + d.dr;
+      const baseC = this.wordColBase + d.dc;
+
+      // Progreso escalonado por bola durante el scroll (0 = Hero Jacquard, 1 = Nav Molnár)
+      const localT = clamp((sT * 1.38 - fm.lag) / (1.38 - 0.38), 0, 1);
+      const u = easeInOutCubic(localT);
+      const jacquardAmt = 1.0 - smoothstep(0.0, 0.42, localT);
+      const molnarAmt = smoothstep(0.68, 1.0, localT);
+
+      // --- 1. Desplazamiento 21 · Telar de Jacquard auténtico en el Hero ---
+      let jDeltaR = 0;
+      let jDeltaC = 0;
+      const isWarp = i % 2 === 0;
+      const jLag =
+        (isWarp ? d.dc / this.word.width : d.dr / this.word.height) * 0.16;
+      const lCycle = Math.max(0, jCycle - jLag);
+      const jk = Math.floor(lCycle);
+      const jlf = lCycle - jk;
+
+      let jOffset = 0;
+      if (jlf < 0.36) {
+        jOffset = -(1.0 - easeInOutCubic(jlf / 0.36));
+      } else if (jlf > 0.64) {
+        jOffset = easeInOutCubic((jlf - 0.64) / 0.36);
+      }
+
+      const jBaseP = ((jk % 4) + 4) % 4;
+      const jPlate = jlf < 0.85 ? jBaseP : (jBaseP + 1) % 4;
+      const jWeftP = (jPlate + 1) % 4;
+
+      if (jacquardAmt > 0.001) {
+        if (isWarp) {
+          const wrappedR =
+            (((baseR + jOffset * wrapRows * jacquardAmt) % wrapRows) +
+              wrapRows) %
+            wrapRows;
+          jDeltaR = wrappedR - baseR;
+        } else {
+          const wrappedC =
+            (((baseC + jOffset * wrapCols * jacquardAmt) % wrapCols) +
+              wrapCols) %
+            wrapCols;
+          jDeltaC = wrappedC - baseC;
+        }
+      }
+
+      // --- 2. Desplazamiento 10 · Desorden 1% (Molnár) en el logo central ---
+      const visitFloat = (mPos - i) / N;
+      const m = Math.round(visitFloat);
+      const delta = mPos - (i + m * N);
+      const mBefore = ((m % 4) + 4) % 4;
+      const mAfter = (((m + 1) % 4) + 4) % 4;
+      let mPlate = delta <= 0 ? mBefore : mAfter;
+      let mDeltaR = 0;
+      let mDeltaC = 0;
+
+      if (delta > -mHalfWindow && delta < mHalfWindow) {
+        const wU = (delta + mHalfWindow) / (2.0 * mHalfWindow);
+        const excursion = 0.5 - 0.5 * Math.cos(wU * Math.PI * 2.0);
+        const angle = i * 2.39996 + m * 1.17;
+        mDeltaR = Math.sin(angle) * 2.5 * mAmpScale * excursion * molnarAmt;
+        mDeltaC = Math.cos(angle) * 2.9 * mAmpScale * excursion * molnarAmt;
+        mPlate = wU < 0.28 ? mBefore : mAfter;
+      }
+
+      // --- 3. Vuelo orgánico de las bolas en espacio de retícula SDF al scrollear ---
+      const flightPulse = Math.sin(u * Math.PI);
+      const flightR =
+        fm.swirlR * flightPulse - fm.arcSign * 5.5 * flightPulse;
+      const flightC = fm.swirlC * flightPulse;
+
+      const rf = clamp(
+        baseR + jDeltaR + mDeltaR + flightR,
+        0.0,
+        this.rows - 1.0
+      );
+      const cf = clamp(
+        baseC + jDeltaC + mDeltaC + flightC,
+        0.0,
+        this.cols - 1.0
+      );
+
+      // En reposo Hero usa la bicromía auténtica del Telar de Jacquard (con cruces Martens!);
+      // al viajar hacia arriba transiciona suavemente al relevo cromático 1% Molnár.
+      if (u < 0.48) {
+        if (isWarp) {
+          this.depositHole(gridBytes, rf, cf, jPlate, 0.96);
+        } else {
+          const isAccent = d.letterIndex === 4 && d.localR <= 1;
+          const lockMix = isAccent
+            ? 0.0
+            : 1.0 - smoothstep(0.015, 0.14, Math.abs(jOffset));
+          if (lockMix < 0.98) {
+            this.depositHole(
+              gridBytes,
+              rf,
+              cf,
+              jWeftP,
+              (1.0 - lockMix) * 0.96
+            );
+          }
+          if (lockMix > 0.02) {
+            this.depositHole(gridBytes, rf, cf, jPlate, lockMix * 0.96);
+          }
+        }
+      } else {
+        this.depositHole(gridBytes, rf, cf, mPlate, 0.98);
+      }
+    }
+  }
+}
 
 const flightCanvas = document.getElementById('tecte-flight');
 const heroSection = document.getElementById('hero');
@@ -10,45 +225,31 @@ const navLinks = Array.from(document.querySelectorAll('[data-nav]'));
 const sections = Array.from(document.querySelectorAll('section[id]'));
 
 if (flightCanvas && heroSection) {
-  const ctx = flightCanvas.getContext('2d');
   const reducedMotion = window.matchMedia(
     '(prefers-reduced-motion: reduce)'
   ).matches;
 
-  const inks = sampleInks('munari-cielo');
-  const plateCss = inks.plates.map(toCssRgb);
-  const firma = compileCursiveWordDots('firma');
-  const dots = firma.dots;
-  const N = dots.length;
+  const baseInks = sampleInks('munari-cielo');
+  // Clon dinámico para desvanecer los puntitos grises del fondo cuando el logo
+  // flota sin fondo sobre las secciones editoriales (multiply con [1,1,1] = 100% transparente)
+  const liveInks = {
+    ...baseInks,
+    dot: [...baseInks.dot],
+  };
 
-  // Metadatos orgánicos precalculados para el vuelo de las 478 bolas al scrollear
-  const flightMeta = dots.map((d, i) => {
-    const h1 = hash01(i * 13.7 + 1.3);
-    const h2 = hash01(i * 29.1 + 4.7);
-    const letterLead = (d.dc / firma.width) * 0.24;
-    return {
-      // T despega primero y le siguen e · c · t · é en cinta fluida
-      lag: letterLead + h1 * 0.14,
-      // Arco curvo orgánico hacia arriba y al centro con ligero abanico individual
-      arcAngle: (h2 - 0.5) * 1.45,
-      arcLift: 0.18 + h1 * 0.22,
-      swirlSign: i % 2 === 0 ? 1 : -1,
-    };
-  });
+  const firma = compileCursiveWordDots('firma');
+  const choreographer = new LandingWebGLChoreographer(firma);
+  const renderer = new PosterRenderer(flightCanvas, choreographer);
 
   let vw = window.innerWidth;
   let vh = window.innerHeight;
   let dpr = 1;
-
-  // Geometría destino (hueco central de la barra superior sin fondo)
   let navRect = { left: vw * 0.5 - 69, top: 14, width: 138, height: 54 };
 
-  // Estado de scroll suavizado para que las bolas tengan inercia física
   let targetScrollT = 0;
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Empieza justo cuando el Telar de Jacquard teje la firma gigante
   let time = 4.2;
   let lastFrame = performance.now();
   let rafId = 0;
@@ -58,10 +259,7 @@ if (flightCanvas && heroSection) {
     vh = Math.max(1, window.innerHeight);
     dpr = Math.min(2, Math.max(1, window.devicePixelRatio || 1));
 
-    flightCanvas.width = Math.round(vw * dpr);
-    flightCanvas.height = Math.round(vh * dpr);
-    flightCanvas.style.width = `${vw}px`;
-    flightCanvas.style.height = `${vh}px`;
+    renderer.resizeViewport(vw, vh, dpr);
 
     if (brandSlot) {
       const r = brandSlot.getBoundingClientRect();
@@ -85,166 +283,74 @@ if (flightCanvas && heroSection) {
     targetScrollT = clamp(y / (heroH * 0.82), 0, 1);
   }
 
-  function renderFrame(t, scrollT) {
-    if (!ctx) return;
+  function updateCameraAndRender(t, scrollT) {
+    const camU = easeInOutCubic(scrollT);
 
-    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    ctx.clearRect(0, 0, vw, vh);
-
-    // 1. Geometría GIGANTE del Hero (abajo a la izquierda, sin miedo al zoom!)
-    const heroCell = Math.min(
-      (vw * 0.88) / firma.width,
+    // 1. Escala de celda GIGANTE en el Hero (~86% del ancho de pantalla)
+    const cellCssHero = Math.min(
+      (vw * 0.86) / firma.width,
       (vh * 0.62) / firma.height
     );
-    const heroWordW = firma.width * heroCell;
-    const heroWordH = firma.height * heroCell;
-    const heroOriginX = Math.max(16, vw * 0.035);
-    const heroOriginY = vh - heroWordH - Math.max(18, vh * 0.045);
-    const heroRadius = heroCell * 0.64;
+    const visColsHero = vw / cellCssHero;
+    const visRowsHero = vh / cellCssHero;
 
-    // 2. Geometría compacta del logo central en la barra superior
-    const navPadX = 6;
-    const navPadY = 5;
-    const navCell = Math.min(
-      (navRect.width - navPadX * 2) / firma.width,
-      (navRect.height - navPadY * 2) / firma.height
+    const heroCol0 = Math.max(1.6, visColsHero * 0.035);
+    const heroRow0 = Math.max(
+      1.6,
+      visRowsHero - firma.height - Math.max(1.8, visRowsHero * 0.065)
     );
-    const navOriginX =
-      navRect.left + (navRect.width - firma.width * navCell) * 0.5;
-    const navOriginY =
-      navRect.top + (navRect.height - firma.height * navCell) * 0.5;
-    const navRadius = navCell * 0.64;
+    const heroCenterX = (heroCol0 + firma.width * 0.5) * cellCssHero;
+    const heroCenterY = (heroRow0 + firma.height * 0.5) * cellCssHero;
 
-    // Parámetros de 21 · Telar de Jacquard (Hero)
-    const jPeriod = 18.0;
-    const jCycle = t / jPeriod + 0.25;
+    // 2. Escala compacta en el hueco central de la barra superior sin fondo
+    const cellCssNav = Math.min(
+      (navRect.width - 8) / firma.width,
+      (navRect.height - 6) / firma.height
+    );
+    const navCenterX = navRect.left + navRect.width * 0.5;
+    const navCenterY = navRect.top + navRect.height * 0.5;
+    const navCol1 = (GRID_COLS - firma.width) * 0.5;
+    const navRow1 = 26.0;
 
-    // Parámetros de 10 · Desorden 1% (Molnár) (Centro superior)
-    const mPos = t * (N / 18.5);
-    const mHalfWindow = Math.max(4.0, N * 0.045);
+    // 3. Zoom óptico logarítmico continuo + trayectoria curva hacia el centro superior
+    const cellCss =
+      cellCssHero * Math.pow(cellCssNav / cellCssHero, camU);
 
-    // Batched por las 4 tintas planas de Munari Cielo
-    const buckets = [[], [], [], []];
+    const wordCenterX = heroCenterX + (navCenterX - heroCenterX) * camU;
+    const wordCenterY =
+      heroCenterY +
+      (navCenterY - heroCenterY) * camU -
+      Math.sin(camU * Math.PI) * vh * 0.055;
 
-    for (let i = 0; i < N; i++) {
-      const d = dots[i];
-      const fm = flightMeta[i];
+    const wordColBase = heroCol0 + (navCol1 - heroCol0) * camU;
+    const wordRowBase = heroRow0 + (navRow1 - heroRow0) * camU;
 
-      // Progreso individual escalonado de esta bola (0 = Hero gigante, 1 = Centro arriba)
-      const localT = clamp(
-        (scrollT * 1.38 - fm.lag) / (1.38 - 0.38),
-        0,
-        1
-      );
-      const u = easeInOutCubic(localT);
-      const heroWeight = 1.0 - smoothstep(0.02, 0.38, localT);
-      const navWeight = smoothstep(0.72, 0.98, localT);
+    const offXCss = wordCenterX - (wordColBase + firma.width * 0.5) * cellCss;
+    const offYCss = wordCenterY - (wordRowBase + firma.height * 0.5) * cellCss;
 
-      // --- Posición Hero (21 · Telar de Jacquard GIGANTE abajo a la izquierda) ---
-      const baseHeroX = heroOriginX + (d.dc + 0.5) * heroCell;
-      const baseHeroY = heroOriginY + (d.dr + 0.5) * heroCell;
-      let hx = baseHeroX;
-      let hy = baseHeroY;
-      let heroPlate = 0;
+    // Desvanece la trama gris de fondo fuera del Hero para que la barra no tenga ningún fondo
+    const dotFade = smoothstep(0.05, 0.48, scrollT);
+    liveInks.dot[0] = baseInks.dot[0] + (1.0 - baseInks.dot[0]) * dotFade;
+    liveInks.dot[1] = baseInks.dot[1] + (1.0 - baseInks.dot[1]) * dotFade;
+    liveInks.dot[2] = baseInks.dot[2] + (1.0 - baseInks.dot[2]) * dotFade;
 
-      if (heroWeight > 0.001) {
-        const isWarp = i % 2 === 0;
-        const jLag =
-          (isWarp ? d.dc / firma.width : d.dr / firma.height) * 0.16;
-        const lCycle = Math.max(0, jCycle - jLag);
-        const jk = Math.floor(lCycle);
-        const jlf = lCycle - jk;
+    choreographer.setFrameState(
+      scrollT,
+      vw / cellCss,
+      vh / cellCss,
+      wordColBase,
+      wordRowBase
+    );
 
-        let offset = 0;
-        if (jlf < 0.36) {
-          offset = -(1.0 - easeInOutCubic(jlf / 0.36));
-        } else if (jlf > 0.64) {
-          offset = easeInOutCubic((jlf - 0.64) / 0.36);
-        }
+    renderer.setCustomGridFrame(
+      GRID_COLS,
+      GRID_ROWS,
+      offXCss * dpr,
+      offYCss * dpr,
+      cellCss * dpr
+    );
 
-        const baseP = ((jk % 4) + 4) % 4;
-        const nextP = (baseP + 1) % 4;
-        const jPlate = jlf < 0.85 ? baseP : nextP;
-        const weftP = (jPlate + 1) % 4;
-
-        if (isWarp) {
-          const rawY = baseHeroY + offset * vh * heroWeight;
-          hy = ((rawY % vh) + vh) % vh;
-          heroPlate = jPlate;
-        } else {
-          const rawX = baseHeroX + offset * vw * heroWeight;
-          hx = ((rawX % vw) + vw) % vw;
-          const isAccent = d.letterIndex === 4 && d.localR <= 1;
-          const locked = !isAccent && Math.abs(offset) < 0.06;
-          heroPlate = locked ? jPlate : weftP;
-        }
-      }
-
-      // --- Posición Destino (Centro arriba con efecto 1% Molnár) ---
-      const baseNavX = navOriginX + (d.dc + 0.5) * navCell;
-      const baseNavY = navOriginY + (d.dr + 0.5) * navCell;
-      let nx = baseNavX;
-      let ny = baseNavY;
-
-      const visitFloat = (mPos - i) / N;
-      const m = Math.round(visitFloat);
-      const delta = mPos - (i + m * N);
-      const pBefore = ((m % 4) + 4) % 4;
-      const pAfter = (((m + 1) % 4) + 4) % 4;
-      let navPlate = delta <= 0 ? pBefore : pAfter;
-
-      if (navWeight > 0.001 && delta > -mHalfWindow && delta < mHalfWindow) {
-        const wU = (delta + mHalfWindow) / (2.0 * mHalfWindow);
-        const excursion = 0.5 - 0.5 * Math.cos(wU * Math.PI * 2.0);
-        const angle = i * 2.39996 + m * 1.17;
-        nx =
-          baseNavX +
-          Math.cos(angle) * navCell * 2.5 * excursion * navWeight;
-        ny =
-          baseNavY +
-          Math.sin(angle) * navCell * 2.3 * excursion * navWeight;
-        navPlate = wU < 0.28 ? pBefore : pAfter;
-      }
-
-      // --- Vuelo curvo en abanico mientras el usuario scrollea ---
-      const midLift = Math.sin(u * Math.PI);
-      const dx = nx - hx;
-      const dy = ny - hy;
-      const dist = Math.hypot(dx, dy);
-
-      // Vector perpendicular + elevación en cinta fluida hacia el centro
-      const perpX = dist > 1 ? -dy / dist : 0;
-      const perpY = dist > 1 ? dx / dist : -1;
-      const swirl = midLift * dist * fm.arcLift * fm.swirlSign * 0.42;
-      const fanX = Math.sin(fm.arcAngle) * midLift * Math.min(vw, vh) * 0.07;
-
-      const x = hx + dx * u + perpX * swirl + fanX;
-      const y = hy + dy * u + perpY * swirl - midLift * vh * 0.06;
-
-      // Radio se reduce con gracia del gigante Hero al logo compacto (+ ligera respiración en vuelo)
-      const r =
-        heroRadius +
-        (navRadius - heroRadius) * u +
-        midLift * heroRadius * 0.08;
-
-      const plate = u < 0.45 ? heroPlate : navPlate;
-      buckets[plate].push(x, y, r);
-    }
-
-    for (let p = 0; p < 4; p++) {
-      const list = buckets[p];
-      if (!list.length) continue;
-      ctx.fillStyle = plateCss[p];
-      ctx.beginPath();
-      for (let j = 0; j < list.length; j += 3) {
-        const x = list[j];
-        const y = list[j + 1];
-        const r = list[j + 2];
-        ctx.moveTo(x + r, y);
-        ctx.arc(x, y, r, 0, Math.PI * 2);
-      }
-      ctx.fill();
-    }
+    renderer.render(liveInks, t);
   }
 
   function tick(now) {
@@ -253,10 +359,9 @@ if (flightCanvas && heroSection) {
 
     if (!reducedMotion) {
       time += dt;
-      // Seguimiento suave e interrumpible del scroll
-      const alpha = 1.0 - Math.exp(-dt * 11.0);
+      const alpha = 1.0 - Math.exp(-dt * 10.5);
       smoothScrollT += (targetScrollT - smoothScrollT) * alpha;
-      if (Math.abs(targetScrollT - smoothScrollT) < 0.0005) {
+      if (Math.abs(targetScrollT - smoothScrollT) < 0.0004) {
         smoothScrollT = targetScrollT;
       }
     } else {
@@ -271,7 +376,7 @@ if (flightCanvas && heroSection) {
       }
     }
 
-    renderFrame(time, smoothScrollT);
+    updateCameraAndRender(time, smoothScrollT);
     rafId = requestAnimationFrame(tick);
   }
 
@@ -298,7 +403,7 @@ if (flightCanvas && heroSection) {
 
   measureLayout();
   smoothScrollT = targetScrollT;
-  renderFrame(time, smoothScrollT);
+  updateCameraAndRender(time, smoothScrollT);
   lastFrame = performance.now();
   rafId = requestAnimationFrame(tick);
 
