@@ -7,22 +7,6 @@ import { PosterRenderer } from './renderer.js';
 
 const LETTER_STAGGER = [0.0, 0.085, 0.155, 0.215, 0.265];
 
-/**
- * Coreografía en 3 actos sobre el motor WebGL2 SDF original (WordChoreographer):
- * - Acto 0 (scroll = 0): `mode21JacquardLoom` idéntico byte a byte al Lab,
- *   gigante abajo a la izquierda sobre el periódico de 1922 fijado.
- * - Acto I (0.00 -> 0.32, SIN encoger la cámara): las 478 bolas grandes se
- *   deshilan letra por letra (T -> e -> c -> t -> é -> ´) siguiendo su hilo
- *   de urdimbre vertical o trama horizontal del telar, abriéndose en 4 cintas
- *   cromáticas (Munari Cielo) que se trenzan sobre el periódico provocando
- *   cruces reales con anillos Martens de centro blanco.
- * - Acto II (0.30 -> 0.86): con la palabra ya disuelta en 4 corrientes de bolas
- *   trenzadas (nunca escalando un bloque rígido), el vórtice converge hacia el
- *   hueco central superior mientras la retícula condensa su escala.
- * - Acto III (0.74 -> 1.00): las bolas cristalizan y se funden (smin) letra por
- *   letra en el centro superior para entregar `1% Molnár` aleatorio redundante
- *   justo antes de que el periódico suba al hacer scroll.
- */
 export class LandingExactChoreographer extends WordChoreographer {
   constructor(firmaWord) {
     super();
@@ -394,71 +378,74 @@ export class LandingExactChoreographer extends WordChoreographer {
 }
 
 /* ============================================================================
-   Catálogo: 4 ganadores previos (01..04) + 5 paradigmas no lineales (05..09)
+   Catálogo: 01–05 Campeones guardados + 06–10 Ronda 2 (Interfaces literarias)
    ============================================================================ */
 const NAV_STYLES = [
   {
     id: 'rauno',
     code: '01',
     title: 'Cursor Fantasma',
-    ref: 'rauno.me · ganador',
+    ref: 'rauno.me · finalista',
   },
   {
     id: 'matuschak',
     code: '02',
     title: 'Notas Apiladas',
-    ref: 'andymatuschak.org · ganador',
+    ref: 'andymatuschak.org · finalista',
   },
   {
     id: 'command',
     code: '03',
     title: 'Atajos & Comando ⌘K',
-    ref: 'rauno.me / Raycast · ganador',
+    ref: 'rauno.me / Raycast · finalista',
   },
   {
     id: 'sidenote',
     code: '04',
     title: 'Glosa & Hilo',
-    ref: 'Matuschak / Tufte · ganador',
+    ref: 'Matuschak / Tufte · finalista',
   },
   {
     id: 'telescopic',
     code: '05',
-    title: 'Frase Telescópica',
-    ref: 'cero botones · prosa plegable viva',
+    title: 'Frase Telescópica ★',
+    ref: 'Campeón R1 · prosa plegable viva',
   },
   {
-    id: 'vernier',
+    id: 'queneau',
     code: '06',
-    title: 'Sintonizador Vernier',
-    ref: 'rauno.me · regla milimétrica + dial 1922',
+    title: 'Tiras de Queneau',
+    ref: 'Oulipo · libro cortado en tiras combinatorias',
   },
   {
-    id: 'spines',
+    id: 'borges',
     code: '07',
-    title: 'Lomos en el Canto',
-    ref: 'Matuschak · canto de libro al margen derecho',
+    title: 'Senderos que se Bifurcan',
+    ref: 'Borges · carta viva que se escribe contigo',
   },
   {
-    id: 'threads',
+    id: 'galley',
     code: '08',
-    title: 'Red de Hilos Tensados',
-    ref: 'grafo espacial · cuerdas de seda elásticas',
+    title: 'Entrelínea de Galera',
+    ref: 'imprenta · abrir renglones para leer entre líneas',
   },
   {
-    id: 'slips',
+    id: 'proof',
     code: '09',
-    title: 'Fichas en Mesa Blanca',
-    ref: 'objetos arrastrables con inercia sobre papel',
+    title: 'Prueba de Erratas ‸',
+    ref: 'manuscrito vivo · marcas de corrector a color',
+  },
+  {
+    id: 'zui',
+    code: '10',
+    title: 'Zoom Semántico Gigante',
+    ref: 'Jef Raskin / Victor · entrar dentro de las palabras',
   },
 ];
-
-const SECTION_KEYS = ['acerca', 'proyectos', 'servicios', 'contacto'];
 
 const MATUSCHAK_NOTES = {
   acerca: {
     num: '1.',
-    freq: 88.4,
     sec: '§ 01',
     ink: '#ff2a85',
     short: 'Acerca de',
@@ -471,7 +458,6 @@ const MATUSCHAK_NOTES = {
   },
   proyectos: {
     num: '2.',
-    freq: 94.2,
     sec: '§ 02',
     ink: '#ffc400',
     short: 'Proyectos',
@@ -484,7 +470,6 @@ const MATUSCHAK_NOTES = {
   },
   servicios: {
     num: '3.',
-    freq: 101.8,
     sec: '§ 03',
     ink: '#00c264',
     short: 'Servicios',
@@ -497,7 +482,6 @@ const MATUSCHAK_NOTES = {
   },
   contacto: {
     num: '4.',
-    freq: 107.6,
     sec: '§ 04',
     ink: '#0099ff',
     short: 'Contacto',
@@ -536,27 +520,25 @@ const telescopicProse = hasDOM
 const telescopicReset = hasDOM
   ? document.getElementById('telescopic-reset')
   : null;
-const vernierStage = hasDOM ? document.getElementById('vernier-stage') : null;
-const vernierRuler = hasDOM ? document.getElementById('vernier-ruler') : null;
-const vernierNeedle = hasDOM ? document.getElementById('vernier-needle') : null;
-const vernierTicksEl = hasDOM ? document.getElementById('vernier-ticks') : null;
-const vernierStationsEl = hasDOM
-  ? document.getElementById('vernier-stations')
+const queneauStage = hasDOM ? document.getElementById('queneau-stage') : null;
+const queneauBook = hasDOM ? document.getElementById('queneau-book') : null;
+const queneauCode = hasDOM ? document.getElementById('queneau-code') : null;
+const queneauShuffle = hasDOM
+  ? document.getElementById('queneau-shuffle')
   : null;
-const vernierReadout = hasDOM
-  ? document.getElementById('vernier-readout')
+const borgesStage = hasDOM ? document.getElementById('borges-stage') : null;
+const borgesThread = hasDOM ? document.getElementById('borges-thread') : null;
+const borgesForks = hasDOM ? document.getElementById('borges-forks') : null;
+const galleyStage = hasDOM ? document.getElementById('galley-stage') : null;
+const galleyLines = hasDOM ? document.getElementById('galley-lines') : null;
+const proofStage = hasDOM ? document.getElementById('proof-stage') : null;
+const proofManuscript = hasDOM
+  ? document.getElementById('proof-manuscript')
   : null;
-const spinesStage = hasDOM ? document.getElementById('spines-stage') : null;
-const spinesRail = hasDOM ? document.getElementById('spines-rail') : null;
-const spineSheet = hasDOM ? document.getElementById('spine-sheet') : null;
-const spineSheetClose = hasDOM
-  ? document.getElementById('spine-sheet-close')
-  : null;
-const threadsStage = hasDOM ? document.getElementById('threads-stage') : null;
-const threadsSvg = hasDOM ? document.getElementById('threads-svg') : null;
-const threadsNodesEl = hasDOM ? document.getElementById('threads-nodes') : null;
-const slipsStage = hasDOM ? document.getElementById('slips-stage') : null;
-const slipsDesk = hasDOM ? document.getElementById('slips-desk') : null;
+const proofMargin = hasDOM ? document.getElementById('proof-margin') : null;
+const zuiStage = hasDOM ? document.getElementById('zui-stage') : null;
+const zuiCrumbs = hasDOM ? document.getElementById('zui-crumbs') : null;
+const zuiViewport = hasDOM ? document.getElementById('zui-viewport') : null;
 const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
 const cmdBackdrop = hasDOM ? document.getElementById('cmd-backdrop') : null;
 const cmdInput = hasDOM ? document.getElementById('cmd-input') : null;
@@ -595,8 +577,8 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca mostrando el primer paradigma inesperado (05 · Frase Telescópica, índice 4)
-  let activeStyleIdx = 4;
+  // Arranca en el primer contendiente de la Ronda 2 (06 · Tiras de Queneau, índice 5)
+  let activeStyleIdx = 5;
   let activeNavId = 'acerca';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
@@ -609,8 +591,6 @@ if (flightCanvas && heroTrack) {
   let sidenoteSwapTimer = 0;
   const stackedNoteIds = [];
 
-  let pointerX = vw * 0.5;
-  let pointerY = vh * 0.5;
   let cmdOpen = false;
   let cmdFocusIdx = 0;
   let emailCopiedFlag = false;
@@ -628,7 +608,7 @@ if (flightCanvas && heroTrack) {
   let rafId = 0;
 
   /* ==========================================================================
-     01..04 · Ganadores previos (Rauno, Matuschak, ⌘K, Glosa)
+     01..04 · Finalistas previos (Rauno, Matuschak, ⌘K, Glosa)
      ========================================================================== */
   function computePillClipInset(pill, radiusPx) {
     if (!navInner || !pill) return `inset(50% 50% 50% 50% round ${radiusPx}px)`;
@@ -796,7 +776,6 @@ if (flightCanvas && heroTrack) {
 
       const top = document.createElement('div');
       top.className = 'matuschak-note-top';
-
       const eye = document.createElement('span');
       eye.className = 'matuschak-note-eyebrow';
       eye.textContent = `${note.sec} · Nota abierta`;
@@ -846,7 +825,7 @@ if (flightCanvas && heroTrack) {
   }
 
   /* ==========================================================================
-     05 · FRASE TELESCÓPICA (Telescopic Text / Matuschak — prosa desplegable)
+     05 · CAMPEÓN R1: FRASE TELESCÓPICA
      ========================================================================== */
   const teleOpenSet = new Set();
   let teleMailCopied = false;
@@ -930,7 +909,6 @@ if (flightCanvas && heroTrack) {
         container.appendChild(document.createTextNode(node));
         continue;
       }
-
       if (node.isCopyAction) {
         const btn = document.createElement('button');
         btn.type = 'button';
@@ -989,9 +967,7 @@ if (flightCanvas && heroTrack) {
     if (!telescopicProse) return;
     telescopicProse.innerHTML = '';
     renderTeleNodes(TELE_TREE, telescopicProse);
-    if (telescopicReset) {
-      telescopicReset.hidden = teleOpenSet.size === 0;
-    }
+    if (telescopicReset) telescopicReset.hidden = teleOpenSet.size === 0;
   }
 
   if (telescopicReset) {
@@ -1003,454 +979,702 @@ if (flightCanvas && heroTrack) {
   renderTelescopicProse();
 
   /* ==========================================================================
-     06 · SINTONIZADOR VERNIER (rauno.me + dial de frecuencia 1922)
+     06 · R2: TIRAS DE QUENEAU (Oulipo · libro cortado en tiras combinatorias)
      ========================================================================== */
-  const VERNIER_TICK_COUNT = 61;
-  const vernierTickEls = [];
-  const vernierStationBtns = [];
-  let vernierTargetU = 0;
-  let vernierCurrentU = 0;
-  let vernierVelU = 0;
-  let vernierDragging = false;
-  let vernierActiveIdx = 0;
-  let vernierTuneTimer = 0;
+  const QUENEAU_STRIPS = [
+    [
+      {
+        ink: '#ff2a85',
+        tag: 'acerca 1/4',
+        html: 'Somos <strong>un taller independiente</strong> que piensa el software como imprenta viva,',
+      },
+      {
+        ink: '#ffc400',
+        tag: 'acerca 2/4',
+        html: 'Desde una mesa blanca, <strong>exploramos tipografía modular</strong> y juego óptico,',
+      },
+      {
+        ink: '#00c264',
+        tag: 'acerca 3/4',
+        html: 'Rehuimos el ruido visual para <strong>cuidar cada micro-interacción</strong> a mano,',
+      },
+      {
+        ink: '#0099ff',
+        tag: 'acerca 4/4',
+        html: 'Entre Bruno Munari y la web moderna, <strong>hacemos herramientas serenas</strong>,',
+      },
+    ],
+    [
+      {
+        ink: '#ffc400',
+        tag: 'obras 1/4',
+        html: 'dando vida a <strong>motores WebGL2 de semitono</strong> y cuadernos de lectura enfocada',
+      },
+      {
+        ink: '#00c264',
+        tag: 'servicios 2/4',
+        html: 'diseñando <strong>identidades dinámicas y sistemas UI</strong> listos para producción',
+      },
+      {
+        ink: '#0099ff',
+        tag: 'obras 3/4',
+        html: 'convirtiendo <strong>25 coreografías matemáticas</strong> en interfaces que sonríen',
+      },
+      {
+        ink: '#ff2a85',
+        tag: 'servicios 4/4',
+        html: 'acompañando a equipos curiosos <strong>del primer boceto al código final</strong>',
+      },
+    ],
+    [
+      {
+        ink: '#0099ff',
+        tag: 'contacto 1/4',
+        html: '— escríbenos cuando quieras a <strong>hola@tecte.example</strong>.',
+      },
+      {
+        ink: '#ff2a85',
+        tag: 'lab 2/4',
+        html: '— o asómate a jugar con las tintas en nuestro <strong>Laboratorio de 25 estudios</strong>.',
+      },
+      {
+        ink: '#ffc400',
+        tag: 'contacto 3/4',
+        html: '— cuéntanos qué estás construyendo; <strong>respondemos en menos de 48 h</strong>.',
+      },
+      {
+        ink: '#00c264',
+        tag: 'principio 4/4',
+        html: '— donde cada página respira <strong>sobre papel blanco #FFFFFF</strong>.',
+      },
+    ],
+  ];
 
-  function initVernier() {
-    if (!vernierTicksEl || !vernierStationsEl) return;
-    vernierTicksEl.innerHTML = '';
-    for (let i = 0; i < VERNIER_TICK_COUNT; i++) {
-      const t = document.createElement('span');
-      const isMajor = i % 20 === 0;
-      t.className = 'vernier-tick' + (isMajor ? ' is-major' : '');
-      vernierTicksEl.appendChild(t);
-      vernierTickEls.push(t);
-    }
+  const queneauIndices = [0, 0, 0];
+  const queneauStripBtns = [];
 
-    vernierStationsEl.innerHTML = '';
-    SECTION_KEYS.forEach((key, idx) => {
-      const note = MATUSCHAK_NOTES[key];
+  function initQueneau() {
+    if (!queneauBook) return;
+    queneauBook.innerHTML = '';
+    for (let row = 0; row < 3; row++) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className =
-        'vernier-station' + (idx === 0 ? ' is-tuned' : '');
-      btn.innerHTML = `<small>${note.freq.toFixed(1)}</small>${note.short}`;
-      btn.addEventListener('click', () => {
-        vernierTargetU = idx / 3;
-        selectVernierStation(idx);
+      btn.className = 'queneau-strip';
+      const line = document.createElement('span');
+      line.className = 'queneau-line';
+      const tab = document.createElement('span');
+      tab.className = 'queneau-tab';
+      btn.append(line, tab);
+
+      btn.addEventListener('click', () => flipQueneauRow(row));
+      queneauBook.appendChild(btn);
+      queneauStripBtns.push({ btn, line, tab });
+    }
+    syncQueneauRow(0);
+    syncQueneauRow(1);
+    syncQueneauRow(2);
+    updateQueneauCode();
+  }
+
+  function syncQueneauRow(row) {
+    const entry = QUENEAU_STRIPS[row][queneauIndices[row]];
+    const dom = queneauStripBtns[row];
+    if (!dom || !entry) return;
+    dom.btn.style.setProperty('--strip-ink', entry.ink);
+    dom.line.innerHTML = entry.html;
+    dom.tab.textContent = `${entry.tag} ↕`;
+  }
+
+  function updateQueneauCode() {
+    if (!queneauCode) return;
+    const n =
+      queneauIndices[0] * 16 + queneauIndices[1] * 4 + queneauIndices[2] + 1;
+    queneauCode.textContent = `combinación ${String(n).padStart(2, '0')} / 64 · clic en cualquier tira para pasar hoja`;
+  }
+
+  function flipQueneauRow(row, nextIdx = null) {
+    const dom = queneauStripBtns[row];
+    if (!dom) return;
+    dom.btn.classList.add('is-flipping');
+    window.setTimeout(() => {
+      queneauIndices[row] =
+        nextIdx !== null
+          ? nextIdx
+          : (queneauIndices[row] + 1) % QUENEAU_STRIPS[row].length;
+      syncQueneauRow(row);
+      updateQueneauCode();
+      dom.btn.classList.remove('is-flipping');
+    }, 80);
+  }
+
+  if (queneauShuffle) {
+    queneauShuffle.addEventListener('click', () => {
+      [0, 1, 2].forEach((row, i) => {
+        const next =
+          (queneauIndices[row] + 1 + Math.floor(Math.random() * 3)) % 4;
+        window.setTimeout(() => flipQueneauRow(row, next), i * 50);
       });
-      vernierStationsEl.appendChild(btn);
-      vernierStationBtns.push(btn);
-    });
-    selectVernierStation(0, true);
-  }
-
-  function selectVernierStation(idx, immediate = false) {
-    const clamped = clamp(idx, 0, 3);
-    if (clamped === vernierActiveIdx && !immediate) return;
-    vernierActiveIdx = clamped;
-    vernierStationBtns.forEach((b, i) =>
-      b.classList.toggle('is-tuned', i === clamped)
-    );
-
-    const key = SECTION_KEYS[clamped];
-    const note = MATUSCHAK_NOTES[key];
-    const apply = () => {
-      const freqEl = document.getElementById('vernier-freq');
-      const titleEl = document.getElementById('vernier-title');
-      const bodyEl = document.getElementById('vernier-body');
-      if (freqEl) {
-        freqEl.textContent = `${note.freq.toFixed(1)} MHz · ${note.sec}`;
-        freqEl.style.color = note.ink;
-      }
-      if (vernierNeedle) {
-        vernierNeedle.style.background = note.ink;
-      }
-      if (titleEl) titleEl.textContent = note.title;
-      if (bodyEl) bodyEl.textContent = note.body;
-    };
-
-    if (immediate || !vernierReadout) {
-      apply();
-    } else {
-      clearTimeout(vernierTuneTimer);
-      vernierReadout.classList.add('is-tuning');
-      vernierTuneTimer = window.setTimeout(() => {
-        apply();
-        vernierReadout.classList.remove('is-tuning');
-      }, 65);
-    }
-  }
-
-  function scrubVernierFromClientX(clientX) {
-    if (!vernierRuler) return;
-    const r = vernierRuler.getBoundingClientRect();
-    if (r.width <= 0) return;
-    vernierTargetU = clamp((clientX - r.left) / r.width, 0, 1);
-    const nearestIdx = Math.round(vernierTargetU * 3);
-    selectVernierStation(nearestIdx);
-  }
-
-  if (vernierRuler) {
-    vernierRuler.addEventListener('pointerdown', (e) => {
-      vernierDragging = true;
-      vernierRuler.setPointerCapture(e.pointerId);
-      scrubVernierFromClientX(e.clientX);
-    });
-    vernierRuler.addEventListener('pointermove', (e) => {
-      if (vernierDragging || e.pointerType === 'mouse') {
-        scrubVernierFromClientX(e.clientX);
-      }
-    });
-    const snapVernier = () => {
-      vernierDragging = false;
-      vernierTargetU = vernierActiveIdx / 3;
-    };
-    vernierRuler.addEventListener('pointerup', snapVernier);
-    vernierRuler.addEventListener('pointerleave', () => {
-      if (!vernierDragging) snapVernier();
     });
   }
-
-  function stepVernierPhysics(dt) {
-    if (NAV_STYLES[activeStyleIdx].id !== 'vernier' || !navVisible) return;
-    const force = (vernierTargetU - vernierCurrentU) * 240 - vernierVelU * 22;
-    vernierVelU += force * dt;
-    vernierCurrentU += vernierVelU * dt;
-
-    if (vernierRuler && vernierNeedle) {
-      const w = Math.max(1, vernierRuler.offsetWidth - 4);
-      const x = 2 + vernierCurrentU * w;
-      vernierNeedle.style.setProperty('--needle-x', `${x.toFixed(1)}px`);
-    }
-
-    const liveMhz = 88.4 + vernierCurrentU * (107.6 - 88.4);
-    const freqEl = document.getElementById('vernier-freq');
-    const note = MATUSCHAK_NOTES[SECTION_KEYS[vernierActiveIdx]];
-    if (freqEl && note) {
-      freqEl.textContent = `${liveMhz.toFixed(1)} MHz · ${note.sec}`;
-    }
-
-    for (let i = 0; i < vernierTickEls.length; i++) {
-      const tickU = i / (VERNIER_TICK_COUNT - 1);
-      const d = Math.abs(tickU - vernierCurrentU);
-      const g = d < 0.14 ? Math.exp(-(d * d) / (2 * 0.042 * 0.042)) : 0;
-      vernierTickEls[i].style.transform =
-        g > 0.01 ? `scaleY(${(1 + g * 0.95).toFixed(3)})` : '';
-    }
-  }
-  initVernier();
+  initQueneau();
 
   /* ==========================================================================
-     07 · LOMOS EN EL CANTO (Matuschak Spines al borde derecho del papel)
+     07 · R2: SENDEROS QUE SE BIFURCAN (Borges · diálogo vivo sobre papel)
      ========================================================================== */
-  let pulledSpineId = '';
-  const spineBtns = [];
+  const BORGES_GRAPH = {
+    root: {
+      opening: 'Estás frente al papel en blanco de Tecté.',
+      forks: [
+        {
+          label: '¿Quiénes están detrás de este taller?',
+          ink: '#ff2a85',
+          next: 'quienes',
+        },
+        {
+          label: '¿Qué objetos han construido hasta ahora?',
+          ink: '#ffc400',
+          next: 'obras',
+        },
+        {
+          label: 'Quiero proponerles un proyecto a cuatro manos.',
+          ink: '#0099ff',
+          next: 'escribir',
+        },
+      ],
+    },
+    quienes: {
+      reply:
+        'Somos un estudio de diseño e ingeniería obsesionado con que el software conserve la serenidad táctil del papel impreso y la sonrisa de Bruno Munari.',
+      forks: [
+        {
+          label: '¿Y cómo trabajan con otros equipos?',
+          ink: '#00c264',
+          next: 'oficio',
+        },
+        {
+          label: 'Enséñame los objetos que han hecho.',
+          ink: '#ffc400',
+          next: 'obras',
+        },
+      ],
+    },
+    obras: {
+      reply:
+        'Construimos un motor WebGL2 de semitono en tiempo real con 25 estudios coreográficos, además de herramientas ligeras para leer y aprender idiomas sin distracciones.',
+      forks: [
+        {
+          label: 'Abrir el Laboratorio de 25 movimientos ↗',
+          ink: '#ff2a85',
+          action: 'lab',
+        },
+        {
+          label: '¿Hacen sistemas a medida para clientes?',
+          ink: '#00c264',
+          next: 'oficio',
+        },
+      ],
+    },
+    oficio: {
+      reply:
+        'Sí: tomamos encargos selectos de dirección creativa, identidades vivas en WebGL/CSS y diseño de producto llevado hasta el último detalle en código.',
+      forks: [
+        {
+          label: 'Escribámosles una nota entonces.',
+          ink: '#0099ff',
+          next: 'escribir',
+        },
+        {
+          label: 'Volver al inicio de la conversación ↺',
+          ink: '#8c929c',
+          action: 'reset',
+        },
+      ],
+    },
+    escribir: {
+      reply:
+        'Nuestra puerta está en hola@tecte.example — leemos y respondemos personalmente en menos de 48 horas.',
+      forks: [
+        {
+          label: 'Copiar hola@tecte.example al portapapeles',
+          ink: '#0099ff',
+          action: 'copy',
+        },
+        {
+          label: 'Empezar por otro sendero ↺',
+          ink: '#8c929c',
+          action: 'reset',
+        },
+      ],
+    },
+  };
 
-  function initSpines() {
-    if (!spinesRail) return;
-    spinesRail.innerHTML = '';
-    for (const key of SECTION_KEYS) {
-      const note = MATUSCHAK_NOTES[key];
+  let borgesHistory = [];
+  let borgesCurrentNode = 'root';
+  let borgesCopied = false;
+
+  function renderBorges() {
+    if (!borgesThread || !borgesForks) return;
+    borgesThread.innerHTML = '';
+
+    const intro = document.createElement('p');
+    intro.textContent = BORGES_GRAPH.root.opening;
+    borgesThread.appendChild(intro);
+
+    borgesHistory.forEach((step, idx) => {
+      const p = document.createElement('p');
+      p.className = 'borges-step';
+
+      const chosenBtn = document.createElement('button');
+      chosenBtn.type = 'button';
+      chosenBtn.className = 'borges-chosen';
+      chosenBtn.style.setProperty('--fork-ink', step.ink);
+      chosenBtn.title = 'Volver a bifurcar desde aquí';
+      chosenBtn.textContent = step.label;
+      chosenBtn.addEventListener('click', () => {
+        borgesCurrentNode = idx === 0 ? 'root' : borgesHistory[idx - 1].nodeId;
+        borgesHistory = borgesHistory.slice(0, idx);
+        renderBorges();
+      });
+
+      const replySpan = document.createElement('span');
+      replySpan.className = 'borges-reply';
+      replySpan.textContent = ' — ' + step.reply;
+
+      p.append(chosenBtn, replySpan);
+      borgesThread.appendChild(p);
+    });
+
+    borgesForks.innerHTML = '';
+    const node = BORGES_GRAPH[borgesCurrentNode] || BORGES_GRAPH.root;
+    for (const fork of node.forks) {
       const btn = document.createElement('button');
       btn.type = 'button';
-      btn.className = 'book-spine';
-      btn.dataset.spine = key;
-      btn.style.setProperty('--spine-ink', note.ink);
-      btn.innerHTML = `<span>${note.sec}</span>${note.short}`;
+      btn.className = 'borges-fork-btn';
+      btn.style.setProperty('--fork-ink', fork.ink);
+      btn.textContent =
+        fork.action === 'copy' && borgesCopied
+          ? 'hola@tecte.example copiado ✓'
+          : fork.label;
+
       btn.addEventListener('click', () => {
-        toggleSpineSheet(pulledSpineId === key ? '' : key);
+        if (fork.action === 'lab') {
+          window.location.href = 'index.html';
+          return;
+        }
+        if (fork.action === 'reset') {
+          borgesHistory = [];
+          borgesCurrentNode = 'root';
+          renderBorges();
+          return;
+        }
+        if (fork.action === 'copy') {
+          if (navigator.clipboard && navigator.clipboard.writeText) {
+            navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
+          }
+          borgesCopied = true;
+          renderBorges();
+          window.setTimeout(() => {
+            borgesCopied = false;
+            renderBorges();
+          }, 1500);
+          return;
+        }
+        const target = BORGES_GRAPH[fork.next];
+        if (!target) return;
+        borgesHistory.push({
+          label: fork.label,
+          ink: fork.ink,
+          reply: target.reply,
+          nodeId: fork.next,
+        });
+        borgesCurrentNode = fork.next;
+        renderBorges();
       });
-      spinesRail.appendChild(btn);
-      spineBtns.push(btn);
-    }
-    if (spineSheetClose) {
-      spineSheetClose.addEventListener('click', () => toggleSpineSheet(''));
+      borgesForks.appendChild(btn);
     }
   }
-
-  function toggleSpineSheet(key) {
-    pulledSpineId = key;
-    for (const b of spineBtns) {
-      b.classList.toggle('is-pulled', b.dataset.spine === key);
-    }
-    if (!spineSheet) return;
-    if (!key || !MATUSCHAK_NOTES[key]) {
-      spineSheet.dataset.open = 'false';
-      return;
-    }
-    const note = MATUSCHAK_NOTES[key];
-    spineSheet.style.setProperty('--sheet-ink', note.ink);
-    const codeEl = document.getElementById('spine-sheet-code');
-    const titleEl = document.getElementById('spine-sheet-title');
-    const bodyEl = document.getElementById('spine-sheet-body');
-    if (codeEl) codeEl.textContent = note.sec;
-    if (titleEl) titleEl.textContent = note.title;
-    if (bodyEl) bodyEl.textContent = note.body;
-    spineSheet.dataset.open = 'true';
-  }
-  initSpines();
+  renderBorges();
 
   /* ==========================================================================
-     08 · RED DE HILOS TENSADOS (Grafo espacial + cuerdas de seda SVG)
+     08 · R2: ENTRELÍNEA DE GALERA (separar los renglones de plomo)
      ========================================================================== */
-  const THREAD_COORDS = [
-    { key: 'acerca', fx: 0.23, fy: 0.36 },
-    { key: 'proyectos', fx: 0.77, fy: 0.34 },
-    { key: 'servicios', fx: 0.27, fy: 0.69 },
-    { key: 'contacto', fx: 0.73, fy: 0.71 },
+  const GALLEY_DATA = [
+    {
+      folio: 'f. 01r · acerca',
+      lead: 'La calma física del papel impreso',
+      ink: '#ff2a85',
+      secret:
+        'Tecté es un estudio y taller de software modular: diseñamos herramientas que respiran sin sombras pesadas ni ruido visual.',
+    },
+    {
+      folio: 'f. 01v · proyectos',
+      lead: 'Veinticinco coreografías de semitono vivo',
+      ink: '#ffc400',
+      secret:
+        'Desde nuestro motor WebGL2 inspirado en Karel Martens y Vera Molnár hasta cuadernos ligeros de lectura y lenguaje en el navegador.',
+    },
+    {
+      folio: 'f. 02r · servicios',
+      lead: 'Ingeniería de diseño hecha a cuatro manos',
+      ink: '#00c264',
+      secret:
+        'Acompañamos a fundadores y equipos desde la identidad visual interactiva hasta la implementación final con micro-física cuidada.',
+    },
+    {
+      folio: 'f. 02v · contacto',
+      lead: 'Una carta breve a hola@tecte.example',
+      ink: '#0099ff',
+      secret:
+        'Abiertos a colaboraciones y encargos selectos. Escríbenos qué estás imaginando y te respondemos en menos de 48 horas.',
+    },
   ];
-  const THREAD_EDGES = [
-    { from: 'hub', to: 0 },
-    { from: 'hub', to: 1 },
-    { from: 'hub', to: 2 },
-    { from: 'hub', to: 3 },
-    { from: 0, to: 2 },
-    { from: 1, to: 3 },
-  ];
-  const threadPaths = [];
-  const threadNodeEls = [];
-  let openThreadKey = 'acerca';
 
-  function initThreads() {
-    if (!threadsSvg || !threadsNodesEl) return;
-    threadsSvg.innerHTML = '';
-    for (let i = 0; i < THREAD_EDGES.length; i++) {
-      const path = document.createElementNS(
-        'http://www.w3.org/2000/svg',
-        'path'
-      );
-      path.setAttribute('class', 'thread-line');
-      threadsSvg.appendChild(path);
-      threadPaths.push({ el: path, bendX: 0, bendY: 0 });
-    }
+  function initGalley() {
+    if (!galleyLines) return;
+    galleyLines.innerHTML = '';
+    const rowEls = [];
 
-    threadsNodesEl.innerHTML = '';
-    THREAD_COORDS.forEach((coord) => {
-      const note = MATUSCHAK_NOTES[coord.key];
-      const wrap = document.createElement('div');
-      wrap.className =
-        'thread-node' + (coord.key === openThreadKey ? ' is-open' : '');
-      wrap.dataset.tkey = coord.key;
-      wrap.style.setProperty('--node-ink', note.ink);
+    GALLEY_DATA.forEach((item, idx) => {
+      const row = document.createElement('div');
+      row.className = 'galley-row' + (idx === 0 ? ' is-parted' : '');
+      row.style.setProperty('--galley-ink', item.ink);
 
-      const pin = document.createElement('button');
-      pin.type = 'button';
-      pin.className = 'thread-pin';
-      pin.innerHTML = `<span class="thread-pin-dot"></span>${note.short}`;
-      pin.addEventListener('click', () => {
-        openThreadKey = openThreadKey === coord.key ? '' : coord.key;
-        syncThreadNodesState();
-      });
-      pin.addEventListener('pointerenter', () => {
-        openThreadKey = coord.key;
-        syncThreadNodesState();
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'galley-lead';
+      btn.innerHTML = `<span>${item.lead}</span><span class="galley-lead-tag">${item.folio}</span>`;
+
+      const inter = document.createElement('div');
+      inter.className = 'galley-interlinear';
+      inter.innerHTML = `<div class="galley-interlinear-inner"><p class="galley-secret">${item.secret}</p></div>`;
+
+      const partThisRow = () => {
+        rowEls.forEach((r, rIdx) =>
+          r.classList.toggle('is-parted', rIdx === idx)
+        );
+      };
+      btn.addEventListener('pointerenter', partThisRow);
+      btn.addEventListener('click', () => {
+        row.classList.toggle('is-parted');
       });
 
-      const gloss = document.createElement('div');
-      gloss.className = 'thread-gloss';
-      gloss.textContent = note.preview;
-
-      wrap.append(pin, gloss);
-      threadsNodesEl.appendChild(wrap);
-      threadNodeEls.push(wrap);
+      row.append(btn, inter);
+      galleyLines.appendChild(row);
+      rowEls.push(row);
     });
   }
-
-  function syncThreadNodesState() {
-    threadNodeEls.forEach((el) => {
-      el.classList.toggle('is-open', el.dataset.tkey === openThreadKey);
-    });
-    const activeIdx = THREAD_COORDS.findIndex((c) => c.key === openThreadKey);
-    threadPaths.forEach((tp, idx) => {
-      const edge = THREAD_EDGES[idx];
-      const lit =
-        activeIdx !== -1 && (edge.from === activeIdx || edge.to === activeIdx);
-      tp.el.classList.toggle('is-lit', lit);
-    });
-  }
-
-  function stepThreadsGeometry(dt) {
-    if (NAV_STYLES[activeStyleIdx].id !== 'threads' || !navVisible) return;
-    if (threadsSvg) {
-      threadsSvg.setAttribute('viewBox', `0 0 ${vw} ${vh}`);
-    }
-
-    const hubX = navRect.left + navRect.width * 0.5;
-    const hubY = navRect.top + navRect.height * 0.82;
-
-    const pts = THREAD_COORDS.map((c, idx) => {
-      const x = c.fx * vw;
-      const y = Math.max(hubY + 55, c.fy * vh);
-      if (threadNodeEls[idx]) {
-        threadNodeEls[idx].style.left = `${x.toFixed(1)}px`;
-        threadNodeEls[idx].style.top = `${y.toFixed(1)}px`;
-      }
-      return { x, y };
-    });
-
-    const alpha = 1 - Math.exp(-dt * 12);
-    THREAD_EDGES.forEach((edge, idx) => {
-      const a = edge.from === 'hub' ? { x: hubX, y: hubY } : pts[edge.from];
-      const b = pts[edge.to];
-      const midX = (a.x + b.x) * 0.5;
-      const midY = (a.y + b.y) * 0.5 + 22;
-
-      const distToPtr = Math.hypot(pointerX - midX, pointerY - midY);
-      const pull = distToPtr < 170 ? (1 - distToPtr / 170) * 0.42 : 0;
-      const targetBendX = (pointerX - midX) * pull;
-      const targetBendY = (pointerY - midY) * pull;
-
-      const tp = threadPaths[idx];
-      tp.bendX += (targetBendX - tp.bendX) * alpha;
-      tp.bendY += (targetBendY - tp.bendY) * alpha;
-
-      const cx = midX + tp.bendX;
-      const cy = midY + tp.bendY;
-      tp.el.setAttribute(
-        'd',
-        `M ${a.x.toFixed(1)} ${a.y.toFixed(1)} Q ${cx.toFixed(1)} ${cy.toFixed(1)} ${b.x.toFixed(1)} ${b.y.toFixed(1)}`
-      );
-    });
-  }
-  initThreads();
-  syncThreadNodesState();
+  initGalley();
 
   /* ==========================================================================
-     09 · FICHAS EN MESA BLANCA (Arrastre físico con inercia sobre escritorio)
+     09 · R2: PRUEBA DE ERRATAS ‸ (marcas de corrector que reescriben en vivo)
      ========================================================================== */
-  const slipsState = [];
-  let slipZCounter = 2;
+  const PROOF_REVISIONS = [
+    {
+      id: 'r1',
+      code: '‸¹ acerca',
+      ink: '#ff2a85',
+      draft: 'un sitio web',
+      revised: 'un taller de software con calma de imprenta',
+    },
+    {
+      id: 'r2',
+      code: '‸² obras',
+      ink: '#ffc400',
+      draft: 'experimentos gráficos',
+      revised: 'motores WebGL2 de semitono y herramientas de lectura',
+    },
+    {
+      id: 'r3',
+      code: '‸³ oficio',
+      ink: '#00c264',
+      draft: 'encargos digitales',
+      revised: 'sistemas visuales e ingeniería UI a medida',
+    },
+    {
+      id: 'r4',
+      code: '‸⁴ carta',
+      ink: '#0099ff',
+      draft: 'pronto',
+      revised: 'hoy mismo en hola@tecte.example',
+    },
+  ];
+  const acceptedProofs = new Set(['r1']);
 
-  function initSlips() {
-    if (!slipsDesk) return;
-    slipsDesk.innerHTML = '';
-    const seeds = [
-      { key: 'acerca', fx: 0.17, fy: 0.32, rot: -2.1, open: true },
-      { key: 'proyectos', fx: 0.63, fy: 0.3, rot: 1.6, open: false },
-      { key: 'servicios', fx: 0.24, fy: 0.62, rot: 1.3, open: false },
-      { key: 'contacto', fx: 0.59, fy: 0.61, rot: -1.5, open: false },
+  function renderProof() {
+    if (!proofManuscript || !proofMargin) return;
+    proofManuscript.innerHTML = '';
+
+    const segments = [
+      'Tecté es ',
+      PROOF_REVISIONS[0],
+      ' dedicado a construir ',
+      PROOF_REVISIONS[1],
+      ' y acompañar ',
+      PROOF_REVISIONS[2],
+      '; escríbenos ',
+      PROOF_REVISIONS[3],
+      '.',
     ];
 
-    seeds.forEach((s) => {
-      const note = MATUSCHAK_NOTES[s.key];
-      const card = document.createElement('article');
-      card.className = 'paper-slip' + (s.open ? ' is-expanded' : '');
-      card.style.setProperty('--slip-ink', note.ink);
-      card.innerHTML = `
-        <div class="paper-slip-head">
-          <span class="paper-slip-title">
-            <span class="paper-slip-hole"></span>
-            ${note.short}
-          </span>
-          <span class="paper-slip-code">${note.sec}</span>
-        </div>
-        <p class="paper-slip-body">${note.body}</p>
-      `;
-
-      const st = {
-        el: card,
-        x: clamp(s.fx * vw, 20, Math.max(40, vw - 280)),
-        y: clamp(s.fy * vh, 175, Math.max(200, vh - 160)),
-        vx: 0,
-        vy: 0,
-        rot: s.rot,
-        dragging: false,
-        startX: 0,
-        startY: 0,
-        grabOffX: 0,
-        grabOffY: 0,
-        lastPX: 0,
-        lastPY: 0,
-        movedDist: 0,
-      };
-
-      card.addEventListener('pointerdown', (e) => {
-        st.dragging = true;
-        st.vx = 0;
-        st.vy = 0;
-        st.startX = e.clientX;
-        st.startY = e.clientY;
-        st.grabOffX = e.clientX - st.x;
-        st.grabOffY = e.clientY - st.y;
-        st.lastPX = e.clientX;
-        st.lastPY = e.clientY;
-        st.movedDist = 0;
-        slipZCounter++;
-        card.style.zIndex = String(slipZCounter);
-        card.classList.add('is-dragging');
-        card.setPointerCapture(e.pointerId);
-      });
-
-      card.addEventListener('pointermove', (e) => {
-        if (!st.dragging) return;
-        const dx = e.clientX - st.lastPX;
-        const dy = e.clientY - st.lastPY;
-        st.movedDist += Math.hypot(dx, dy);
-        st.vx = dx * 42;
-        st.vy = dy * 42;
-        st.x = e.clientX - st.grabOffX;
-        st.y = e.clientY - st.grabOffY;
-        st.lastPX = e.clientX;
-        st.lastPY = e.clientY;
-      });
-
-      const endDrag = () => {
-        if (!st.dragging) return;
-        st.dragging = false;
-        card.classList.remove('is-dragging');
-        if (st.movedDist < 6) {
-          card.classList.toggle('is-expanded');
-          st.vx = 0;
-          st.vy = 0;
-        }
-      };
-      card.addEventListener('pointerup', endDrag);
-      card.addEventListener('pointercancel', endDrag);
-
-      slipsDesk.appendChild(card);
-      slipsState.push(st);
-    });
-  }
-
-  function stepSlipsPhysics(dt) {
-    if (NAV_STYLES[activeStyleIdx].id !== 'slips' || !navVisible) return;
-    const friction = Math.pow(0.03, dt);
-    for (const st of slipsState) {
-      const w = st.el.offsetWidth || 210;
-      const h = st.el.offsetHeight || 90;
-      const minX = 16;
-      const maxX = Math.max(24, vw - w - 16);
-      const minY = 158;
-      const maxY = Math.max(180, vh - h - 64);
-
-      if (!st.dragging) {
-        st.x += st.vx * dt;
-        st.y += st.vy * dt;
-        st.vx *= friction;
-        st.vy *= friction;
-
-        if (st.x < minX) {
-          st.x = minX;
-          st.vx = Math.abs(st.vx) * 0.45;
-        } else if (st.x > maxX) {
-          st.x = maxX;
-          st.vx = -Math.abs(st.vx) * 0.45;
-        }
-        if (st.y < minY) {
-          st.y = minY;
-          st.vy = Math.abs(st.vy) * 0.45;
-        } else if (st.y > maxY) {
-          st.y = maxY;
-          st.vy = -Math.abs(st.vy) * 0.45;
-        }
+    for (const seg of segments) {
+      if (typeof seg === 'string') {
+        proofManuscript.appendChild(document.createTextNode(seg));
+        continue;
       }
-      st.el.style.transform = `translate3d(${st.x.toFixed(1)}px, ${st.y.toFixed(1)}px, 0) rotate(${st.rot}deg)`;
+      const wrap = document.createElement('span');
+      wrap.className = 'proof-mark';
+      wrap.style.setProperty('--proof-ink', seg.ink);
+      const isAccepted = acceptedProofs.has(seg.id);
+
+      const draftSpan = document.createElement('span');
+      draftSpan.className = isAccepted ? 'proof-strike' : '';
+      draftSpan.textContent = seg.draft;
+      wrap.appendChild(draftSpan);
+
+      if (isAccepted) {
+        wrap.appendChild(document.createTextNode(' '));
+        const ins = document.createElement('span');
+        ins.className = 'proof-inserted';
+        ins.textContent = seg.revised;
+        wrap.appendChild(ins);
+      }
+
+      const caret = document.createElement('button');
+      caret.type = 'button';
+      caret.className = 'proof-caret-btn';
+      caret.textContent = isAccepted ? '↺' : seg.code;
+      caret.title = isAccepted
+        ? 'Deshacer corrección'
+        : 'Aplicar corrección de galera';
+      caret.addEventListener('click', () => {
+        if (isAccepted) acceptedProofs.delete(seg.id);
+        else acceptedProofs.add(seg.id);
+        renderProof();
+      });
+      wrap.appendChild(caret);
+      proofManuscript.appendChild(wrap);
     }
+
+    proofMargin.textContent = `prueba de galera · ${acceptedProofs.size}/4 marcas de corrector aplicadas (pulsa ‸¹–‸⁴ sobre el renglón)`;
   }
-  initSlips();
+  renderProof();
 
   /* ==========================================================================
-     03 · Paleta de Comandos ⌘K + Coordinador general de los 9 modos
+     10 · R2: ZOOM SEMÁNTICO GIGANTE (Jef Raskin / Bret Victor ZUI)
+     ========================================================================== */
+  const ZUI_TREE = {
+    root: {
+      words: [
+        { id: 'acerca', label: 'Acerca', ink: '#ff2a85' },
+        { id: 'proyectos', label: 'Proyectos', ink: '#ffc400' },
+        { id: 'servicios', label: 'Servicios', ink: '#00c264' },
+        { id: 'contacto', label: 'Contacto', ink: '#0099ff' },
+      ],
+    },
+    acerca: {
+      crumb: 'Acerca',
+      ink: '#ff2a85',
+      title: 'Imprenta tranquila, software vivo.',
+      parts: [
+        'En Tecté cruzamos la ',
+        {
+          id: 'filosofia',
+          label: 'geometría con sonrisa',
+          ink: '#ff2a85',
+        },
+        ' de Bruno Munari con interfaces silenciosas que respetan tu atención sobre papel blanco.',
+      ],
+    },
+    filosofia: {
+      crumb: 'Geometría',
+      parent: 'acerca',
+      ink: '#ff2a85',
+      title: 'Rigor modular sin solemnidad.',
+      parts: [
+        'Cuatro tintas planas (Munari Cielo), cruces ópticos de centro blanco al estilo de Karel Martens y cero ruido decorativo.',
+      ],
+    },
+    proyectos: {
+      crumb: 'Proyectos',
+      ink: '#ffc400',
+      title: 'Experimentos que se vuelven herramientas.',
+      parts: [
+        'Nuestro ',
+        {
+          id: 'halftone',
+          label: 'motor WebGL2 de 25 movimientos',
+          ink: '#ffc400',
+        },
+        ' convive con utilidades cotidianas para leer, explorar idiomas y pensar sin fricción.',
+      ],
+    },
+    halftone: {
+      crumb: 'Motor WebGL2',
+      parent: 'proyectos',
+      ink: '#ffc400',
+      title: '478 puntos vivos en tiempo real.',
+      parts: [
+        'Desde el Telar de Jacquard sobre prensa de 1922 hasta el 1 % redundante de Vera Molnár que respira arriba en nuestro logo.',
+      ],
+    },
+    servicios: {
+      crumb: 'Servicios',
+      ink: '#00c264',
+      title: 'Del concepto visual directo a producción.',
+      parts: [
+        'Hacemos ',
+        {
+          id: 'ingenieria',
+          label: 'ingeniería de diseño',
+          ink: '#00c264',
+        },
+        ', sistemas tipográficos interactivos y sitios con voz propia para equipos ambiciosos.',
+      ],
+    },
+    ingenieria: {
+      crumb: 'Ingeniería UI',
+      parent: 'servicios',
+      ink: '#00c264',
+      title: 'Donde diseño y código son un mismo oficio.',
+      parts: [
+        'Cuidamos curvas de animación menores a 220 ms, física táctil, accesibilidad real y rendimiento a 60 fps.',
+      ],
+    },
+    contacto: {
+      crumb: 'Contacto',
+      ink: '#0099ff',
+      title: 'Conversemos a cuatro manos.',
+      parts: [
+        'Escríbenos una nota directa a ',
+        {
+          id: 'carta',
+          label: 'hola@tecte.example',
+          ink: '#0099ff',
+        },
+        ' — respondemos cada mensaje en menos de 48 horas.',
+      ],
+    },
+    carta: {
+      crumb: 'hola@tecte.example',
+      parent: 'contacto',
+      ink: '#0099ff',
+      title: 'Correo copiado al portapapeles ✓',
+      parts: [
+        'Ya tienes hola@tecte.example listo para pegar. Cuéntanos qué estás imaginando.',
+      ],
+    },
+  };
+
+  let zuiNodeId = 'root';
+  let zuiTransitionTimer = 0;
+
+  function zoomToZuiNode(nextId, direction = 'in') {
+    if (!zuiViewport || nextId === zuiNodeId) return;
+    if (
+      nextId === 'carta' &&
+      navigator.clipboard &&
+      navigator.clipboard.writeText
+    ) {
+      navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
+    }
+
+    clearTimeout(zuiTransitionTimer);
+    zuiViewport.classList.remove('is-zooming-in', 'is-zooming-out');
+    zuiViewport.classList.add(
+      direction === 'in' ? 'is-zooming-in' : 'is-zooming-out'
+    );
+
+    zuiTransitionTimer = window.setTimeout(() => {
+      zuiNodeId = nextId;
+      renderZui();
+      zuiViewport.classList.remove('is-zooming-in', 'is-zooming-out');
+    }, 150);
+  }
+
+  function renderZui() {
+    if (!zuiViewport || !zuiCrumbs) return;
+    zuiCrumbs.innerHTML = '';
+    zuiViewport.innerHTML = '';
+
+    if (zuiNodeId === 'root') {
+      zuiCrumbs.textContent = 'haz clic en cualquier palabra gigante para hacer zoom dentro de ella';
+      const horizon = document.createElement('div');
+      horizon.className = 'zui-horizon';
+      for (const w of ZUI_TREE.root.words) {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'zui-giant-word';
+        btn.style.setProperty('--zui-ink', w.ink);
+        btn.textContent = w.label;
+        btn.addEventListener('click', () => zoomToZuiNode(w.id, 'in'));
+        horizon.appendChild(btn);
+      }
+      zuiViewport.appendChild(horizon);
+      return;
+    }
+
+    const node = ZUI_TREE[zuiNodeId];
+    if (!node) return;
+
+    const chain = [{ id: 'root', label: 'Horizonte' }];
+    if (node.parent && ZUI_TREE[node.parent]) {
+      chain.push({ id: node.parent, label: ZUI_TREE[node.parent].crumb });
+    }
+    chain.push({ id: zuiNodeId, label: node.crumb });
+
+    chain.forEach((c, idx) => {
+      if (idx > 0) zuiCrumbs.appendChild(document.createTextNode(' / '));
+      if (idx < chain.length - 1) {
+        const b = document.createElement('button');
+        b.type = 'button';
+        b.className = 'zui-crumb-btn';
+        b.textContent = c.label;
+        b.addEventListener('click', () => zoomToZuiNode(c.id, 'out'));
+        zuiCrumbs.appendChild(b);
+      } else {
+        const s = document.createElement('span');
+        s.textContent = c.label;
+        zuiCrumbs.appendChild(s);
+      }
+    });
+
+    const room = document.createElement('div');
+    room.className = 'zui-room';
+    const h3 = document.createElement('h3');
+    h3.className = 'zui-room-title';
+    h3.textContent = node.title;
+
+    const p = document.createElement('p');
+    p.className = 'zui-room-prose';
+    for (const part of node.parts) {
+      if (typeof part === 'string') {
+        p.appendChild(document.createTextNode(part));
+      } else {
+        const portal = document.createElement('button');
+        portal.type = 'button';
+        portal.className = 'zui-portal';
+        portal.style.setProperty('--zui-ink', part.ink);
+        portal.textContent = part.label;
+        portal.addEventListener('click', () => zoomToZuiNode(part.id, 'in'));
+        p.appendChild(portal);
+      }
+    }
+
+    const backBtn = document.createElement('button');
+    backBtn.type = 'button';
+    backBtn.className = 'zui-back-hint';
+    backBtn.textContent = '← alejar zoom (ESC)';
+    backBtn.addEventListener('click', () =>
+      zoomToZuiNode(node.parent || 'root', 'out')
+    );
+
+    room.append(h3, p, backBtn);
+    zuiViewport.appendChild(room);
+  }
+  renderZui();
+
+  /* ==========================================================================
+     03 · Paleta de Comandos ⌘K + Coordinador de los 10 modos
      ========================================================================== */
   function getCommandItems() {
     const q = ((cmdInput && cmdInput.value) || '').trim().toLowerCase();
@@ -1609,23 +1833,16 @@ if (flightCanvas && heroTrack) {
     syncSidenoteGloss();
   }
 
-  function syncSpatialStagesVisibility() {
+  function syncLiteraryStagesVisibility() {
     const modeId = NAV_STYLES[activeStyleIdx].id;
-    if (telescopicStage) {
+    if (telescopicStage)
       telescopicStage.hidden = !(navVisible && modeId === 'telescopic');
-    }
-    if (vernierStage) {
-      vernierStage.hidden = !(navVisible && modeId === 'vernier');
-    }
-    if (spinesStage) {
-      spinesStage.hidden = !(navVisible && modeId === 'spines');
-    }
-    if (threadsStage) {
-      threadsStage.hidden = !(navVisible && modeId === 'threads');
-    }
-    if (slipsStage) {
-      slipsStage.hidden = !(navVisible && modeId === 'slips');
-    }
+    if (queneauStage)
+      queneauStage.hidden = !(navVisible && modeId === 'queneau');
+    if (borgesStage) borgesStage.hidden = !(navVisible && modeId === 'borges');
+    if (galleyStage) galleyStage.hidden = !(navVisible && modeId === 'galley');
+    if (proofStage) proofStage.hidden = !(navVisible && modeId === 'proof');
+    if (zuiStage) zuiStage.hidden = !(navVisible && modeId === 'zui');
     renderMatuschakDeck();
     syncSidenoteGloss();
   }
@@ -1662,10 +1879,7 @@ if (flightCanvas && heroTrack) {
     hideMatuschakPreview();
     closeCommandPalette();
     sidenotePinnedId = item.id === 'sidenote' ? activeNavId : '';
-    if (item.id === 'spines' && !pulledSpineId) {
-      toggleSpineSheet('acerca');
-    }
-    syncSpatialStagesVisibility();
+    syncLiteraryStagesVisibility();
 
     requestAnimationFrame(() => {
       measureBrandSlotOnly();
@@ -1693,7 +1907,7 @@ if (flightCanvas && heroTrack) {
     navDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = '01–04 Ganadores · 05–09 No lineales ([ ])';
+    heading.textContent = '01–05 Ganadores · 06–10 Ronda 2 ([ ])';
     navDrawer.appendChild(heading);
 
     NAV_STYLES.forEach((st, idx) => {
@@ -1764,15 +1978,6 @@ if (flightCanvas && heroTrack) {
     });
   }
 
-  window.addEventListener(
-    'pointermove',
-    (e) => {
-      pointerX = e.clientX;
-      pointerY = e.clientY;
-    },
-    { passive: true }
-  );
-
   document.addEventListener('pointerdown', (e) => {
     const lab = document.getElementById('nav-lab');
     if (lab && !lab.contains(e.target)) {
@@ -1833,9 +2038,12 @@ if (flightCanvas && heroTrack) {
     } else if (e.key === 'Escape') {
       setDrawerOpen(false);
       hideMatuschakPreview();
-      toggleSpineSheet('');
       sidenotePinnedId = '';
       syncSidenoteGloss();
+      if (NAV_STYLES[activeStyleIdx].id === 'zui' && zuiNodeId !== 'root') {
+        const cur = ZUI_TREE[zuiNodeId];
+        zoomToZuiNode((cur && cur.parent) || 'root', 'out');
+      }
     }
   });
 
@@ -1843,23 +2051,16 @@ if (flightCanvas && heroTrack) {
     pill.addEventListener('pointerenter', () => {
       hoveredNavPill = pill;
       const modeId = NAV_STYLES[activeStyleIdx].id;
-      if (modeId === 'rauno') {
-        showRaunoGhostOn(pill);
-      } else if (modeId === 'matuschak') {
-        openMatuschakPreviewFor(pill);
-      } else if (modeId === 'sidenote') {
-        syncSidenoteGloss();
-      }
+      if (modeId === 'rauno') showRaunoGhostOn(pill);
+      else if (modeId === 'matuschak') openMatuschakPreviewFor(pill);
+      else if (modeId === 'sidenote') syncSidenoteGloss();
     });
 
     pill.addEventListener('pointerleave', () => {
       if (hoveredNavPill === pill) hoveredNavPill = null;
       const modeId = NAV_STYLES[activeStyleIdx].id;
-      if (modeId === 'matuschak') {
-        hideMatuschakPreview();
-      } else if (modeId === 'sidenote') {
-        syncSidenoteGloss();
-      }
+      if (modeId === 'matuschak') hideMatuschakPreview();
+      else if (modeId === 'sidenote') syncSidenoteGloss();
     });
 
     pill.addEventListener('click', (e) => {
@@ -2022,10 +2223,6 @@ if (flightCanvas && heroTrack) {
       smoothScrollT = targetScrollT;
     }
 
-    stepVernierPhysics(dt);
-    stepThreadsGeometry(dt);
-    stepSlipsPhysics(dt);
-
     const shouldShowNav = smoothScrollT > 0.86;
     if (shouldShowNav !== navVisible) {
       navVisible = shouldShowNav;
@@ -2040,7 +2237,7 @@ if (flightCanvas && heroTrack) {
         hideMatuschakPreview();
         closeCommandPalette();
       }
-      syncSpatialStagesVisibility();
+      syncLiteraryStagesVisibility();
     }
 
     renderAtScroll(time, smoothScrollT);

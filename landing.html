@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=21" />
+    <link rel="stylesheet" href="landing.css?v=22" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -30,7 +30,7 @@
       id="sticky-nav"
       aria-label="Navegación principal"
       data-visible="false"
-      data-nav-style="telescopic"
+      data-nav-style="queneau"
     >
       <nav class="sticky-nav-inner" id="sticky-nav-inner">
         <!-- Pastilla fantasma compartida (01 · Cursor Fantasma) -->
@@ -155,7 +155,7 @@
       hidden
     ></section>
 
-    <!-- 05 · Frase Telescópica (Telescopic Text / Matuschak: cero botones, prosa plegable viva) -->
+    <!-- 05 · CAMPEÓN R1: Frase Telescópica (prosa plegable viva) -->
     <section
       class="telescopic-stage"
       id="telescopic-stage"
@@ -173,75 +173,63 @@
       </button>
     </section>
 
-    <!-- 06 · Sintonizador Vernier (rauno.me + radio 1922: regla calibrada deslizable) -->
+    <!-- 06 · R2: Tiras de Queneau (Oulipo / libro cortado en tiras combinatorias) -->
     <section
-      class="vernier-stage"
-      id="vernier-stage"
-      aria-label="Regla Vernier de navegación"
+      class="queneau-stage"
+      id="queneau-stage"
+      aria-label="Tiras combinatorias de Queneau"
       hidden
     >
-      <div class="vernier-ruler" id="vernier-ruler">
-        <div class="vernier-needle" id="vernier-needle" aria-hidden="true"></div>
-        <div class="vernier-ticks" id="vernier-ticks" aria-hidden="true"></div>
-        <div class="vernier-stations" id="vernier-stations"></div>
-      </div>
-      <div class="vernier-readout" id="vernier-readout">
-        <span class="vernier-freq" id="vernier-freq">88.4 MHz · § 01</span>
-        <h3 class="vernier-title" id="vernier-title">Acerca de Tecté</h3>
-        <p class="vernier-body" id="vernier-body"></p>
+      <div class="queneau-book" id="queneau-book"></div>
+      <div class="queneau-foot">
+        <span class="queneau-code" id="queneau-code">pliego 1 · 1 · 1</span>
+        <button type="button" class="queneau-shuffle" id="queneau-shuffle">
+          barajar tiras ↻
+        </button>
       </div>
     </section>
 
-    <!-- 07 · Lomos en el Canto (Matuschak Spines + canto troquelado al borde derecho del papel) -->
-    <aside
-      class="spines-stage"
-      id="spines-stage"
-      aria-label="Lomos editoriales en el canto"
-      hidden
-    >
-      <article class="spine-sheet" id="spine-sheet" data-open="false">
-        <div class="spine-sheet-head">
-          <span class="spine-sheet-code" id="spine-sheet-code">§ 01</span>
-          <button
-            type="button"
-            class="spine-sheet-close"
-            id="spine-sheet-close"
-            aria-label="Guardar pliego"
-          >
-            guardar →
-          </button>
-        </div>
-        <h3 id="spine-sheet-title">Acerca de Tecté</h3>
-        <p id="spine-sheet-body"></p>
-      </article>
-      <div class="spines-rail" id="spines-rail"></div>
-    </aside>
-
-    <!-- 08 · Red de Hilos Tensados (Grafo espacial Matuschak con cuerdas de seda SVG) -->
+    <!-- 07 · R2: Senderos que se Bifurcan (Borges / diálogo vivo que se escribe en el papel) -->
     <section
-      class="threads-stage"
-      id="threads-stage"
-      aria-label="Mapa espacial de hilos"
+      class="borges-stage"
+      id="borges-stage"
+      aria-label="Senderos que se bifurcan"
       hidden
     >
-      <svg
-        class="threads-svg"
-        id="threads-svg"
-        aria-hidden="true"
-        preserveAspectRatio="none"
-      ></svg>
-      <div class="threads-nodes" id="threads-nodes"></div>
+      <div class="borges-thread" id="borges-thread"></div>
+      <div class="borges-forks" id="borges-forks"></div>
     </section>
 
-    <!-- 09 · Fichas en Mesa Blanca (Fichas físicas arrastrables con inercia sobre el escritorio) -->
+    <!-- 08 · R2: Entrelínea de Galera (separar los renglones de plomo para leer entre líneas) -->
     <section
-      class="slips-stage"
-      id="slips-stage"
-      aria-label="Mesa de fichas arrastrables"
+      class="galley-stage"
+      id="galley-stage"
+      aria-label="Lectura entre líneas de galera"
       hidden
     >
-      <p class="slips-hint">arrastra las fichas por la mesa · clic para abrir</p>
-      <div class="slips-desk" id="slips-desk"></div>
+      <div class="galley-lines" id="galley-lines"></div>
+    </section>
+
+    <!-- 09 · R2: Prueba de Galera / Fe de Erratas (marcas de corrector ‸ que reescriben el texto) -->
+    <section
+      class="proof-stage"
+      id="proof-stage"
+      aria-label="Manuscrito con marcas de corrección"
+      hidden
+    >
+      <p class="proof-manuscript" id="proof-manuscript"></p>
+      <div class="proof-margin" id="proof-margin"></div>
+    </section>
+
+    <!-- 10 · R2: Zoom SemánticoGigante (Jef Raskin / Bret Victor ZUI: entrar dentro de las palabras) -->
+    <section
+      class="zui-stage"
+      id="zui-stage"
+      aria-label="Zoom semántico en las palabras"
+      hidden
+    >
+      <div class="zui-crumbs" id="zui-crumbs"></div>
+      <div class="zui-viewport" id="zui-viewport"></div>
     </section>
 
     <!-- 03 · Paleta de comandos instantánea sin latencia (⌘K) -->
@@ -274,7 +262,7 @@
         class="nav-lab-drawer"
         id="nav-lab-drawer"
         role="region"
-        aria-label="Exploraciones Rauno & Matuschak"
+        aria-label="Ronda 2 · Interfaces literarias"
         hidden
       ></div>
 
@@ -305,9 +293,9 @@
             aria-expanded="false"
             aria-controls="nav-lab-drawer"
           >
-            <span class="nav-lab-code" id="nav-active-code">05</span>
+            <span class="nav-lab-code" id="nav-active-code">06</span>
             <span class="nav-lab-title" id="nav-active-title"
-              >Frase Telescópica</span
+              >Tiras de Queneau</span
             >
             <span class="nav-lab-chev" aria-hidden="true">▴</span>
           </button>
@@ -336,6 +324,6 @@
       <div class="white-stage" aria-hidden="true"></div>
     </main>
 
-    <script type="module" src="js/landing.js?v=21"></script>
+    <script type="module" src="js/landing.js?v=22"></script>
   </body>
 </html>
