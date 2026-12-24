@@ -378,7 +378,7 @@ export class LandingExactChoreographer extends WordChoreographer {
 }
 
 /* ============================================================================
-   Catálogo: 01–05 Campeones guardados + 06–10 Ronda 2 (Interfaces literarias)
+   Catálogo: 01–07 Finalistas + 08–12 Ronda 3 (Tinta sobria: el color vive en Tecté)
    ============================================================================ */
 const NAV_STYLES = [
   {
@@ -409,37 +409,49 @@ const NAV_STYLES = [
     id: 'telescopic',
     code: '05',
     title: 'Frase Telescópica ★',
-    ref: 'Campeón R1 · prosa plegable viva',
-  },
-  {
-    id: 'queneau',
-    code: '06',
-    title: 'Tiras de Queneau',
-    ref: 'Oulipo · libro cortado en tiras combinatorias',
+    ref: 'Finalista R1 · prosa plegable en grafito',
   },
   {
     id: 'borges',
-    code: '07',
-    title: 'Senderos que se Bifurcan',
-    ref: 'Borges · carta viva que se escribe contigo',
-  },
-  {
-    id: 'galley',
-    code: '08',
-    title: 'Entrelínea de Galera',
-    ref: 'imprenta · abrir renglones para leer entre líneas',
+    code: '06',
+    title: 'Senderos que se Bifurcan ★',
+    ref: 'Finalista R2 · diálogo ramificado',
   },
   {
     id: 'proof',
-    code: '09',
-    title: 'Prueba de Erratas ‸',
-    ref: 'manuscrito vivo · marcas de corrector a color',
+    code: '07',
+    title: 'Prueba de Erratas ‸ ★',
+    ref: 'Finalista R2 · una sola tinta carmín de corrector',
   },
   {
-    id: 'zui',
+    id: 'density',
+    code: '08',
+    title: 'Regulador de Densidad',
+    ref: 'R3 · de 4 palabras a carta completa',
+  },
+  {
+    id: 'zettel',
+    code: '09',
+    title: 'Fichero Zettelkasten',
+    ref: 'R3 · Niklas Luhmann [1 → 1a → 1a1]',
+  },
+  {
+    id: 'pencil',
     code: '10',
-    title: 'Zoom Semántico Gigante',
-    ref: 'Jef Raskin / Victor · entrar dentro de las palabras',
+    title: 'Margen de Lápiz',
+    ref: 'R3 · un párrafo continuo + glosa en grafito',
+  },
+  {
+    id: 'script',
+    code: '11',
+    title: 'Libreto a Dos Voces',
+    ref: 'R3 · guion tipográfico LECTOR / TECTÉ',
+  },
+  {
+    id: 'footnotes',
+    code: '12',
+    title: 'Aparato Crítico',
+    ref: 'R3 · una oración + notas al pie desplegables',
   },
 ];
 
@@ -447,7 +459,6 @@ const MATUSCHAK_NOTES = {
   acerca: {
     num: '1.',
     sec: '§ 01',
-    ink: '#ff2a85',
     short: 'Acerca de',
     title: 'Acerca de Tecté',
     preview:
@@ -459,7 +470,6 @@ const MATUSCHAK_NOTES = {
   proyectos: {
     num: '2.',
     sec: '§ 02',
-    ink: '#ffc400',
     short: 'Proyectos',
     title: 'Proyectos & Obras',
     preview:
@@ -471,7 +481,6 @@ const MATUSCHAK_NOTES = {
   servicios: {
     num: '3.',
     sec: '§ 03',
-    ink: '#00c264',
     short: 'Servicios',
     title: 'Servicios de Diseño e Ingeniería',
     preview:
@@ -483,7 +492,6 @@ const MATUSCHAK_NOTES = {
   contacto: {
     num: '4.',
     sec: '§ 04',
-    ink: '#0099ff',
     short: 'Contacto',
     title: 'Contacto directo',
     preview:
@@ -520,25 +528,33 @@ const telescopicProse = hasDOM
 const telescopicReset = hasDOM
   ? document.getElementById('telescopic-reset')
   : null;
-const queneauStage = hasDOM ? document.getElementById('queneau-stage') : null;
-const queneauBook = hasDOM ? document.getElementById('queneau-book') : null;
-const queneauCode = hasDOM ? document.getElementById('queneau-code') : null;
-const queneauShuffle = hasDOM
-  ? document.getElementById('queneau-shuffle')
-  : null;
 const borgesStage = hasDOM ? document.getElementById('borges-stage') : null;
 const borgesThread = hasDOM ? document.getElementById('borges-thread') : null;
 const borgesForks = hasDOM ? document.getElementById('borges-forks') : null;
-const galleyStage = hasDOM ? document.getElementById('galley-stage') : null;
-const galleyLines = hasDOM ? document.getElementById('galley-lines') : null;
 const proofStage = hasDOM ? document.getElementById('proof-stage') : null;
 const proofManuscript = hasDOM
   ? document.getElementById('proof-manuscript')
   : null;
 const proofMargin = hasDOM ? document.getElementById('proof-margin') : null;
-const zuiStage = hasDOM ? document.getElementById('zui-stage') : null;
-const zuiCrumbs = hasDOM ? document.getElementById('zui-crumbs') : null;
-const zuiViewport = hasDOM ? document.getElementById('zui-viewport') : null;
+const densityStage = hasDOM ? document.getElementById('density-stage') : null;
+const densityScale = hasDOM ? document.getElementById('density-scale') : null;
+const densityBody = hasDOM ? document.getElementById('density-body') : null;
+const zettelStage = hasDOM ? document.getElementById('zettel-stage') : null;
+const zettelTrail = hasDOM ? document.getElementById('zettel-trail') : null;
+const zettelCard = hasDOM ? document.getElementById('zettel-card') : null;
+const pencilStage = hasDOM ? document.getElementById('pencil-stage') : null;
+const pencilText = hasDOM ? document.getElementById('pencil-text') : null;
+const pencilNote = hasDOM ? document.getElementById('pencil-note') : null;
+const scriptStage = hasDOM ? document.getElementById('script-stage') : null;
+const scriptLines = hasDOM ? document.getElementById('script-lines') : null;
+const scriptPrompt = hasDOM ? document.getElementById('script-prompt') : null;
+const footnotesStage = hasDOM
+  ? document.getElementById('footnotes-stage')
+  : null;
+const footnotesStem = hasDOM ? document.getElementById('footnotes-stem') : null;
+const footnotesApparatus = hasDOM
+  ? document.getElementById('footnotes-apparatus')
+  : null;
 const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
 const cmdBackdrop = hasDOM ? document.getElementById('cmd-backdrop') : null;
 const cmdInput = hasDOM ? document.getElementById('cmd-input') : null;
@@ -577,8 +593,8 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca en el primer contendiente de la Ronda 2 (06 · Tiras de Queneau, índice 5)
-  let activeStyleIdx = 5;
+  // Arranca en el primer contendiente de la Ronda 3 (08 · Regulador de Densidad, índice 7)
+  let activeStyleIdx = 7;
   let activeNavId = 'acerca';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
@@ -608,7 +624,7 @@ if (flightCanvas && heroTrack) {
   let rafId = 0;
 
   /* ==========================================================================
-     01..04 · Finalistas previos (Rauno, Matuschak, ⌘K, Glosa)
+     01..04 · Finalistas en barra superior (sobriedad grafito)
      ========================================================================== */
   function computePillClipInset(pill, radiusPx) {
     if (!navInner || !pill) return `inset(50% 50% 50% 50% round ${radiusPx}px)`;
@@ -680,7 +696,6 @@ if (flightCanvas && heroTrack) {
 
     sidenoteGloss.style.setProperty('--sn-x', `${Math.round(x)}px`);
     sidenoteGloss.style.top = `${Math.round(r.bottom + 4)}px`;
-    sidenoteGloss.style.setProperty('--sn-ink', note.ink);
 
     const setCopy = () => {
       const numEl = document.getElementById('sn-num');
@@ -732,7 +747,6 @@ if (flightCanvas && heroTrack) {
       if (titleEl) titleEl.textContent = note.title;
       if (bodyEl) bodyEl.textContent = note.preview;
 
-      matuschakPreview.style.setProperty('--mp-ink', note.ink);
       matuschakPreview.style.left = `${Math.round(centerX)}px`;
       matuschakPreview.style.top = `${Math.round(topY)}px`;
 
@@ -772,13 +786,12 @@ if (flightCanvas && heroTrack) {
 
       const card = document.createElement('article');
       card.className = 'matuschak-note';
-      card.style.setProperty('--note-ink', note.ink);
 
       const top = document.createElement('div');
       top.className = 'matuschak-note-top';
       const eye = document.createElement('span');
       eye.className = 'matuschak-note-eyebrow';
-      eye.textContent = `${note.sec} · Nota abierta`;
+      eye.textContent = `${note.sec} · Nota`;
 
       const closeBtn = document.createElement('button');
       closeBtn.type = 'button';
@@ -825,7 +838,7 @@ if (flightCanvas && heroTrack) {
   }
 
   /* ==========================================================================
-     05 · CAMPEÓN R1: FRASE TELESCÓPICA
+     05 · FINALISTA R1: FRASE TELESCÓPICA (monocromo grafito)
      ========================================================================== */
   const teleOpenSet = new Set();
   let teleMailCopied = false;
@@ -835,13 +848,11 @@ if (flightCanvas && heroTrack) {
     {
       id: 'taller',
       label: 'taller',
-      ink: '#ff2a85',
       children: [
         'taller independiente de diseño e ingeniería — nacido para devolverle ',
         {
           id: 'calma',
           label: 'calma de imprenta',
-          ink: '#ff2a85',
           children: [
             'calma de imprenta sobre papel blanco, sin cajas ruidosas ni fricción artificial',
           ],
@@ -853,13 +864,11 @@ if (flightCanvas && heroTrack) {
     {
       id: 'objetos',
       label: 'objetos vivos',
-      ink: '#ffc400',
       children: [
         'objetos vivos — como nuestro ',
         {
           id: 'motor',
           label: 'motor halftone WebGL2',
-          ink: '#ffc400',
           children: [
             'motor halftone WebGL2 con 25 coreografías modulares y cruces ópticos de Karel Martens',
           ],
@@ -871,13 +880,11 @@ if (flightCanvas && heroTrack) {
     {
       id: 'herramientas',
       label: 'herramientas',
-      ink: '#00c264',
       children: [
         'herramientas a medida — ',
         {
           id: 'sistemas',
           label: 'identidades y sistemas UI',
-          ink: '#00c264',
           children: [
             'identidades interactivas y sistemas UI llevados del boceto tipográfico directo a producción',
           ],
@@ -889,13 +896,11 @@ if (flightCanvas && heroTrack) {
     {
       id: 'manos',
       label: 'cuatro manos',
-      ink: '#0099ff',
       children: [
         'cuatro manos contigo: escríbenos a ',
         {
           id: 'correo',
           label: 'hola@tecte.example',
-          ink: '#0099ff',
           isCopyAction: true,
         },
       ],
@@ -913,7 +918,6 @@ if (flightCanvas && heroTrack) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tele-trigger';
-        btn.style.setProperty('--tele-ink', node.ink);
         btn.textContent = teleMailCopied
           ? 'hola@tecte.example ✓ copiado'
           : node.label;
@@ -936,7 +940,6 @@ if (flightCanvas && heroTrack) {
         const btn = document.createElement('button');
         btn.type = 'button';
         btn.className = 'tele-trigger';
-        btn.style.setProperty('--tele-ink', node.ink);
         btn.textContent = node.label;
         btn.addEventListener('click', () => {
           teleOpenSet.add(node.id);
@@ -979,165 +982,16 @@ if (flightCanvas && heroTrack) {
   renderTelescopicProse();
 
   /* ==========================================================================
-     06 · R2: TIRAS DE QUENEAU (Oulipo · libro cortado en tiras combinatorias)
-     ========================================================================== */
-  const QUENEAU_STRIPS = [
-    [
-      {
-        ink: '#ff2a85',
-        tag: 'acerca 1/4',
-        html: 'Somos <strong>un taller independiente</strong> que piensa el software como imprenta viva,',
-      },
-      {
-        ink: '#ffc400',
-        tag: 'acerca 2/4',
-        html: 'Desde una mesa blanca, <strong>exploramos tipografía modular</strong> y juego óptico,',
-      },
-      {
-        ink: '#00c264',
-        tag: 'acerca 3/4',
-        html: 'Rehuimos el ruido visual para <strong>cuidar cada micro-interacción</strong> a mano,',
-      },
-      {
-        ink: '#0099ff',
-        tag: 'acerca 4/4',
-        html: 'Entre Bruno Munari y la web moderna, <strong>hacemos herramientas serenas</strong>,',
-      },
-    ],
-    [
-      {
-        ink: '#ffc400',
-        tag: 'obras 1/4',
-        html: 'dando vida a <strong>motores WebGL2 de semitono</strong> y cuadernos de lectura enfocada',
-      },
-      {
-        ink: '#00c264',
-        tag: 'servicios 2/4',
-        html: 'diseñando <strong>identidades dinámicas y sistemas UI</strong> listos para producción',
-      },
-      {
-        ink: '#0099ff',
-        tag: 'obras 3/4',
-        html: 'convirtiendo <strong>25 coreografías matemáticas</strong> en interfaces que sonríen',
-      },
-      {
-        ink: '#ff2a85',
-        tag: 'servicios 4/4',
-        html: 'acompañando a equipos curiosos <strong>del primer boceto al código final</strong>',
-      },
-    ],
-    [
-      {
-        ink: '#0099ff',
-        tag: 'contacto 1/4',
-        html: '— escríbenos cuando quieras a <strong>hola@tecte.example</strong>.',
-      },
-      {
-        ink: '#ff2a85',
-        tag: 'lab 2/4',
-        html: '— o asómate a jugar con las tintas en nuestro <strong>Laboratorio de 25 estudios</strong>.',
-      },
-      {
-        ink: '#ffc400',
-        tag: 'contacto 3/4',
-        html: '— cuéntanos qué estás construyendo; <strong>respondemos en menos de 48 h</strong>.',
-      },
-      {
-        ink: '#00c264',
-        tag: 'principio 4/4',
-        html: '— donde cada página respira <strong>sobre papel blanco #FFFFFF</strong>.',
-      },
-    ],
-  ];
-
-  const queneauIndices = [0, 0, 0];
-  const queneauStripBtns = [];
-
-  function initQueneau() {
-    if (!queneauBook) return;
-    queneauBook.innerHTML = '';
-    for (let row = 0; row < 3; row++) {
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'queneau-strip';
-      const line = document.createElement('span');
-      line.className = 'queneau-line';
-      const tab = document.createElement('span');
-      tab.className = 'queneau-tab';
-      btn.append(line, tab);
-
-      btn.addEventListener('click', () => flipQueneauRow(row));
-      queneauBook.appendChild(btn);
-      queneauStripBtns.push({ btn, line, tab });
-    }
-    syncQueneauRow(0);
-    syncQueneauRow(1);
-    syncQueneauRow(2);
-    updateQueneauCode();
-  }
-
-  function syncQueneauRow(row) {
-    const entry = QUENEAU_STRIPS[row][queneauIndices[row]];
-    const dom = queneauStripBtns[row];
-    if (!dom || !entry) return;
-    dom.btn.style.setProperty('--strip-ink', entry.ink);
-    dom.line.innerHTML = entry.html;
-    dom.tab.textContent = `${entry.tag} ↕`;
-  }
-
-  function updateQueneauCode() {
-    if (!queneauCode) return;
-    const n =
-      queneauIndices[0] * 16 + queneauIndices[1] * 4 + queneauIndices[2] + 1;
-    queneauCode.textContent = `combinación ${String(n).padStart(2, '0')} / 64 · clic en cualquier tira para pasar hoja`;
-  }
-
-  function flipQueneauRow(row, nextIdx = null) {
-    const dom = queneauStripBtns[row];
-    if (!dom) return;
-    dom.btn.classList.add('is-flipping');
-    window.setTimeout(() => {
-      queneauIndices[row] =
-        nextIdx !== null
-          ? nextIdx
-          : (queneauIndices[row] + 1) % QUENEAU_STRIPS[row].length;
-      syncQueneauRow(row);
-      updateQueneauCode();
-      dom.btn.classList.remove('is-flipping');
-    }, 80);
-  }
-
-  if (queneauShuffle) {
-    queneauShuffle.addEventListener('click', () => {
-      [0, 1, 2].forEach((row, i) => {
-        const next =
-          (queneauIndices[row] + 1 + Math.floor(Math.random() * 3)) % 4;
-        window.setTimeout(() => flipQueneauRow(row, next), i * 50);
-      });
-    });
-  }
-  initQueneau();
-
-  /* ==========================================================================
-     07 · R2: SENDEROS QUE SE BIFURCAN (Borges · diálogo vivo sobre papel)
+     06 · FINALISTA R2: SENDEROS QUE SE BIFURCAN (monocromo tipográfico)
      ========================================================================== */
   const BORGES_GRAPH = {
     root: {
       opening: 'Estás frente al papel en blanco de Tecté.',
       forks: [
-        {
-          label: '¿Quiénes están detrás de este taller?',
-          ink: '#ff2a85',
-          next: 'quienes',
-        },
-        {
-          label: '¿Qué objetos han construido hasta ahora?',
-          ink: '#ffc400',
-          next: 'obras',
-        },
+        { label: '¿Quiénes están detrás de este taller?', next: 'quienes' },
+        { label: '¿Qué objetos han construido hasta ahora?', next: 'obras' },
         {
           label: 'Quiero proponerles un proyecto a cuatro manos.',
-          ink: '#0099ff',
           next: 'escribir',
         },
       ],
@@ -1146,64 +1000,32 @@ if (flightCanvas && heroTrack) {
       reply:
         'Somos un estudio de diseño e ingeniería obsesionado con que el software conserve la serenidad táctil del papel impreso y la sonrisa de Bruno Munari.',
       forks: [
-        {
-          label: '¿Y cómo trabajan con otros equipos?',
-          ink: '#00c264',
-          next: 'oficio',
-        },
-        {
-          label: 'Enséñame los objetos que han hecho.',
-          ink: '#ffc400',
-          next: 'obras',
-        },
+        { label: '¿Y cómo trabajan con otros equipos?', next: 'oficio' },
+        { label: 'Enséñame los objetos que han hecho.', next: 'obras' },
       ],
     },
     obras: {
       reply:
         'Construimos un motor WebGL2 de semitono en tiempo real con 25 estudios coreográficos, además de herramientas ligeras para leer y aprender idiomas sin distracciones.',
       forks: [
-        {
-          label: 'Abrir el Laboratorio de 25 movimientos ↗',
-          ink: '#ff2a85',
-          action: 'lab',
-        },
-        {
-          label: '¿Hacen sistemas a medida para clientes?',
-          ink: '#00c264',
-          next: 'oficio',
-        },
+        { label: 'Abrir el Laboratorio de 25 movimientos ↗', action: 'lab' },
+        { label: '¿Hacen sistemas a medida para clientes?', next: 'oficio' },
       ],
     },
     oficio: {
       reply:
         'Sí: tomamos encargos selectos de dirección creativa, identidades vivas en WebGL/CSS y diseño de producto llevado hasta el último detalle en código.',
       forks: [
-        {
-          label: 'Escribámosles una nota entonces.',
-          ink: '#0099ff',
-          next: 'escribir',
-        },
-        {
-          label: 'Volver al inicio de la conversación ↺',
-          ink: '#8c929c',
-          action: 'reset',
-        },
+        { label: 'Escribámosles una nota entonces.', next: 'escribir' },
+        { label: 'Volver al inicio de la conversación ↺', action: 'reset' },
       ],
     },
     escribir: {
       reply:
         'Nuestra puerta está en hola@tecte.example — leemos y respondemos personalmente en menos de 48 horas.',
       forks: [
-        {
-          label: 'Copiar hola@tecte.example al portapapeles',
-          ink: '#0099ff',
-          action: 'copy',
-        },
-        {
-          label: 'Empezar por otro sendero ↺',
-          ink: '#8c929c',
-          action: 'reset',
-        },
+        { label: 'Copiar hola@tecte.example al portapapeles', action: 'copy' },
+        { label: 'Empezar por otro sendero ↺', action: 'reset' },
       ],
     },
   };
@@ -1227,7 +1049,6 @@ if (flightCanvas && heroTrack) {
       const chosenBtn = document.createElement('button');
       chosenBtn.type = 'button';
       chosenBtn.className = 'borges-chosen';
-      chosenBtn.style.setProperty('--fork-ink', step.ink);
       chosenBtn.title = 'Volver a bifurcar desde aquí';
       chosenBtn.textContent = step.label;
       chosenBtn.addEventListener('click', () => {
@@ -1250,7 +1071,6 @@ if (flightCanvas && heroTrack) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'borges-fork-btn';
-      btn.style.setProperty('--fork-ink', fork.ink);
       btn.textContent =
         fork.action === 'copy' && borgesCopied
           ? 'hola@tecte.example copiado ✓'
@@ -1283,7 +1103,6 @@ if (flightCanvas && heroTrack) {
         if (!target) return;
         borgesHistory.push({
           label: fork.label,
-          ink: fork.ink,
           reply: target.reply,
           nodeId: fork.next,
         });
@@ -1296,104 +1115,30 @@ if (flightCanvas && heroTrack) {
   renderBorges();
 
   /* ==========================================================================
-     08 · R2: ENTRELÍNEA DE GALERA (separar los renglones de plomo)
-     ========================================================================== */
-  const GALLEY_DATA = [
-    {
-      folio: 'f. 01r · acerca',
-      lead: 'La calma física del papel impreso',
-      ink: '#ff2a85',
-      secret:
-        'Tecté es un estudio y taller de software modular: diseñamos herramientas que respiran sin sombras pesadas ni ruido visual.',
-    },
-    {
-      folio: 'f. 01v · proyectos',
-      lead: 'Veinticinco coreografías de semitono vivo',
-      ink: '#ffc400',
-      secret:
-        'Desde nuestro motor WebGL2 inspirado en Karel Martens y Vera Molnár hasta cuadernos ligeros de lectura y lenguaje en el navegador.',
-    },
-    {
-      folio: 'f. 02r · servicios',
-      lead: 'Ingeniería de diseño hecha a cuatro manos',
-      ink: '#00c264',
-      secret:
-        'Acompañamos a fundadores y equipos desde la identidad visual interactiva hasta la implementación final con micro-física cuidada.',
-    },
-    {
-      folio: 'f. 02v · contacto',
-      lead: 'Una carta breve a hola@tecte.example',
-      ink: '#0099ff',
-      secret:
-        'Abiertos a colaboraciones y encargos selectos. Escríbenos qué estás imaginando y te respondemos en menos de 48 horas.',
-    },
-  ];
-
-  function initGalley() {
-    if (!galleyLines) return;
-    galleyLines.innerHTML = '';
-    const rowEls = [];
-
-    GALLEY_DATA.forEach((item, idx) => {
-      const row = document.createElement('div');
-      row.className = 'galley-row' + (idx === 0 ? ' is-parted' : '');
-      row.style.setProperty('--galley-ink', item.ink);
-
-      const btn = document.createElement('button');
-      btn.type = 'button';
-      btn.className = 'galley-lead';
-      btn.innerHTML = `<span>${item.lead}</span><span class="galley-lead-tag">${item.folio}</span>`;
-
-      const inter = document.createElement('div');
-      inter.className = 'galley-interlinear';
-      inter.innerHTML = `<div class="galley-interlinear-inner"><p class="galley-secret">${item.secret}</p></div>`;
-
-      const partThisRow = () => {
-        rowEls.forEach((r, rIdx) =>
-          r.classList.toggle('is-parted', rIdx === idx)
-        );
-      };
-      btn.addEventListener('pointerenter', partThisRow);
-      btn.addEventListener('click', () => {
-        row.classList.toggle('is-parted');
-      });
-
-      row.append(btn, inter);
-      galleyLines.appendChild(row);
-      rowEls.push(row);
-    });
-  }
-  initGalley();
-
-  /* ==========================================================================
-     09 · R2: PRUEBA DE ERRATAS ‸ (marcas de corrector que reescriben en vivo)
+     07 · FINALISTA R2: PRUEBA DE ERRATAS ‸ (una sola pluma carmín de corrector)
      ========================================================================== */
   const PROOF_REVISIONS = [
     {
       id: 'r1',
       code: '‸¹ acerca',
-      ink: '#ff2a85',
       draft: 'un sitio web',
       revised: 'un taller de software con calma de imprenta',
     },
     {
       id: 'r2',
       code: '‸² obras',
-      ink: '#ffc400',
       draft: 'experimentos gráficos',
       revised: 'motores WebGL2 de semitono y herramientas de lectura',
     },
     {
       id: 'r3',
       code: '‸³ oficio',
-      ink: '#00c264',
       draft: 'encargos digitales',
       revised: 'sistemas visuales e ingeniería UI a medida',
     },
     {
       id: 'r4',
       code: '‸⁴ carta',
-      ink: '#0099ff',
       draft: 'pronto',
       revised: 'hoy mismo en hola@tecte.example',
     },
@@ -1423,7 +1168,6 @@ if (flightCanvas && heroTrack) {
       }
       const wrap = document.createElement('span');
       wrap.className = 'proof-mark';
-      wrap.style.setProperty('--proof-ink', seg.ink);
       const isAccepted = acceptedProofs.has(seg.id);
 
       const draftSpan = document.createElement('span');
@@ -1445,7 +1189,7 @@ if (flightCanvas && heroTrack) {
       caret.textContent = isAccepted ? '↺' : seg.code;
       caret.title = isAccepted
         ? 'Deshacer corrección'
-        : 'Aplicar corrección de galera';
+        : 'Aplicar marca de corrector';
       caret.addEventListener('click', () => {
         if (isAccepted) acceptedProofs.delete(seg.id);
         else acceptedProofs.add(seg.id);
@@ -1455,226 +1199,493 @@ if (flightCanvas && heroTrack) {
       proofManuscript.appendChild(wrap);
     }
 
-    proofMargin.textContent = `prueba de galera · ${acceptedProofs.size}/4 marcas de corrector aplicadas (pulsa ‸¹–‸⁴ sobre el renglón)`;
+    proofMargin.textContent = `galera corregida en carmín · ${acceptedProofs.size}/4 marcas aplicadas`;
   }
   renderProof();
 
   /* ==========================================================================
-     10 · R2: ZOOM SEMÁNTICO GIGANTE (Jef Raskin / Bret Victor ZUI)
+     08 · R3: REGULADOR DE DENSIDAD (De 4 palabras a carta completa · monocromo)
      ========================================================================== */
-  const ZUI_TREE = {
-    root: {
-      words: [
-        { id: 'acerca', label: 'Acerca', ink: '#ff2a85' },
-        { id: 'proyectos', label: 'Proyectos', ink: '#ffc400' },
-        { id: 'servicios', label: 'Servicios', ink: '#00c264' },
-        { id: 'contacto', label: 'Contacto', ink: '#0099ff' },
+  const DENSITY_LEVELS = [
+    { label: '4 palabras', mode: 'haiku' },
+    { label: '1 oración', mode: 'sentence' },
+    { label: '3 notas', mode: 'notes' },
+    { label: 'carta completa', mode: 'letter' },
+  ];
+  let densityIdx = 1;
+  let densityTimer = 0;
+  let densityCopied = false;
+
+  function initDensity() {
+    if (!densityScale) return;
+    densityScale.innerHTML = '';
+    DENSITY_LEVELS.forEach((lv, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'density-stop' + (idx === densityIdx ? ' is-active' : '');
+      btn.textContent = lv.label;
+      btn.addEventListener('click', () => setDensityLevel(idx));
+      densityScale.appendChild(btn);
+    });
+    renderDensityContent();
+  }
+
+  function setDensityLevel(idx) {
+    if (idx === densityIdx || !densityBody) return;
+    densityIdx = idx;
+    if (densityScale) {
+      const stops = densityScale.querySelectorAll('.density-stop');
+      stops.forEach((s, i) => s.classList.toggle('is-active', i === idx));
+    }
+    clearTimeout(densityTimer);
+    densityBody.classList.add('is-shifting');
+    densityTimer = window.setTimeout(() => {
+      renderDensityContent();
+      densityBody.classList.remove('is-shifting');
+    }, 80);
+  }
+
+  function renderDensityContent() {
+    if (!densityBody) return;
+    densityBody.innerHTML = '';
+    const mode = DENSITY_LEVELS[densityIdx].mode;
+
+    if (mode === 'haiku') {
+      const p = document.createElement('p');
+      p.className = 'density-haiku';
+      p.textContent = 'Imprenta tranquila, software vivo.';
+      densityBody.appendChild(p);
+      return;
+    }
+
+    if (mode === 'sentence') {
+      const p = document.createElement('p');
+      p.className = 'density-sentence';
+      p.textContent =
+        'Tecté es un taller independiente que diseña herramientas digitales, tipografía viva en WebGL2 y sistemas de interfaz con la serenidad del papel.';
+      densityBody.appendChild(p);
+      return;
+    }
+
+    const wrap = document.createElement('div');
+    wrap.className = 'density-paragraphs';
+
+    if (mode === 'notes') {
+      wrap.innerHTML = `
+        <p><strong>Acerca de —</strong> Cuidamos cada micro-interacción para que leer, pensar y crear en pantalla no tenga ruido innecesario.</p>
+        <p><strong>Proyectos & Oficio —</strong> Desde nuestro motor halftone de 25 movimientos hasta identidades interactivas e ingeniería UI a medida.</p>
+        <p><strong>Contacto —</strong> Escríbenos directamente a <button type="button" class="density-mail" id="density-mail-btn">${densityCopied ? 'hola@tecte.example ✓' : 'hola@tecte.example'}</button>.</p>
+      `;
+    } else {
+      wrap.innerHTML = `
+        <p>Hola:</p>
+        <p>Fundamos <strong>Tecté</strong> con una convicción sencilla: las mejores herramientas digitales se parecen más a un buen cuaderno impreso que a un panel lleno de cajas. Nos inspiran la geometría alegre de Bruno Munari, la imprenta de Karel Martens y el software artesanal hecho sin prisa.</p>
+        <p>Construimos productos propios — motores gráficos en tiempo real y utilidades de lectura y lenguaje — y colaboramos a cuatro manos con equipos que buscan dirección creativa y código de producción con carácter propio.</p>
+        <p>Si estás armando algo especial, escríbenos a <button type="button" class="density-mail" id="density-mail-btn">${densityCopied ? 'hola@tecte.example ✓ copiado' : 'hola@tecte.example'}</button>. Respondemos personalmente en menos de 48 horas.</p>
+      `;
+    }
+    densityBody.appendChild(wrap);
+
+    const mailBtn = document.getElementById('density-mail-btn');
+    if (mailBtn) {
+      mailBtn.addEventListener('click', () => {
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
+        }
+        densityCopied = true;
+        renderDensityContent();
+        window.setTimeout(() => {
+          densityCopied = false;
+          renderDensityContent();
+        }, 1500);
+      });
+    }
+  }
+  initDensity();
+
+  /* ==========================================================================
+     09 · R3: FICHERO ZETTELKASTEN (Niklas Luhmann [1 → 1a → 1a1] en tinta negra)
+     ========================================================================== */
+  const ZETTEL_SLIPS = {
+    '1': {
+      code: 'Ficha 1 · Índice raíz',
+      parts: [
+        'Tecté es un estudio de software modular y diseño tipográfico ',
+        { ref: '1a', label: '1a · filosofía' },
+        '. Construimos objetos propios en la web ',
+        { ref: '2', label: '2 · proyectos' },
+        ', acompañamos a otros equipos ',
+        { ref: '3', label: '3 · servicios' },
+        ' y mantenemos correspondencia abierta ',
+        { ref: '4', label: '4 · contacto' },
+        '.',
       ],
     },
-    acerca: {
-      crumb: 'Acerca',
-      ink: '#ff2a85',
-      title: 'Imprenta tranquila, software vivo.',
+    '1a': {
+      code: 'Ficha 1a · Calma de imprenta',
       parts: [
-        'En Tecté cruzamos la ',
-        {
-          id: 'filosofia',
-          label: 'geometría con sonrisa',
-          ink: '#ff2a85',
-        },
-        ' de Bruno Munari con interfaces silenciosas que respetan tu atención sobre papel blanco.',
+        'Preferimos el silencio del papel blanco a las interfaces saturadas. El color vive únicamente donde tiene sentido óptico ',
+        { ref: '1a1', label: '1a1 · semitono' },
+        ', mientras la lectura descansa en tinta negra. Volver a ',
+        { ref: '1', label: '1 · raíz' },
+        '.',
       ],
     },
-    filosofia: {
-      crumb: 'Geometría',
-      parent: 'acerca',
-      ink: '#ff2a85',
-      title: 'Rigor modular sin solemnidad.',
+    '1a1': {
+      code: 'Ficha 1a1 · Semitono y 1 % Molnár',
       parts: [
-        'Cuatro tintas planas (Munari Cielo), cruces ópticos de centro blanco al estilo de Karel Martens y cero ruido decorativo.',
+        'Arriba respira nuestra firma de 478 puntos con redundancia aleatoria inspirada en Vera Molnár. Puedes explorar los 25 estudios completos o pasar a ',
+        { ref: '2', label: '2 · proyectos' },
+        '.',
       ],
     },
-    proyectos: {
-      crumb: 'Proyectos',
-      ink: '#ffc400',
-      title: 'Experimentos que se vuelven herramientas.',
+    '2': {
+      code: 'Ficha 2 · Proyectos & Obras',
       parts: [
-        'Nuestro ',
-        {
-          id: 'halftone',
-          label: 'motor WebGL2 de 25 movimientos',
-          ink: '#ffc400',
-        },
-        ' convive con utilidades cotidianas para leer, explorar idiomas y pensar sin fricción.',
+        'Desarrollamos motores WebGL2 en tiempo real, herramientas ligeras de lectura e investigación de lenguaje en el navegador. Ver también ',
+        { ref: '3', label: '3 · servicios' },
+        ' o volver a ',
+        { ref: '1', label: '1 · raíz' },
+        '.',
       ],
     },
-    halftone: {
-      crumb: 'Motor WebGL2',
-      parent: 'proyectos',
-      ink: '#ffc400',
-      title: '478 puntos vivos en tiempo real.',
+    '3': {
+      code: 'Ficha 3 · Ingeniería de diseño',
       parts: [
-        'Desde el Telar de Jacquard sobre prensa de 1922 hasta el 1 % redundante de Vera Molnár que respira arriba en nuestro logo.',
+        'Trabajamos del boceto directo al código final: identidades vivas, micro-física de interfaz y sitios con voz propia. Si quieres conversar, abre ',
+        { ref: '4', label: '4 · contacto' },
+        '.',
       ],
     },
-    servicios: {
-      crumb: 'Servicios',
-      ink: '#00c264',
-      title: 'Del concepto visual directo a producción.',
+    '4': {
+      code: 'Ficha 4 · Correspondencia',
       parts: [
-        'Hacemos ',
-        {
-          id: 'ingenieria',
-          label: 'ingeniería de diseño',
-          ink: '#00c264',
-        },
-        ', sistemas tipográficos interactivos y sitios con voz propia para equipos ambiciosos.',
-      ],
-    },
-    ingenieria: {
-      crumb: 'Ingeniería UI',
-      parent: 'servicios',
-      ink: '#00c264',
-      title: 'Donde diseño y código son un mismo oficio.',
-      parts: [
-        'Cuidamos curvas de animación menores a 220 ms, física táctil, accesibilidad real y rendimiento a 60 fps.',
-      ],
-    },
-    contacto: {
-      crumb: 'Contacto',
-      ink: '#0099ff',
-      title: 'Conversemos a cuatro manos.',
-      parts: [
-        'Escríbenos una nota directa a ',
-        {
-          id: 'carta',
-          label: 'hola@tecte.example',
-          ink: '#0099ff',
-        },
-        ' — respondemos cada mensaje en menos de 48 horas.',
-      ],
-    },
-    carta: {
-      crumb: 'hola@tecte.example',
-      parent: 'contacto',
-      ink: '#0099ff',
-      title: 'Correo copiado al portapapeles ✓',
-      parts: [
-        'Ya tienes hola@tecte.example listo para pegar. Cuéntanos qué estás imaginando.',
+        'Escríbenos una nota breve a hola@tecte.example — leemos cada mensaje personalmente en menos de 48 horas. Regresar a ',
+        { ref: '1', label: '1 · raíz' },
+        '.',
       ],
     },
   };
 
-  let zuiNodeId = 'root';
-  let zuiTransitionTimer = 0;
+  let zettelPath = ['1'];
 
-  function zoomToZuiNode(nextId, direction = 'in') {
-    if (!zuiViewport || nextId === zuiNodeId) return;
-    if (
-      nextId === 'carta' &&
-      navigator.clipboard &&
-      navigator.clipboard.writeText
-    ) {
-      navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
+  function openZettel(id) {
+    if (!ZETTEL_SLIPS[id]) return;
+    const existing = zettelPath.indexOf(id);
+    if (existing !== -1) {
+      zettelPath = zettelPath.slice(0, existing + 1);
+    } else {
+      zettelPath.push(id);
+      if (zettelPath.length > 5) zettelPath.shift();
     }
-
-    clearTimeout(zuiTransitionTimer);
-    zuiViewport.classList.remove('is-zooming-in', 'is-zooming-out');
-    zuiViewport.classList.add(
-      direction === 'in' ? 'is-zooming-in' : 'is-zooming-out'
-    );
-
-    zuiTransitionTimer = window.setTimeout(() => {
-      zuiNodeId = nextId;
-      renderZui();
-      zuiViewport.classList.remove('is-zooming-in', 'is-zooming-out');
-    }, 150);
+    renderZettel();
   }
 
-  function renderZui() {
-    if (!zuiViewport || !zuiCrumbs) return;
-    zuiCrumbs.innerHTML = '';
-    zuiViewport.innerHTML = '';
+  function renderZettel() {
+    if (!zettelTrail || !zettelCard) return;
+    const currentId = zettelPath[zettelPath.length - 1];
+    const slip = ZETTEL_SLIPS[currentId];
+    if (!slip) return;
 
-    if (zuiNodeId === 'root') {
-      zuiCrumbs.textContent = 'haz clic en cualquier palabra gigante para hacer zoom dentro de ella';
-      const horizon = document.createElement('div');
-      horizon.className = 'zui-horizon';
-      for (const w of ZUI_TREE.root.words) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'zui-giant-word';
-        btn.style.setProperty('--zui-ink', w.ink);
-        btn.textContent = w.label;
-        btn.addEventListener('click', () => zoomToZuiNode(w.id, 'in'));
-        horizon.appendChild(btn);
-      }
-      zuiViewport.appendChild(horizon);
-      return;
-    }
-
-    const node = ZUI_TREE[zuiNodeId];
-    if (!node) return;
-
-    const chain = [{ id: 'root', label: 'Horizonte' }];
-    if (node.parent && ZUI_TREE[node.parent]) {
-      chain.push({ id: node.parent, label: ZUI_TREE[node.parent].crumb });
-    }
-    chain.push({ id: zuiNodeId, label: node.crumb });
-
-    chain.forEach((c, idx) => {
-      if (idx > 0) zuiCrumbs.appendChild(document.createTextNode(' / '));
-      if (idx < chain.length - 1) {
-        const b = document.createElement('button');
-        b.type = 'button';
-        b.className = 'zui-crumb-btn';
-        b.textContent = c.label;
-        b.addEventListener('click', () => zoomToZuiNode(c.id, 'out'));
-        zuiCrumbs.appendChild(b);
-      } else {
-        const s = document.createElement('span');
-        s.textContent = c.label;
-        zuiCrumbs.appendChild(s);
-      }
+    zettelTrail.innerHTML = '';
+    zettelPath.forEach((id, idx) => {
+      if (idx > 0) zettelTrail.appendChild(document.createTextNode(' → '));
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className =
+        'zettel-crumb' + (idx === zettelPath.length - 1 ? ' is-current' : '');
+      b.textContent = `[${id}]`;
+      b.addEventListener('click', () => openZettel(id));
+      zettelTrail.appendChild(b);
     });
 
-    const room = document.createElement('div');
-    room.className = 'zui-room';
-    const h3 = document.createElement('h3');
-    h3.className = 'zui-room-title';
-    h3.textContent = node.title;
+    zettelCard.innerHTML = '';
+    const codeEl = document.createElement('span');
+    codeEl.className = 'zettel-id';
+    codeEl.textContent = slip.code;
 
     const p = document.createElement('p');
-    p.className = 'zui-room-prose';
-    for (const part of node.parts) {
+    p.className = 'zettel-prose';
+    for (const part of slip.parts) {
       if (typeof part === 'string') {
         p.appendChild(document.createTextNode(part));
       } else {
-        const portal = document.createElement('button');
-        portal.type = 'button';
-        portal.className = 'zui-portal';
-        portal.style.setProperty('--zui-ink', part.ink);
-        portal.textContent = part.label;
-        portal.addEventListener('click', () => zoomToZuiNode(part.id, 'in'));
-        p.appendChild(portal);
+        const refBtn = document.createElement('button');
+        refBtn.type = 'button';
+        refBtn.className = 'zettel-ref';
+        refBtn.textContent = part.label;
+        refBtn.addEventListener('click', () => openZettel(part.ref));
+        p.appendChild(refBtn);
       }
     }
 
-    const backBtn = document.createElement('button');
-    backBtn.type = 'button';
-    backBtn.className = 'zui-back-hint';
-    backBtn.textContent = '← alejar zoom (ESC)';
-    backBtn.addEventListener('click', () =>
-      zoomToZuiNode(node.parent || 'root', 'out')
-    );
-
-    room.append(h3, p, backBtn);
-    zuiViewport.appendChild(room);
+    zettelCard.append(codeEl, p);
   }
-  renderZui();
+  renderZettel();
 
   /* ==========================================================================
-     03 · Paleta de Comandos ⌘K + Coordinador de los 10 modos
+     10 · R3: MARGEN DE LÁPIZ (Un párrafo continuo + glosa marginal en grafito)
+     ========================================================================== */
+  const PENCIL_NOTES = {
+    acerca: {
+      head: 'Nota al margen · Acerca de',
+      note: '“Sin cajas innecesarias ni plantillas genéricas: solo tipografía clara sobre papel #FFFFFF y movimiento donde aporta vida.”',
+    },
+    proyectos: {
+      head: 'Nota al margen · Proyectos',
+      note: '“478 puntos en WebGL2 con puentes líquidos smin, además de herramientas cotidianas para leer y aprender idiomas en calma.”',
+    },
+    servicios: {
+      head: 'Nota al margen · Servicios',
+      note: '“Nos integramos con fundadores y equipos pequeños para diseñar y programar identidades e interfaces de principio a fin.”',
+    },
+    contacto: {
+      head: 'Nota al margen · Contacto',
+      note: '“hola@tecte.example — sin formularios largos. Cuéntanos en tres líneas qué estás construyendo.”',
+    },
+  };
+  let activePencilKey = 'acerca';
+  let pencilTimer = 0;
+
+  function initPencil() {
+    if (!pencilText) return;
+    pencilText.innerHTML = '';
+    const pieces = [
+      'En Tecté trabajamos como ',
+      { key: 'acerca', text: 'un taller silencioso de software' },
+      ', dando forma a ',
+      { key: 'proyectos', text: 'objetos tipográficos y cuadernos de lectura' },
+      ' mientras acompañamos a otros equipos con ',
+      { key: 'servicios', text: 'diseño e ingeniería a cuatro manos' },
+      '; nuestra correspondencia sigue abierta en ',
+      { key: 'contacto', text: 'hola@tecte.example' },
+      '.',
+    ];
+
+    const btns = [];
+    for (const piece of pieces) {
+      if (typeof piece === 'string') {
+        pencilText.appendChild(document.createTextNode(piece));
+        continue;
+      }
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'pencil-phrase' + (piece.key === activePencilKey ? ' is-noted' : '');
+      btn.dataset.pkey = piece.key;
+      btn.textContent = piece.text;
+
+      const select = () => {
+        if (activePencilKey === piece.key) return;
+        activePencilKey = piece.key;
+        btns.forEach((b) =>
+          b.classList.toggle('is-noted', b.dataset.pkey === piece.key)
+        );
+        updatePencilMargin(false);
+      };
+      btn.addEventListener('pointerenter', select);
+      btn.addEventListener('click', select);
+      pencilText.appendChild(btn);
+      btns.push(btn);
+    }
+    updatePencilMargin(true);
+  }
+
+  function updatePencilMargin(immediate) {
+    if (!pencilNote) return;
+    const item = PENCIL_NOTES[activePencilKey];
+    if (!item) return;
+    const apply = () => {
+      pencilNote.innerHTML = `<span class="pencil-note-head">${item.head}</span>${item.note}`;
+    };
+    if (immediate) {
+      apply();
+    } else {
+      clearTimeout(pencilTimer);
+      pencilNote.classList.add('is-swapping');
+      pencilTimer = window.setTimeout(() => {
+        apply();
+        pencilNote.classList.remove('is-swapping');
+      }, 75);
+    }
+  }
+  initPencil();
+
+  /* ==========================================================================
+     11 · R3: LIBRETO A DOS VOCES (Guion LECTOR. / TECTÉ. en blanco y negro)
+     ========================================================================== */
+  const SCRIPT_SCENES = {
+    acerca: {
+      ask: '¿Qué es exactamente este lugar?',
+      answer:
+        'Un estudio independiente donde el software se diseña con la calma de una imprenta y el rigor táctil de un buen instrumento.',
+    },
+    proyectos: {
+      ask: '¿Qué han fabricado en el taller?',
+      answer:
+        'Un laboratorio WebGL2 de 25 coreografías modulares y herramientas ligeras de lectura y lenguaje pensadas para concentrarse.',
+    },
+    servicios: {
+      ask: '¿Trabajan en encargos para otros?',
+      answer:
+        'Sí, en proyectos selectos: llevamos identidades dinámicas y sistemas de interfaz desde el primer trazo hasta el código de producción.',
+    },
+    contacto: {
+      ask: '¿Dónde les dejo una carta?',
+      answer:
+        'En hola@tecte.example. Respondemos personalmente en menos de cuarenta y ocho horas.',
+    },
+  };
+
+  let scriptLog = [
+    {
+      speaker: 'TECTÉ.',
+      isTecte: true,
+      text: 'Buen día. El papel está despejado.',
+    },
+  ];
+  const scriptAsked = new Set();
+
+  function renderScript() {
+    if (!scriptLines || !scriptPrompt) return;
+    scriptLines.innerHTML = '';
+
+    for (const cue of scriptLog) {
+      const row = document.createElement('div');
+      row.className = 'script-cue';
+      const sp = document.createElement('span');
+      sp.className =
+        'script-speaker' + (cue.isTecte ? ' script-speaker--tecte' : '');
+      sp.textContent = cue.speaker;
+      const speech = document.createElement('p');
+      speech.className = 'script-speech';
+      speech.textContent = cue.text;
+      row.append(sp, speech);
+      scriptLines.appendChild(row);
+    }
+
+    scriptPrompt.innerHTML = '';
+    const sp = document.createElement('span');
+    sp.className = 'script-speaker';
+    sp.textContent = 'LECTOR.';
+
+    const choices = document.createElement('div');
+    choices.className = 'script-choices';
+
+    const remaining = Object.keys(SCRIPT_SCENES).filter(
+      (k) => !scriptAsked.has(k)
+    );
+
+    if (remaining.length === 0) {
+      const resetBtn = document.createElement('button');
+      resetBtn.type = 'button';
+      resetBtn.className = 'script-choice';
+      resetBtn.textContent = '(volver a abrir la escena ↺)';
+      resetBtn.addEventListener('click', () => {
+        scriptAsked.clear();
+        scriptLog = [scriptLog[0]];
+        renderScript();
+      });
+      choices.appendChild(resetBtn);
+    } else {
+      for (const key of remaining) {
+        const sc = SCRIPT_SCENES[key];
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'script-choice';
+        btn.textContent = sc.ask;
+        btn.addEventListener('click', () => {
+          scriptAsked.add(key);
+          scriptLog.push({ speaker: 'LECTOR.', isTecte: false, text: sc.ask });
+          scriptLog.push({
+            speaker: 'TECTÉ.',
+            isTecte: true,
+            text: sc.answer,
+          });
+          renderScript();
+        });
+        choices.appendChild(btn);
+      }
+    }
+
+    scriptPrompt.append(sp, choices);
+  }
+  renderScript();
+
+  /* ==========================================================================
+     12 · R3: APARATO CRÍTICO / NOTAS AL PIE VIVAS (tinta negra pura)
+     ========================================================================== */
+  const FOOTNOTES_DATA = [
+    {
+      num: '1',
+      word: 'software silencioso',
+      note: 'Interfaces pensadas sobre papel blanco #FFFFFF, donde ningún adorno compite con la lectura ni con la atención de quien las usa.',
+    },
+    {
+      num: '2',
+      word: 'objetos ópticos',
+      note: 'Nuestro motor WebGL2 de semitono vivo reúne 25 coreografías inspiradas en Karel Martens, Bruno Munari y Vera Molnár.',
+    },
+    {
+      num: '3',
+      word: 'sistemas a medida',
+      note: 'Dirección creativa e ingeniería de diseño para equipos que cuidan tanto la física de una transición como la arquitectura del código.',
+    },
+    {
+      num: '4',
+      word: 'correspondencia directa',
+      note: 'Escríbenos a hola@tecte.example con lo que tengas en mente; respondemos personalmente en menos de 48 horas.',
+    },
+  ];
+  const openFootnotes = new Set(['1']);
+
+  function renderFootnotes() {
+    if (!footnotesStem || !footnotesApparatus) return;
+    footnotesStem.innerHTML = '';
+
+    const parts = [
+      'Tecté cultiva ',
+      FOOTNOTES_DATA[0],
+      ', ',
+      FOOTNOTES_DATA[1],
+      ', ',
+      FOOTNOTES_DATA[2],
+      ' y ',
+      FOOTNOTES_DATA[3],
+      '.',
+    ];
+
+    for (const part of parts) {
+      if (typeof part === 'string') {
+        footnotesStem.appendChild(document.createTextNode(part));
+        continue;
+      }
+      const isOpen = openFootnotes.has(part.num);
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className = 'fn-call' + (isOpen ? ' is-open' : '');
+      btn.innerHTML = `${part.word}<sup>${part.num}</sup>`;
+      btn.addEventListener('click', () => {
+        if (isOpen && openFootnotes.size > 1) openFootnotes.delete(part.num);
+        else openFootnotes.add(part.num);
+        renderFootnotes();
+      });
+      footnotesStem.appendChild(btn);
+    }
+
+    footnotesApparatus.innerHTML = '';
+    for (const item of FOOTNOTES_DATA) {
+      if (!openFootnotes.has(item.num)) continue;
+      const row = document.createElement('div');
+      row.className = 'fn-entry';
+      row.innerHTML = `<span class="fn-num">[${item.num}]</span><p>${item.note}</p>`;
+      footnotesApparatus.appendChild(row);
+    }
+  }
+  renderFootnotes();
+
+  /* ==========================================================================
+     03 · Paleta de Comandos ⌘K + Coordinador de los 12 modos
      ========================================================================== */
   function getCommandItems() {
     const q = ((cmdInput && cmdInput.value) || '').trim().toLowerCase();
@@ -1683,7 +1694,6 @@ if (flightCanvas && heroTrack) {
         id: 'acerca',
         label: 'Ir a Acerca de',
         hint: '1',
-        ink: '#ff2a85',
         run: () => {
           setActiveNav('acerca', true);
           closeCommandPalette();
@@ -1693,7 +1703,6 @@ if (flightCanvas && heroTrack) {
         id: 'proyectos',
         label: 'Ir a Proyectos',
         hint: '2',
-        ink: '#ffc400',
         run: () => {
           setActiveNav('proyectos', true);
           closeCommandPalette();
@@ -1703,7 +1712,6 @@ if (flightCanvas && heroTrack) {
         id: 'servicios',
         label: 'Ir a Servicios',
         hint: '3',
-        ink: '#00c264',
         run: () => {
           setActiveNav('servicios', true);
           closeCommandPalette();
@@ -1713,7 +1721,6 @@ if (flightCanvas && heroTrack) {
         id: 'contacto',
         label: 'Ir a Contacto',
         hint: '4',
-        ink: '#0099ff',
         run: () => {
           setActiveNav('contacto', true);
           closeCommandPalette();
@@ -1725,7 +1732,6 @@ if (flightCanvas && heroTrack) {
           ? 'Correo copiado al portapapeles ✓'
           : 'Copiar correo hola@tecte.example',
         hint: '↵',
-        ink: '#141518',
         run: () => {
           if (navigator.clipboard && navigator.clipboard.writeText) {
             navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
@@ -1742,7 +1748,6 @@ if (flightCanvas && heroTrack) {
         id: 'open-lab',
         label: 'Abrir Laboratorio de 25 movimientos ↗',
         hint: 'Lab',
-        ink: '#8c929c',
         run: () => {
           window.location.href = 'index.html';
         },
@@ -1764,20 +1769,14 @@ if (flightCanvas && heroTrack) {
       btn.type = 'button';
       btn.className = 'cmd-row' + (idx === cmdFocusIdx ? ' is-focused' : '');
 
-      const left = document.createElement('span');
-      left.className = 'cmd-row-left';
-      const dot = document.createElement('span');
-      dot.className = 'cmd-row-dot';
-      dot.style.background = it.ink;
       const txt = document.createElement('span');
       txt.textContent = it.label;
-      left.append(dot, txt);
 
       const hint = document.createElement('span');
       hint.className = 'cmd-row-hint';
       hint.textContent = it.hint;
 
-      btn.append(left, hint);
+      btn.append(txt, hint);
       btn.addEventListener('pointerenter', () => {
         cmdFocusIdx = idx;
         const rows = cmdList.querySelectorAll('.cmd-row');
@@ -1837,12 +1836,15 @@ if (flightCanvas && heroTrack) {
     const modeId = NAV_STYLES[activeStyleIdx].id;
     if (telescopicStage)
       telescopicStage.hidden = !(navVisible && modeId === 'telescopic');
-    if (queneauStage)
-      queneauStage.hidden = !(navVisible && modeId === 'queneau');
     if (borgesStage) borgesStage.hidden = !(navVisible && modeId === 'borges');
-    if (galleyStage) galleyStage.hidden = !(navVisible && modeId === 'galley');
     if (proofStage) proofStage.hidden = !(navVisible && modeId === 'proof');
-    if (zuiStage) zuiStage.hidden = !(navVisible && modeId === 'zui');
+    if (densityStage)
+      densityStage.hidden = !(navVisible && modeId === 'density');
+    if (zettelStage) zettelStage.hidden = !(navVisible && modeId === 'zettel');
+    if (pencilStage) pencilStage.hidden = !(navVisible && modeId === 'pencil');
+    if (scriptStage) scriptStage.hidden = !(navVisible && modeId === 'script');
+    if (footnotesStage)
+      footnotesStage.hidden = !(navVisible && modeId === 'footnotes');
     renderMatuschakDeck();
     syncSidenoteGloss();
   }
@@ -1907,7 +1909,7 @@ if (flightCanvas && heroTrack) {
     navDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = '01–05 Ganadores · 06–10 Ronda 2 ([ ])';
+    heading.textContent = '01–07 Finalistas · 08–12 Ronda 3 ([ ])';
     navDrawer.appendChild(heading);
 
     NAV_STYLES.forEach((st, idx) => {
@@ -2040,10 +2042,6 @@ if (flightCanvas && heroTrack) {
       hideMatuschakPreview();
       sidenotePinnedId = '';
       syncSidenoteGloss();
-      if (NAV_STYLES[activeStyleIdx].id === 'zui' && zuiNodeId !== 'root') {
-        const cur = ZUI_TREE[zuiNodeId];
-        zoomToZuiNode((cur && cur.parent) || 'root', 'out');
-      }
     }
   });
 

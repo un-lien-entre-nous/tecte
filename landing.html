@@ -15,22 +15,22 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Commissioner:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=22" />
+    <link rel="stylesheet" href="landing.css?v=23" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
     <canvas id="tecte-flight" aria-hidden="true"></canvas>
 
-    <!-- Cabecera flotante SIN FONDO -->
+    <!-- Cabecera flotante SIN FONDO (sobriedad monocroma: el color vive en Tecté) -->
     <header
       class="sticky-nav"
       id="sticky-nav"
       aria-label="Navegación principal"
       data-visible="false"
-      data-nav-style="queneau"
+      data-nav-style="density"
     >
       <nav class="sticky-nav-inner" id="sticky-nav-inner">
         <!-- Pastilla fantasma compartida (01 · Cursor Fantasma) -->
@@ -47,7 +47,6 @@
             class="nav-pill is-active"
             data-nav="acerca"
             data-index="0"
-            data-ink="pink"
           >
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Acerca de</span>
@@ -60,7 +59,6 @@
             class="nav-pill"
             data-nav="proyectos"
             data-index="1"
-            data-ink="yellow"
           >
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Proyectos</span>
@@ -83,7 +81,6 @@
             class="nav-pill"
             data-nav="servicios"
             data-index="2"
-            data-ink="green"
           >
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Servicios</span>
@@ -96,7 +93,6 @@
             class="nav-pill"
             data-nav="contacto"
             data-index="3"
-            data-ink="blue"
           >
             <span class="nav-sec-mark" aria-hidden="true">§</span>
             <span class="nav-label">Contacto</span>
@@ -155,7 +151,7 @@
       hidden
     ></section>
 
-    <!-- 05 · CAMPEÓN R1: Frase Telescópica (prosa plegable viva) -->
+    <!-- 05 · FINALISTA R1: Frase Telescópica -->
     <section
       class="telescopic-stage"
       id="telescopic-stage"
@@ -173,23 +169,7 @@
       </button>
     </section>
 
-    <!-- 06 · R2: Tiras de Queneau (Oulipo / libro cortado en tiras combinatorias) -->
-    <section
-      class="queneau-stage"
-      id="queneau-stage"
-      aria-label="Tiras combinatorias de Queneau"
-      hidden
-    >
-      <div class="queneau-book" id="queneau-book"></div>
-      <div class="queneau-foot">
-        <span class="queneau-code" id="queneau-code">pliego 1 · 1 · 1</span>
-        <button type="button" class="queneau-shuffle" id="queneau-shuffle">
-          barajar tiras ↻
-        </button>
-      </div>
-    </section>
-
-    <!-- 07 · R2: Senderos que se Bifurcan (Borges / diálogo vivo que se escribe en el papel) -->
+    <!-- 06 · FINALISTA R2: Senderos que se Bifurcan (Borges) -->
     <section
       class="borges-stage"
       id="borges-stage"
@@ -200,17 +180,7 @@
       <div class="borges-forks" id="borges-forks"></div>
     </section>
 
-    <!-- 08 · R2: Entrelínea de Galera (separar los renglones de plomo para leer entre líneas) -->
-    <section
-      class="galley-stage"
-      id="galley-stage"
-      aria-label="Lectura entre líneas de galera"
-      hidden
-    >
-      <div class="galley-lines" id="galley-lines"></div>
-    </section>
-
-    <!-- 09 · R2: Prueba de Galera / Fe de Erratas (marcas de corrector ‸ que reescriben el texto) -->
+    <!-- 07 · FINALISTA R2: Prueba de Erratas ‸ (un solo carmín de corrector + tinta negra) -->
     <section
       class="proof-stage"
       id="proof-stage"
@@ -221,15 +191,62 @@
       <div class="proof-margin" id="proof-margin"></div>
     </section>
 
-    <!-- 10 · R2: Zoom SemánticoGigante (Jef Raskin / Bret Victor ZUI: entrar dentro de las palabras) -->
+    <!-- 08 · R3: Regulador de Densidad (de haiku de 4 palabras a carta completa) -->
     <section
-      class="zui-stage"
-      id="zui-stage"
-      aria-label="Zoom semántico en las palabras"
+      class="density-stage"
+      id="density-stage"
+      aria-label="Regulador de densidad de lectura"
       hidden
     >
-      <div class="zui-crumbs" id="zui-crumbs"></div>
-      <div class="zui-viewport" id="zui-viewport"></div>
+      <div class="density-scale" id="density-scale" role="tablist"></div>
+      <div class="density-body" id="density-body"></div>
+    </section>
+
+    <!-- 09 · R3: Fichero Zettelkasten (Luhmann 1a -> 1a1 -> 1b en tinta negra pura) -->
+    <section
+      class="zettel-stage"
+      id="zettel-stage"
+      aria-label="Fichero ramificado de Luhmann"
+      hidden
+    >
+      <div class="zettel-trail" id="zettel-trail"></div>
+      <article class="zettel-card" id="zettel-card"></article>
+    </section>
+
+    <!-- 10 · R3: Margen de Lápiz (un párrafo limpio + llave marginal manuscrita en grafito) -->
+    <section
+      class="pencil-stage"
+      id="pencil-stage"
+      aria-label="Párrafo con anotaciones de lápiz al margen"
+      hidden
+    >
+      <div class="pencil-layout">
+        <p class="pencil-text" id="pencil-text"></p>
+        <aside class="pencil-note" id="pencil-note" aria-live="polite"></aside>
+      </div>
+    </section>
+
+    <!-- 11 · R3: Libreto a Dos Voces (diálogo tipográfico LECTOR / TECTÉ) -->
+    <section
+      class="script-stage"
+      id="script-stage"
+      aria-label="Libreto a dos voces"
+      hidden
+    >
+      <div class="script-lines" id="script-lines"></div>
+      <div class="script-prompt" id="script-prompt"></div>
+    </section>
+
+    <!-- 12 · R3: Aparato Crítico / Notas al Pie Vivas (Nabokov / DFW en tinta negra) -->
+    <section
+      class="footnotes-stage"
+      id="footnotes-stage"
+      aria-label="Texto con notas al pie desplegables"
+      hidden
+    >
+      <p class="footnotes-stem" id="footnotes-stem"></p>
+      <hr class="footnotes-rule" />
+      <div class="footnotes-apparatus" id="footnotes-apparatus"></div>
     </section>
 
     <!-- 03 · Paleta de comandos instantánea sin latencia (⌘K) -->
@@ -262,7 +279,7 @@
         class="nav-lab-drawer"
         id="nav-lab-drawer"
         role="region"
-        aria-label="Ronda 2 · Interfaces literarias"
+        aria-label="Ronda 3 · Sobriedad editorial"
         hidden
       ></div>
 
@@ -293,9 +310,9 @@
             aria-expanded="false"
             aria-controls="nav-lab-drawer"
           >
-            <span class="nav-lab-code" id="nav-active-code">06</span>
+            <span class="nav-lab-code" id="nav-active-code">08</span>
             <span class="nav-lab-title" id="nav-active-title"
-              >Tiras de Queneau</span
+              >Regulador de Densidad</span
             >
             <span class="nav-lab-chev" aria-hidden="true">▴</span>
           </button>
@@ -313,17 +330,14 @@
     </aside>
 
     <main>
-      <!-- Pista de scroll fijada: el periódico permanece a pantalla completa durante toda la metamorfosis -->
       <div class="hero-track" id="hero">
         <section class="hero-sticky" aria-label="Tecté">
           <h1 class="sr-only">Tecté</h1>
         </section>
       </div>
-
-      <!-- Espacio blanco limpio al scrollear -->
       <div class="white-stage" aria-hidden="true"></div>
     </main>
 
-    <script type="module" src="js/landing.js?v=22"></script>
+    <script type="module" src="js/landing.js?v=23"></script>
   </body>
 </html>
