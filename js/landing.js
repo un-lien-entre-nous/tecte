@@ -640,6 +640,9 @@ const garamondRight = hasDOM ? document.getElementById('garamond-right') : null;
 const garamondReply = hasDOM ? document.getElementById('garamond-reply') : null;
 const garamondForm = hasDOM ? document.getElementById('garamond-form') : null;
 const garamondInput = hasDOM ? document.getElementById('garamond-input') : null;
+const garamondIncognito = hasDOM
+  ? document.getElementById('garamond-incognito')
+  : null;
 const garamondGreeting = hasDOM
   ? document.getElementById('garamond-greeting')
   : null;
@@ -760,8 +763,7 @@ if (flightCanvas && heroTrack) {
 
   function syncSidenoteGloss() {
     if (!sidenoteGloss || !sidenoteContent) return;
-    const modeId = NAV_STYLES[activeStyleIdx].id;
-    if ((modeId !== 'sidenote' && modeId !== 'garamond') || !navVisible) {
+    if (NAV_STYLES[activeStyleIdx].id !== 'sidenote' || !navVisible) {
       sidenoteGloss.dataset.open = 'false';
       return;
     }
@@ -772,11 +774,6 @@ if (flightCanvas && heroTrack) {
     }
     const note = MATUSCHAK_NOTES[targetId];
     if (!note) return;
-
-    sidenoteGloss.style.top =
-      modeId === 'garamond'
-        ? 'calc(clamp(54px, 13.5vh, 134px) + clamp(168px, 20vh, 212px))'
-        : '';
 
     const setCopy = () => {
       const numEl = document.getElementById('sn-num');
@@ -1749,77 +1746,155 @@ if (flightCanvas && heroTrack) {
   renderFootnotes();
 
   /* ==========================================================================
-     13 · EXPERIMENTO EB GARAMOND: “Je m’appelle [Tecté] et toi comment t’appelles-tu?”
+     13 · EXPERIMENTO EB GARAMOND: correspondencia propia en primera persona
      ========================================================================== */
-  let garamondReplyOpen = false;
+  let garamondAnswered = false;
   let garamondVisitorName = '';
+  let garamondActiveTopic = '';
+  let garamondPsTimer = 0;
 
-  function renderGaramondGreeting() {
+  function getGaramondPsHtml(topic, cleanName) {
+    if (topic === 'escritos') {
+      return '<span class="garamond-ps-label">P.-S. —</span>En los escritos conviven ensayos breves, ficción y apuntes propios con textos enviados desde cualquier parte, lejos del ruido acumulativo.';
+    }
+    if (topic === 'medios') {
+      return `<span class="garamond-ps-label">P.-S. —</span>Llamamos medios a instrumentos físicos o digitales que abren paso sin encerrar a quien los usa. Hoy está sobre la mesa <a class="garamond-word-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>.`;
+    }
+    if (topic === 'colaboradores') {
+      return cleanName
+        ? `<span class="garamond-ps-label">P.-S. —</span>Tú también cuentas aquí, <em>${cleanName}</em>: cualquier lector externo puede enviar un escrito franco y sin relleno para autopublicarlo junto al resto.`
+        : '<span class="garamond-ps-label">P.-S. —</span>Aunque prefieras el incógnito, la mesa sigue abierta: cualquier lector puede enviar un texto franco y sin relleno para autopublicarlo aquí.';
+    }
+    return '';
+  }
+
+  function resetToGaramondForm(focusNow = true) {
+    garamondAnswered = false;
+    garamondActiveTopic = '';
+    if (garamondForm) garamondForm.hidden = false;
+    if (garamondGreeting) garamondGreeting.hidden = true;
+    if (garamondInput) {
+      garamondInput.value = garamondVisitorName;
+      if (focusNow) {
+        requestAnimationFrame(() => {
+          garamondInput.focus();
+          garamondInput.select();
+        });
+      }
+    }
+  }
+
+  function renderGaramondExchange() {
     if (!garamondGreeting) return;
     garamondGreeting.innerHTML = '';
 
-    const line = document.createElement('p');
-    line.innerHTML = `<em>Enchanté, ${garamondVisitorName.replace(/[<>&"]/g, '')}.</em>`;
+    const cleanName = garamondVisitorName.replace(/[<>&"]/g, '');
 
-    const linksRow = document.createElement('div');
-    linksRow.className = 'garamond-greeting-links';
+    const visitorBtn = document.createElement('button');
+    visitorBtn.type = 'button';
+    visitorBtn.className = 'garamond-visitor-line';
+    visitorBtn.title = 'Cambiar nombre';
+    visitorBtn.textContent = cleanName
+      ? `— Je m’appelle ${cleanName}.`
+      : '— (de incógnito)';
+    visitorBtn.addEventListener('click', () => resetToGaramondForm(true));
 
-    const items = [
-      { id: 'herramientas', label: 'Herramientas', sup: '1' },
-      { id: 'escritos', label: 'Escritos', sup: '2' },
-    ];
+    const replyP = document.createElement('p');
+    replyP.className = 'garamond-tecte-reply';
 
-    items.forEach((it) => {
-      const b = document.createElement('button');
-      b.type = 'button';
-      b.className =
-        'garamond-door-btn' + (sidenotePinnedId === it.id ? ' is-active' : '');
-      b.innerHTML = `${it.label}<sup>${it.sup}</sup>`;
+    const salutation = cleanName
+      ? `— <em>Enchanté, ${cleanName}.</em> `
+      : '— <em>Enchanté, inconnu.</em> ';
+
+    replyP.innerHTML =
+      salutation +
+      'Aquí decimos apenas lo justo para dejarle aire a lo que ocurre afuera: publicamos ' +
+      '<button type="button" class="garamond-word-btn" data-gtopic="escritos">escritos</button> abiertos al mundo, armamos ' +
+      '<button type="button" class="garamond-word-btn" data-gtopic="medios">medios</button> autónomos —hoy puedes abrir ' +
+      `<a class="garamond-word-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 ↗</a>` +
+      '— y dejamos la puerta abierta a ' +
+      '<button type="button" class="garamond-word-btn" data-gtopic="colaboradores">colaboradores</button> de cualquier lugar.';
+
+    const psEl = document.createElement('p');
+    psEl.className = 'garamond-ps';
+    psEl.hidden = !garamondActiveTopic;
+    if (garamondActiveTopic) {
+      psEl.innerHTML = getGaramondPsHtml(garamondActiveTopic, cleanName);
+    }
+
+    const topicBtns = Array.from(replyP.querySelectorAll('[data-gtopic]'));
+    const syncTopicButtons = () => {
+      for (const b of topicBtns) {
+        b.classList.toggle(
+          'is-selected',
+          b.dataset.gtopic === garamondActiveTopic
+        );
+      }
+    };
+    syncTopicButtons();
+
+    for (const b of topicBtns) {
       b.addEventListener('click', () => {
-        sidenotePinnedId = sidenotePinnedId === it.id ? '' : it.id;
-        renderGaramondGreeting();
-        syncSidenoteGloss();
-      });
-      linksRow.appendChild(b);
-    });
+        const next =
+          garamondActiveTopic === b.dataset.gtopic ? '' : b.dataset.gtopic;
+        const wasOpen = Boolean(garamondActiveTopic);
+        garamondActiveTopic = next;
+        syncTopicButtons();
 
-    garamondGreeting.append(line, linksRow);
+        clearTimeout(garamondPsTimer);
+        if (!next) {
+          psEl.hidden = true;
+          psEl.innerHTML = '';
+          return;
+        }
+        if (!wasOpen) {
+          psEl.innerHTML = getGaramondPsHtml(next, cleanName);
+          psEl.hidden = false;
+        } else {
+          psEl.classList.add('is-swapping');
+          garamondPsTimer = window.setTimeout(() => {
+            psEl.innerHTML = getGaramondPsHtml(next, cleanName);
+            psEl.classList.remove('is-swapping');
+          }, 75);
+        }
+      });
+    }
+
+    garamondGreeting.append(visitorBtn, replyP, psEl);
+  }
+
+  function submitGaramondIdentity(nameStr) {
+    garamondVisitorName = nameStr.trim();
+    garamondAnswered = true;
+    garamondActiveTopic = '';
+    if (garamondForm) garamondForm.hidden = true;
+    if (garamondGreeting) {
+      renderGaramondExchange();
+      garamondGreeting.hidden = false;
+    }
   }
 
   function syncGaramondStage() {
     if (!garamondReply) return;
     const isGaramond = NAV_STYLES[activeStyleIdx].id === 'garamond';
-    garamondReply.hidden = !(navVisible && isGaramond && garamondReplyOpen);
-  }
-
-  if (garamondRight) {
-    garamondRight.addEventListener('click', () => {
-      if (NAV_STYLES[activeStyleIdx].id !== 'garamond') return;
-      garamondReplyOpen = true;
-      garamondVisitorName = '';
-      sidenotePinnedId = '';
-      syncSidenoteGloss();
-      if (garamondForm) garamondForm.hidden = false;
-      if (garamondGreeting) garamondGreeting.hidden = true;
-      syncGaramondStage();
-      if (garamondInput) {
-        garamondInput.value = '';
-        requestAnimationFrame(() => garamondInput.focus());
-      }
-    });
+    garamondReply.hidden = !(navVisible && isGaramond);
+    if (navVisible && isGaramond) {
+      if (garamondForm) garamondForm.hidden = garamondAnswered;
+      if (garamondGreeting) garamondGreeting.hidden = !garamondAnswered;
+    }
   }
 
   if (garamondForm) {
     garamondForm.addEventListener('submit', (e) => {
       e.preventDefault();
       const val = ((garamondInput && garamondInput.value) || '').trim();
-      if (!val) return;
-      garamondVisitorName = val;
-      garamondForm.hidden = true;
-      if (garamondGreeting) {
-        renderGaramondGreeting();
-        garamondGreeting.hidden = false;
-      }
+      submitGaramondIdentity(val);
+    });
+  }
+
+  if (garamondIncognito) {
+    garamondIncognito.addEventListener('click', () => {
+      submitGaramondIdentity('');
     });
   }
 
@@ -2005,9 +2080,6 @@ if (flightCanvas && heroTrack) {
         link.classList.toggle('is-active', link.dataset.nav === activeNavId);
       }
     }
-    if (item.id !== 'garamond') {
-      garamondReplyOpen = false;
-    }
     syncLiteraryStagesVisibility();
 
     requestAnimationFrame(() => {
@@ -2157,17 +2229,35 @@ if (flightCanvas && heroTrack) {
       setDrawerOpen(false);
       hideMatuschakPreview();
       const modeId = NAV_STYLES[activeStyleIdx].id;
-      if (modeId === 'sidenote' || modeId === 'garamond') {
+      if (modeId === 'sidenote') {
         sidenotePinnedId = '';
-        garamondReplyOpen = false;
         for (const link of navLinks) link.classList.remove('is-active');
-        syncGaramondStage();
         syncSidenoteGloss();
+      } else if (modeId === 'garamond' && garamondAnswered) {
+        if (garamondActiveTopic) {
+          garamondActiveTopic = '';
+          renderGaramondExchange();
+        } else {
+          resetToGaramondForm(false);
+        }
       }
       return;
     }
 
     if (isTyping) return;
+
+    if (
+      navVisible &&
+      NAV_STYLES[activeStyleIdx].id === 'garamond' &&
+      !garamondAnswered &&
+      garamondInput &&
+      e.key.length === 1 &&
+      e.key !== '[' &&
+      e.key !== ']'
+    ) {
+      garamondInput.focus();
+      return;
+    }
 
     if (e.key === '/' && NAV_STYLES[activeStyleIdx].id === 'command') {
       e.preventDefault();

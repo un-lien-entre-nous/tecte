@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Commissioner:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400..600;1,400..500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=30" />
+    <link rel="stylesheet" href="landing.css?v=31" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -93,14 +93,12 @@
           </button>
 
           <!-- 13 · Experimento EB Garamond (lado derecho del logo 1% Molnár) -->
-          <button
-            type="button"
+          <span
             class="garamond-phrase garamond-phrase--right"
             id="garamond-right"
-            title="Responder"
           >
             et toi comment t’appelles-tu?
-          </button>
+          </span>
         </div>
       </nav>
 
@@ -250,26 +248,35 @@
       <div class="footnotes-apparatus" id="footnotes-apparatus"></div>
     </section>
 
-    <!-- 13 · Respuesta silenciosa opcional para “et toi comment t’appelles-tu?” -->
+    <!-- 13 · Diálogo literario propio en EB Garamond (independiente de 04) -->
     <section
-      class="garamond-reply"
+      class="garamond-dialogue"
       id="garamond-reply"
-      aria-label="Respuesta en francés"
+      aria-label="Diálogo con Tecté"
       hidden
     >
       <form class="garamond-form" id="garamond-form">
+        <span class="garamond-dash" aria-hidden="true">— Je m’appelle</span>
         <label class="sr-only" for="garamond-input">Tu nombre</label>
         <input
           type="text"
           class="garamond-input"
           id="garamond-input"
           placeholder="…"
-          maxlength="36"
+          maxlength="32"
           autocomplete="off"
           spellcheck="false"
         />
+        <button
+          type="button"
+          class="garamond-incognito"
+          id="garamond-incognito"
+        >
+          o pasar de incógnito
+        </button>
       </form>
-      <div class="garamond-greeting" id="garamond-greeting" hidden></div>
+
+      <div class="garamond-exchange" id="garamond-greeting" hidden></div>
     </section>
 
     <!-- 03 · Paleta de comandos instantánea sin latencia (⌘K) -->
@@ -365,6 +372,6 @@
       </div>
     </main>
 
-    <script type="module" src="js/landing.js?v=30"></script>
+    <script type="module" src="js/landing.js?v=31"></script>
   </body>
 </html>
