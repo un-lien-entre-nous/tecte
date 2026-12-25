@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Tecté — Tools (1409) y Works (Tecté, Contributors)."
+      content="Tecté — del latín tēctē: escritos breves y herramientas silenciosas sobre la página blanca."
     />
     <title>Tecté</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Commissioner:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=24" />
+    <link rel="stylesheet" href="landing.css?v=25" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -30,7 +30,7 @@
       id="sticky-nav"
       aria-label="Navegación principal"
       data-visible="false"
-      data-nav-style="density"
+      data-nav-style="rauno"
     >
       <nav class="sticky-nav-inner" id="sticky-nav-inner">
         <!-- Pastilla fantasma compartida (01 · Cursor Fantasma) -->
@@ -43,13 +43,13 @@
 
         <div class="nav-side nav-side--left">
           <a
-            href="#tools"
+            href="#herramientas"
             class="nav-pill is-active"
-            data-nav="tools"
+            data-nav="herramientas"
             data-index="0"
           >
             <span class="nav-sec-mark" aria-hidden="true">§</span>
-            <span class="nav-label">Tools</span>
+            <span class="nav-label">Herramientas</span>
             <sup class="nav-sup" aria-hidden="true">1</sup>
             <kbd class="nav-kbd" aria-hidden="true">1</kbd>
           </a>
@@ -65,23 +65,23 @@
 
         <div class="nav-side nav-side--right">
           <a
-            href="#works"
+            href="#escritos"
             class="nav-pill"
-            data-nav="works"
+            data-nav="escritos"
             data-index="1"
           >
             <span class="nav-sec-mark" aria-hidden="true">§</span>
-            <span class="nav-label">Works</span>
+            <span class="nav-label">Escritos</span>
             <sup class="nav-sup" aria-hidden="true">2</sup>
             <kbd class="nav-kbd" aria-hidden="true">2</kbd>
           </a>
 
-          <!-- Disparador de paleta de comandos (03 · Atajos & Comando ⌘K) -->
+          <!-- Disparador de paleta de comandos (03 · Atajos y Comando ⌘K) -->
           <button
             type="button"
             class="cmd-trigger"
             id="cmd-trigger"
-            aria-label="Abrir paleta de comandos (⌘K)"
+            aria-label="Abrir paleta de navegación (⌘K)"
             title="Buscar o saltar (⌘K o /)"
           >
             <kbd>⌘K</kbd>
@@ -89,7 +89,7 @@
         </div>
       </nav>
 
-      <!-- Previsualización flotante origin-aware (02 · Notas Apiladas Matuschak) -->
+      <!-- Previsualización flotante (02 · Notas Apiladas) -->
       <div
         class="matuschak-preview"
         id="matuschak-preview"
@@ -98,7 +98,7 @@
       >
         <div class="matuschak-preview-head">
           <span class="matuschak-preview-sec" id="mp-sec">§ 01</span>
-          <strong id="mp-title">Tools</strong>
+          <strong id="mp-title">Herramientas</strong>
         </div>
         <p id="mp-body"></p>
         <span class="matuschak-preview-hint">Clic para apilar nota ↓</span>
@@ -118,6 +118,14 @@
         </div>
       </div>
     </header>
+
+    <!-- 01 y 03 · Pliego editorial limpio bajo Herramientas / Escritos -->
+    <section
+      class="editorial-sheet"
+      id="editorial-sheet"
+      aria-label="Lectura de la sección"
+      hidden
+    ></section>
 
     <!-- 02 · Mesa horizontal de notas apiladas (Andy Matuschak) -->
     <section
@@ -286,9 +294,9 @@
             aria-expanded="false"
             aria-controls="nav-lab-drawer"
           >
-            <span class="nav-lab-code" id="nav-active-code">08</span>
+            <span class="nav-lab-code" id="nav-active-code">01</span>
             <span class="nav-lab-title" id="nav-active-title"
-              >Regulador de Densidad</span
+              >Cursor Fantasma</span
             >
             <span class="nav-lab-chev" aria-hidden="true">▴</span>
           </button>
@@ -314,6 +322,6 @@
       <div class="white-stage" aria-hidden="true"></div>
     </main>
 
-    <script type="module" src="js/landing.js?v=24"></script>
+    <script type="module" src="js/landing.js?v=25"></script>
   </body>
 </html>

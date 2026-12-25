@@ -378,8 +378,11 @@ export class LandingExactChoreographer extends WordChoreographer {
 }
 
 /* ============================================================================
-   Catálogo: 01–07 Finalistas + 08–12 Ronda 3 (Tinta sobria: el color vive en Tecté)
+   Catálogo: 01–07 Finalistas + 08–12 Ronda 3 (en español puro, sin fricción)
    ============================================================================ */
+const URL_LECTOR_1409 =
+  'https://un-lien-entre-nous.github.io/mil-cuatrocientos-nueve/';
+
 const NAV_STYLES = [
   {
     id: 'rauno',
@@ -396,13 +399,13 @@ const NAV_STYLES = [
   {
     id: 'command',
     code: '03',
-    title: 'Atajos & Comando ⌘K',
-    ref: 'rauno.me / Raycast · finalista',
+    title: 'Atajos y Comando ⌘K',
+    ref: 'teclado directo · finalista',
   },
   {
     id: 'sidenote',
     code: '04',
-    title: 'Glosa & Hilo',
+    title: 'Glosa e Hilo',
     ref: 'Matuschak / Tufte · finalista',
   },
   {
@@ -421,31 +424,31 @@ const NAV_STYLES = [
     id: 'proof',
     code: '07',
     title: 'Prueba de Erratas ‸ ★',
-    ref: 'Finalista R2 · una sola tinta carmín de corrector',
+    ref: 'Finalista R2 · corrección limpia en carmín',
   },
   {
     id: 'density',
     code: '08',
     title: 'Regulador de Densidad',
-    ref: 'R3 · de 4 palabras a carta completa',
+    ref: 'R3 · de la etimología al texto completo',
   },
   {
     id: 'zettel',
     code: '09',
     title: 'Fichero Zettelkasten',
-    ref: 'R3 · Niklas Luhmann [1 → 1a → 1a1]',
+    ref: 'R3 · fichas enlazadas [1 → 1a → 1b]',
   },
   {
     id: 'pencil',
     code: '10',
     title: 'Margen de Lápiz',
-    ref: 'R3 · un párrafo continuo + glosa en grafito',
+    ref: 'R3 · un párrafo continuo + glosa al margen',
   },
   {
     id: 'script',
     code: '11',
     title: 'Libreto a Dos Voces',
-    ref: 'R3 · guion tipográfico LECTOR / TECTÉ',
+    ref: 'R3 · diálogo LECTOR / TECTÉ',
   },
   {
     id: 'footnotes',
@@ -455,56 +458,113 @@ const NAV_STYLES = [
   },
 ];
 
+const EDITORIAL_SECTIONS = {
+  herramientas: {
+    epigraph:
+      'Del adverbio latino <em>tēctē</em> —decir de modo velado, sin palabras de más—. Como el libro de páginas blancas de Ulises Carrión, tras apartar el ruido queda el lenguaje.',
+    lead: 'Aquí reunimos medios, nunca fines ni productos cerrados: instrumentos sencillos —de papel o de código— con los que se llega a una lectura o a una obra.',
+    entries: [
+      {
+        title: '1409 · Mil cuatrocientos nueve',
+        tag: 'extensión y lector móvil',
+        html: `Traduce palabras y oraciones directamente dentro del propio renglón que estás leyendo, sin ventanas emergentes que tapen la página ni rompan la atención. Cuenta además con su propio <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector limpio para celular ↗</a>.`,
+      },
+      {
+        title: 'Papel, fichas y pliegues',
+        tag: 'medios físicos',
+        html: 'No toda herramienta habita una pantalla: aquí caben también métodos para ordenar fichas físicas de lectura o una plantilla en origami para plegar un soporte donde sostenerlas sobre la mesa.',
+      },
+    ],
+  },
+  escritos: {
+    epigraph:
+      'Del adverbio latino <em>tēctē</em> —decir de modo velado, sin palabras de más—. Como el libro de páginas blancas de Ulises Carrión, tras apartar el ruido queda el lenguaje.',
+    lead: 'Espacio editorial de textos breves que comprimen lo meramente cuantitativo —lo que solo acumula datos— hasta quedarse con lo esencial. De estas páginas suelen nacer después las herramientas.',
+    entries: [
+      {
+        title: 'Escritos de Tecté',
+        tag: 'textos propios',
+        html: 'Ensayos breves, apuntes y observaciones publicados desde el núcleo del proyecto.',
+      },
+      {
+        title: 'Colaboradores',
+        tag: 'autopublicación abierta',
+        html: 'Abierto a todo lector: cualquier persona puede enviar un escrito y aparecer aquí, siempre que su texto dialogue con la búsqueda de brevedad y silencio de Tecté.',
+      },
+    ],
+  },
+};
+
 const MATUSCHAK_NOTES = {
-  tools: {
+  raiz: {
+    num: '0.',
+    sec: '§ 00',
+    short: 'Tecté',
+    title: 'Tecté (del latín tēctē)',
+    preview:
+      'Hablar con discreción y sin exceso: reducir lo cuantitativo a piezas breves sobre la página blanca.',
+    body: 'Tēctē significa en latín «de modo velado, resguardado». Igual que el libro de blancura absoluta del que hablaba Ulises Carrión, Tecté aparta el ruido utilitario para que permanezca solo el lenguaje.',
+    links: [
+      { id: 'herramientas', label: 'Explorar § 01 Herramientas →' },
+      { id: 'escritos', label: 'Explorar § 02 Escritos →' },
+    ],
+  },
+  herramientas: {
     num: '1.',
     sec: '§ 01',
-    short: 'Tools',
-    title: 'Tools',
-    preview: 'Herramientas de Tecté: 1409.',
-    body: 'Tools reúne las herramientas de Tecté. Actualmente incluye 1409.',
-    links: [{ id: '1409', label: 'Abrir nota: Tools / 1409 →' }],
+    short: 'Herramientas',
+    title: 'Herramientas (medios, no fines)',
+    preview:
+      'Instrumentos físicos o digitales para obrar y leer en calma: fichas de papel, origami y 1409.',
+    body: 'Llamamos herramientas a aquello que sirve de medio silencioso para alcanzar otra cosa: desde cómo llevar fichas físicas o plegar en origami un soporte de mesa, hasta programas sin estridencia como 1409.',
+    htmlGloss: `Medios, no resultados cerrados: desde fichas físicas y soportes de origami hasta <strong>1409</strong>, extensión y <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector móvil ↗</a> que traduce dentro del propio renglón sin ventanas emergentes.`,
+    links: [{ id: '1409', label: 'Abrir nota: § 01.1 · 1409 →' }],
   },
   '1409': {
     num: '1.1',
     sec: '§ 01.1',
     short: '1409',
-    title: '1409',
-    preview: 'Tools / 1409.',
-    body: '1409 — herramienta dentro de la rama Tools de Tecté.',
-    links: [{ id: 'works', label: 'Ver rama relacionada: § 02 Works →' }],
+    title: '1409 · Mil cuatrocientos nueve',
+    preview:
+      'Traducción directa dentro del renglón, sin ventanas flotantes, con lector propio para celular.',
+    body: 'En vez de abrir recuadros encima de lo que lees, 1409 traduce palabras y oraciones en su mismo sitio dentro del párrafo —un toque alterna entre el original y tu idioma— e incluye un lector limpio para móvil.',
+    extUrl: URL_LECTOR_1409,
+    extLabel: 'Abrir lector Mil cuatrocientos nueve ↗',
+    links: [{ id: 'escritos', label: 'Pasar a § 02 Escritos →' }],
   },
-  works: {
+  escritos: {
     num: '2.',
     sec: '§ 02',
-    short: 'Works',
-    title: 'Works',
-    preview: 'Obras y créditos de Tecté: Tecté y Contributors.',
-    body: 'Works agrupa la obra principal de Tecté y a sus Contributors.',
+    short: 'Escritos',
+    title: 'Escritos (donde germinan las ideas)',
+    preview:
+      'Trabajos editoriales breves: textos propios de Tecté y autopublicación abierta de colaboradores.',
+    body: 'Antes de existir una herramienta suele haber una idea escrita con brevedad. Aquí conviven los textos firmados por Tecté con las aportaciones abiertas de cualquier lector.',
+    htmlGloss:
+      'Cuaderno editorial donde germinan las herramientas: reúne textos propios <strong>de Tecté</strong> y escritos autopublicados por <strong>colaboradores</strong> afines a esta búsqueda de brevedad.',
     links: [
-      { id: 'tecte', label: 'Abrir nota: Works / Tecté →' },
-      { id: 'contributors', label: 'Abrir nota: Works / Contributors →' },
+      { id: 'de_tecte', label: 'Abrir nota: § 02.1 Escritos de Tecté →' },
+      { id: 'colaboradores', label: 'Abrir nota: § 02.2 Colaboradores →' },
     ],
   },
-  tecte: {
+  de_tecte: {
     num: '2.1',
     sec: '§ 02.1',
-    short: 'Tecté',
-    title: 'Tecté',
-    preview: 'Works / Tecté.',
-    body: 'Tecté — proyecto principal dentro de la rama Works.',
-    links: [
-      { id: 'contributors', label: 'Ver también: Works / Contributors →' },
-    ],
+    short: 'De Tecté',
+    title: 'Escritos de Tecté',
+    preview: 'Ensayos breves y apuntes publicados por el propio equipo.',
+    body: 'Textos oficiales del proyecto que intentan comprimir información dispersa o meramente cuantitativa en lecturas breves y perdurables.',
+    links: [{ id: 'colaboradores', label: 'Ver § 02.2 Colaboradores →' }],
   },
-  contributors: {
+  colaboradores: {
     num: '2.2',
     sec: '§ 02.2',
-    short: 'Contributors',
-    title: 'Contributors',
-    preview: 'Works / Contributors.',
-    body: 'Contributors — personas y colaboradores que forman parte de Works.',
-    links: [{ id: 'tools', label: 'Volver a: § 01 Tools →' }],
+    short: 'Colaboradores',
+    title: 'Colaboradores (autopublicación abierta)',
+    preview:
+      'Cualquier persona puede enviar un escrito afín a la filosofía de Tecté.',
+    body: 'Los colaboradores son el público mismo: cualquier lector puede enviar un texto propio y publicarlo en este espacio, siempre que esté orientado a la sobriedad y al espíritu de Tecté.',
+    links: [{ id: 'herramientas', label: 'Volver a § 01 Herramientas →' }],
   },
 };
 
@@ -517,6 +577,9 @@ const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
 const raunoGhost = hasDOM ? document.getElementById('rauno-ghost') : null;
 const matuschakPreview = hasDOM
   ? document.getElementById('matuschak-preview')
+  : null;
+const editorialSheet = hasDOM
+  ? document.getElementById('editorial-sheet')
   : null;
 const matuschakDeck = hasDOM
   ? document.getElementById('matuschak-deck')
@@ -599,9 +662,9 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca en el primer contendiente de la Ronda 3 (08 · Regulador de Densidad, índice 7)
-  let activeStyleIdx = 7;
-  let activeNavId = 'tools';
+  // Arranca en 01 · Cursor Fantasma con pliego editorial limpio debajo
+  let activeStyleIdx = 0;
+  let activeNavId = 'herramientas';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
   let raunoIsWarm = false;
@@ -609,9 +672,10 @@ if (flightCanvas && heroTrack) {
   let mpCooldownTimer = 0;
   let mpIsWarm = false;
   let sidenoteCurrentId = '';
-  let sidenotePinnedId = '';
+  let sidenotePinnedId = 'herramientas';
   let sidenoteSwapTimer = 0;
-  const stackedNoteIds = [];
+  let editorialSwapTimer = 0;
+  const stackedNoteIds = ['raiz', 'herramientas'];
 
   let cmdOpen = false;
   let cmdFocusIdx = 0;
@@ -706,8 +770,13 @@ if (flightCanvas && heroTrack) {
       const numEl = document.getElementById('sn-num');
       const txtEl = document.getElementById('sn-text');
       if (numEl) numEl.textContent = note.num;
-      if (txtEl) txtEl.textContent = note.body;
+      if (txtEl) {
+        if (note.htmlGloss) txtEl.innerHTML = note.htmlGloss;
+        else txtEl.textContent = note.body;
+      }
     };
+
+    sidenoteGloss.style.pointerEvents = 'auto';
 
     if (sidenoteGloss.dataset.open !== 'true') {
       setCopy();
@@ -775,6 +844,50 @@ if (flightCanvas && heroTrack) {
     else mpIntentTimer = window.setTimeout(() => apply(false), 100);
   }
 
+  function renderEditorialSheet(animateSwap = false) {
+    if (!editorialSheet) return;
+    const modeId = NAV_STYLES[activeStyleIdx].id;
+    const show =
+      navVisible && (modeId === 'rauno' || modeId === 'command');
+    editorialSheet.hidden = !show;
+    if (!show) return;
+
+    const sec =
+      EDITORIAL_SECTIONS[activeNavId] || EDITORIAL_SECTIONS.herramientas;
+    const paint = () => {
+      const entriesHtml = sec.entries
+        .map(
+          (en) => `
+          <article class="editorial-entry">
+            <div class="editorial-entry-head">
+              <h3 class="editorial-entry-title">${en.title}</h3>
+              <span class="editorial-entry-tag">${en.tag}</span>
+            </div>
+            <p>${en.html}</p>
+          </article>
+        `
+        )
+        .join('');
+
+      editorialSheet.innerHTML = `
+        <p class="editorial-epigraph">${sec.epigraph}</p>
+        <p class="editorial-lead">${sec.lead}</p>
+        <div class="editorial-entries">${entriesHtml}</div>
+      `;
+    };
+
+    if (!animateSwap) {
+      paint();
+    } else {
+      clearTimeout(editorialSwapTimer);
+      editorialSheet.classList.add('is-switching');
+      editorialSwapTimer = window.setTimeout(() => {
+        paint();
+        editorialSheet.classList.remove('is-switching');
+      }, 75);
+    }
+  }
+
   function renderMatuschakDeck() {
     if (!matuschakDeck) return;
     const show =
@@ -816,6 +929,15 @@ if (flightCanvas && heroTrack) {
       p.textContent = note.body;
 
       card.append(top, h3, p);
+      if (note.extUrl) {
+        const extA = document.createElement('a');
+        extA.href = note.extUrl;
+        extA.target = '_blank';
+        extA.rel = 'noopener';
+        extA.className = 'matuschak-note-link';
+        extA.textContent = note.extLabel;
+        card.appendChild(extA);
+      }
       for (const lnk of note.links || []) {
         const linkBtn = document.createElement('button');
         linkBtn.type = 'button';
@@ -823,7 +945,7 @@ if (flightCanvas && heroTrack) {
         linkBtn.textContent = lnk.label;
         linkBtn.addEventListener('click', () => {
           stackMatuschakNote(lnk.id);
-          if (lnk.id === 'tools' || lnk.id === 'works') {
+          if (lnk.id === 'herramientas' || lnk.id === 'escritos') {
             setActiveNav(lnk.id, false);
           }
         });
@@ -848,43 +970,61 @@ if (flightCanvas && heroTrack) {
   }
 
   /* ==========================================================================
-     05 · FINALISTA R1: FRASE TELESCÓPICA (árbol exacto de Tecté.mm)
+     05 · FINALISTA R1: FRASE TELESCÓPICA (prosa natural sin costuras)
      ========================================================================== */
   const teleOpenSet = new Set();
 
   const TELE_TREE = [
-    'Tecté reúne ',
+    'Tecté —del latín ',
     {
-      id: 'tools',
-      label: 'Tools',
+      id: 'tecte_lat',
+      label: 'tēctē',
       children: [
-        'Tools — ',
+        'tēctē, decir de modo velado y sin palabras de más, cerca del libro blanco de Ulises Carrión',
+      ],
+    },
+    '— busca en la página despejada lo que permanece cuando se aparta el ruido: ',
+    {
+      id: 'escritos',
+      label: 'escritos breves',
+      children: [
+        'escritos donde germinan las ideas, firmados ',
         {
-          id: '1409',
-          label: '1409',
-          children: ['1409 (herramienta dentro de Tools)'],
+          id: 'de_tecte',
+          label: 'por Tecté',
+          children: [
+            'por Tecté para comprimir lo meramente cuantitativo hasta dejar solo lenguaje',
+          ],
         },
-        ' —',
+        ' o enviados por ',
+        {
+          id: 'colaboradores',
+          label: 'colaboradores',
+          children: [
+            'colaboradores —cualquier lector que autopublique aquí un texto afín a esta búsqueda de brevedad—',
+          ],
+        },
       ],
     },
     ' y ',
     {
-      id: 'works',
-      label: 'Works',
+      id: 'herramientas',
+      label: 'herramientas silenciosas',
       children: [
-        'Works — ',
+        'herramientas concebidas como medios y no como fines —desde un pliegue en origami para sostener fichas de papel hasta ',
         {
-          id: 'tecte',
-          label: 'Tecté',
-          children: ['Tecté (obra principal dentro de Works)'],
+          id: '1409',
+          label: '1409',
+          children: [
+            '1409, extensión y ',
+            {
+              extUrl: URL_LECTOR_1409,
+              label: 'lector móvil ↗',
+            },
+            ' que traduce palabras y oraciones dentro del propio renglón, sin ventanas emergentes',
+          ],
         },
-        ' y ',
-        {
-          id: 'contributors',
-          label: 'Contributors',
-          children: ['Contributors (colaboradores dentro de Works)'],
-        },
-        ' —',
+        '—',
       ],
     },
     '.',
@@ -894,6 +1034,17 @@ if (flightCanvas && heroTrack) {
     for (const node of nodes) {
       if (typeof node === 'string') {
         container.appendChild(document.createTextNode(node));
+        continue;
+      }
+
+      if (node.extUrl) {
+        const a = document.createElement('a');
+        a.href = node.extUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'inline-ext-link';
+        a.textContent = node.label;
+        container.appendChild(a);
         continue;
       }
 
@@ -943,53 +1094,58 @@ if (flightCanvas && heroTrack) {
   renderTelescopicProse();
 
   /* ==========================================================================
-     06 · FINALISTA R2: SENDEROS QUE SE BIFURCAN (árbol exacto de Tecté.mm)
+     06 · FINALISTA R2: SENDEROS QUE SE BIFURCAN (conversación fluida en español)
      ========================================================================== */
   const BORGES_GRAPH = {
     root: {
-      opening: 'Tecté · Landing Page.',
+      opening:
+        'Tecté proviene del latín tēctē: hablar de modo velado, resguardado, sin decir de más. Después del blanco de la página queda el lenguaje.',
       forks: [
-        { label: 'Tools', next: 'tools' },
-        { label: 'Works', next: 'works' },
+        { label: '¿Qué entienden por herramientas?', next: 'herramientas' },
+        { label: '¿Qué se publica en los escritos?', next: 'escritos' },
+        { label: '¿Qué relación guarda con el libro en blanco?', next: 'carrion' },
       ],
     },
-    tools: {
-      reply: 'Rama Tools.',
+    carrion: {
+      reply:
+        'Ulises Carrión escribió que todo libro del arte nuevo busca el libro de blancura absoluta, del mismo modo que todo poema busca el silencio. Tecté intenta comprimir lo cuantitativo —lo que solo sirve— en piezas breves.',
       forks: [
-        { label: '1409', next: '1409' },
-        { label: 'Explorar Works', next: 'works' },
-        { label: 'Volver a Tecté ↺', action: 'reset' },
+        { label: 'Ver las herramientas nacidas de esa idea', next: 'herramientas' },
+        { label: 'Ir a los escritos y colaboradores', next: 'escritos' },
+      ],
+    },
+    herramientas: {
+      reply:
+        'Son medios, nunca resultados cerrados: instrumentos con los que se alcanza otra cosa. Cabe desde un método para ordenar fichas de cartulina o una plantilla de origami para sostenerlas en la mesa, hasta un programa como 1409.',
+      forks: [
+        { label: '¿Cómo traduce 1409 sin ventanas emergentes?', next: '1409' },
+        { label: 'Explorar los escritos donde nacen estas ideas', next: 'escritos' },
       ],
     },
     '1409': {
-      reply: 'Tools / 1409.',
+      reply:
+        '1409 traduce palabras y oraciones directamente dentro del renglón que estás leyendo —un toque alterna entre el idioma original y el tuyo— y cuenta con Mil cuatrocientos nueve, su propio lector limpio para celular.',
       forks: [
-        { label: 'Ir a Works', next: 'works' },
-        { label: 'Volver a Tecté ↺', action: 'reset' },
+        { label: 'Abrir el lector Mil cuatrocientos nueve ↗', action: 'open1409' },
+        { label: 'Ver los escritos y colaboradores', next: 'escritos' },
+        { label: 'Volver al punto de partida ↺', action: 'reset' },
       ],
     },
-    works: {
-      reply: 'Rama Works.',
+    escritos: {
+      reply:
+        'Es el cuaderno editorial donde germinan las ideas antes de convertirse en herramientas. Conviven allí los textos propios de Tecté con los enviados por colaboradores.',
       forks: [
-        { label: 'Tecté', next: 'tecte' },
-        { label: 'Contributors', next: 'contributors' },
-        { label: 'Explorar Tools', next: 'tools' },
+        { label: '¿Quién puede publicar como colaborador?', next: 'colaboradores' },
+        { label: 'Ver las herramientas (1409, papel y origami)', next: 'herramientas' },
       ],
     },
-    tecte: {
-      reply: 'Works / Tecté.',
+    colaboradores: {
+      reply:
+        'Cualquier lector: la autopublicación está abierta a todo aquel que envíe un escrito orientado a la misma búsqueda de brevedad, claridad y silencio.',
       forks: [
-        { label: 'Ver Contributors', next: 'contributors' },
-        { label: 'Abrir Laboratorio de 25 movimientos ↗', action: 'lab' },
-        { label: 'Volver a Tecté ↺', action: 'reset' },
-      ],
-    },
-    contributors: {
-      reply: 'Works / Contributors.',
-      forks: [
-        { label: 'Ver Works / Tecté', next: 'tecte' },
-        { label: 'Ver Tools / 1409', next: '1409' },
-        { label: 'Volver a Tecté ↺', action: 'reset' },
+        { label: 'Conocer la herramienta 1409', next: '1409' },
+        { label: 'Abrir el taller tipográfico de 25 movimientos ↗', action: 'lab' },
+        { label: 'Volver al punto de partida ↺', action: 'reset' },
       ],
     },
   };
@@ -1037,6 +1193,10 @@ if (flightCanvas && heroTrack) {
       btn.textContent = fork.label;
 
       btn.addEventListener('click', () => {
+        if (fork.action === 'open1409') {
+          window.open(URL_LECTOR_1409, '_blank', 'noopener');
+          return;
+        }
         if (fork.action === 'lab') {
           window.location.href = 'index.html';
           return;
@@ -1063,40 +1223,48 @@ if (flightCanvas && heroTrack) {
   renderBorges();
 
   /* ==========================================================================
-     07 · FINALISTA R2: PRUEBA DE ERRATAS ‸ (árbol exacto de Tecté.mm)
+     07 · FINALISTA R2: PRUEBA DE ERRATAS ‸ (sustitución limpia sin palabras dobles)
      ========================================================================== */
   const PROOF_REVISIONS = [
     {
       id: 'r1',
-      code: '‸¹ 1409',
-      draft: 'Tools',
-      revised: 'Tools / 1409',
+      code: '‸¹',
+      draft: 'decir solo lo necesario',
+      revised:
+        'comprimir lo meramente cuantitativo en piezas breves, cerca del libro blanco de Ulises Carrión',
+      noteHtml:
+        '<strong>‸¹ Etimología —</strong> <em>Tēctē</em> (latín): de modo velado, resguardado; tras la página blanca queda el lenguaje.',
     },
     {
       id: 'r2',
-      code: '‸² Tecté',
-      draft: 'Works',
-      revised: 'Works / Tecté',
+      code: '‸²',
+      draft: 'herramientas discretas',
+      revised:
+        'medios y no fines —de un soporte en origami para fichas físicas a la traducción dentro del renglón de 1409—',
+      noteHtml: `<strong>‸² Herramientas —</strong> Incluye <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector móvil sin ventanas emergentes.`,
     },
     {
       id: 'r3',
-      code: '‸³ Contributors',
-      draft: 'créditos',
-      revised: 'Works / Contributors',
+      code: '‸³',
+      draft: 'un espacio de escritos',
+      revised:
+        'un cuaderno editorial con textos propios de Tecté y textos autopublicados por cualquier colaborador afín',
+      noteHtml:
+        '<strong>‸³ Escritos —</strong> Lugar abierto donde germinan las ideas, escrito tanto por Tecté como por lectores colaboradores.',
     },
   ];
-  const acceptedProofs = new Set(['r1']);
+  const acceptedProofs = new Set(['r1', 'r2', 'r3']);
 
   function renderProof() {
     if (!proofManuscript || !proofMargin) return;
     proofManuscript.innerHTML = '';
 
     const segments = [
-      'Tecté organiza su Landing Page en ',
+      'Tecté —del latín tēctē, hablar con mesura— busca ',
       PROOF_REVISIONS[0],
-      ', ',
+      ', reúne ',
       PROOF_REVISIONS[1],
-      ' y ',
+      ' y abre ',
       PROOF_REVISIONS[2],
       '.',
     ];
@@ -1110,47 +1278,60 @@ if (flightCanvas && heroTrack) {
       wrap.className = 'proof-mark';
       const isAccepted = acceptedProofs.has(seg.id);
 
-      const draftSpan = document.createElement('span');
-      draftSpan.className = isAccepted ? 'proof-strike' : '';
-      draftSpan.textContent = seg.draft;
-      wrap.appendChild(draftSpan);
-
-      if (isAccepted) {
-        wrap.appendChild(document.createTextNode(' '));
+      if (!isAccepted) {
+        const draftBtn = document.createElement('button');
+        draftBtn.type = 'button';
+        draftBtn.className = 'proof-draft-btn';
+        draftBtn.title = 'Desplegar nota del corrector';
+        draftBtn.innerHTML = `${seg.draft}<span class="proof-draft-caret">${seg.code}</span>`;
+        draftBtn.addEventListener('click', () => {
+          acceptedProofs.add(seg.id);
+          renderProof();
+        });
+        wrap.appendChild(draftBtn);
+      } else {
         const ins = document.createElement('span');
         ins.className = 'proof-inserted';
         ins.textContent = seg.revised;
         wrap.appendChild(ins);
+
+        const caret = document.createElement('button');
+        caret.type = 'button';
+        caret.className = 'proof-caret-btn';
+        caret.textContent = '↺';
+        caret.title = `Volver al borrador breve («${seg.draft}»)`;
+        caret.addEventListener('click', () => {
+          acceptedProofs.delete(seg.id);
+          renderProof();
+        });
+        wrap.appendChild(caret);
       }
 
-      const caret = document.createElement('button');
-      caret.type = 'button';
-      caret.className = 'proof-caret-btn';
-      caret.textContent = isAccepted ? '↺' : seg.code;
-      caret.title = isAccepted
-        ? 'Deshacer corrección'
-        : 'Aplicar marca de corrector';
-      caret.addEventListener('click', () => {
-        if (isAccepted) acceptedProofs.delete(seg.id);
-        else acceptedProofs.add(seg.id);
-        renderProof();
-      });
-      wrap.appendChild(caret);
       proofManuscript.appendChild(wrap);
     }
 
-    proofMargin.textContent = `galera corregida en carmín · ${acceptedProofs.size}/3 marcas aplicadas`;
+    const activeNotes = PROOF_REVISIONS.filter((r) => acceptedProofs.has(r.id))
+      .map(
+        (r) =>
+          `<div>${r.noteHtml} <span class="proof-cut-quote">(borrador: «${r.draft}»)</span></div>`
+      )
+      .join('');
+
+    proofMargin.innerHTML = `
+      ${activeNotes}
+      <div class="proof-margin-meta">prueba de galera en carmín · ${acceptedProofs.size}/3 lecturas desplegadas (pulsa ↺ para abreviar)</div>
+    `;
   }
   renderProof();
 
   /* ==========================================================================
-     08 · R3: REGULADOR DE DENSIDAD (niveles del árbol Tecté.mm)
+     08 · R3: REGULADOR DE DENSIDAD (4 escalas de lectura en español claro)
      ========================================================================== */
   const DENSITY_LEVELS = [
-    { label: 'raíz', mode: 'root' },
-    { label: 'ramas', mode: 'branches' },
-    { label: 'árbol', mode: 'tree' },
-    { label: 'índice', mode: 'index' },
+    { label: 'etimología', mode: 'etym' },
+    { label: 'una oración', mode: 'sentence' },
+    { label: 'dos espacios', mode: 'two' },
+    { label: 'lectura completa', mode: 'full' },
   ];
   let densityIdx = 2;
   let densityTimer = 0;
@@ -1189,18 +1370,19 @@ if (flightCanvas && heroTrack) {
     densityBody.innerHTML = '';
     const mode = DENSITY_LEVELS[densityIdx].mode;
 
-    if (mode === 'root') {
+    if (mode === 'etym') {
       const p = document.createElement('p');
       p.className = 'density-haiku';
-      p.textContent = 'Tecté.';
+      p.textContent = 'Tēctē (latín): decir de modo velado, sin exceso.';
       densityBody.appendChild(p);
       return;
     }
 
-    if (mode === 'branches') {
+    if (mode === 'sentence') {
       const p = document.createElement('p');
       p.className = 'density-sentence';
-      p.textContent = 'Landing Page: Tools y Works.';
+      p.textContent =
+        'Tras la blancura de la página queda el lenguaje: Tecté comprime lo cuantitativo en escritos breves y en herramientas concebidas como medios, no como fines.';
       densityBody.appendChild(p);
       return;
     }
@@ -1208,17 +1390,16 @@ if (flightCanvas && heroTrack) {
     const wrap = document.createElement('div');
     wrap.className = 'density-paragraphs';
 
-    if (mode === 'tree') {
+    if (mode === 'two') {
       wrap.innerHTML = `
-        <p><strong>Tools —</strong> 1409.</p>
-        <p><strong>Works —</strong> Tecté · Contributors.</p>
+        <p><strong>Herramientas —</strong> Medios físicos o digitales con los que llegar a una lectura limpia: desde cómo ordenar fichas de cartulina o plegar en origami un soporte de mesa, hasta <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector móvil que traduce palabras y oraciones dentro del propio renglón sin ventanas emergentes.</p>
+        <p><strong>Escritos —</strong> El cuaderno editorial donde germinan las ideas: textos oficiales <strong>de Tecté</strong> junto a escritos enviados y autopublicados libremente por <strong>colaboradores</strong> afines a esta búsqueda de brevedad.</p>
       `;
     } else {
       wrap.innerHTML = `
-        <p><strong>Tecté / Landing Page</strong></p>
-        <p><strong>Tools → 1409</strong> — Rama de herramientas.</p>
-        <p><strong>Works → Tecté</strong> — Obra principal.</p>
-        <p><strong>Works → Contributors</strong> — Colaboradores.</p>
+        <p>Ulises Carrión escribió que todo libro del arte nuevo busca el libro de blancura absoluta, del mismo modo que todo poema busca el silencio. <strong>Tecté</strong> —del adverbio latino <em>tēctē</em>, hablar veladamente y con mesura— nace en esa frontera: después del blanco está el lenguaje, y en él intentamos reducir lo meramente cuantitativo (eso que solo sirve) a cosas breves.</p>
+        <p>En <strong>Escritos</strong> conviven los textos propios de Tecté con la autopublicación abierta de colaboradores: cualquier lector puede enviar un texto y aparecer allí si comparte esta misma orientación. De esas páginas suelen brotar después las herramientas.</p>
+        <p>En <strong>Herramientas</strong> vive todo aquello que es un medio y no un producto cerrado: igual una guía para llevar fichas físicas de papel o un pliegue de origami para sostenerlas, que <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 (Mil cuatrocientos nueve) ↗</a>, nuestra extensión y lector para celular que traduce palabras y frases directamente en el renglón sin cubrir la página con ventanas.</p>
       `;
     }
     densityBody.appendChild(wrap);
@@ -1226,72 +1407,72 @@ if (flightCanvas && heroTrack) {
   initDensity();
 
   /* ==========================================================================
-     09 · R3: FICHERO ZETTELKASTEN (Luhmann sobre Tecté.mm: 1 → 1a/1b → hojas)
+     09 · R3: FICHERO ZETTELKASTEN (fichas enlazadas en prosa clara)
      ========================================================================== */
   const ZETTEL_SLIPS = {
     '1': {
-      code: 'Ficha 1 · Tecté / Landing Page',
+      code: 'Ficha 1 · Tecté (del latín tēctē)',
       parts: [
-        'Tecté se ramifica en ',
-        { ref: '1a', label: '1a · Tools' },
+        'Tēctē significa decir con reserva y mesura. Como el libro blanco de Ulises Carrión, apartamos el ruido cuantitativo para quedarnos con el lenguaje en dos espacios: ',
+        { ref: '1a', label: '1a · herramientas' },
         ' y ',
-        { ref: '1b', label: '1b · Works' },
+        { ref: '1b', label: '1b · escritos' },
         '.',
       ],
     },
     '1a': {
-      code: 'Ficha 1a · Tools',
+      code: 'Ficha 1a · Herramientas (medios, no resultados)',
       parts: [
-        'Rama Tools. Contiene ',
-        { ref: '1a1', label: '1a1 · 1409' },
+        'Aquí cabe todo medio silencioso con el que se llega a una obra o a una lectura despejada: ',
+        { ref: '1a1', label: '1a1 · fichas físicas y origami' },
+        ' o el traductor en el renglón ',
+        { ref: '1a2', label: '1a2 · 1409' },
         '. Volver a ',
-        { ref: '1', label: '1 · Tecté' },
+        { ref: '1', label: '1 · inicio' },
         '.',
       ],
     },
     '1a1': {
-      code: 'Ficha 1a1 · 1409',
+      code: 'Ficha 1a1 · Papel, fichas y origami',
       parts: [
-        '1409 pertenece a ',
-        { ref: '1a', label: '1a · Tools' },
-        '. Ver también ',
-        { ref: '1b', label: '1b · Works' },
+        'Una herramienta no tiene por qué ser código: puede ser una forma de organizar fichas físicas de lectura o una plantilla en origami para plegar el soporte que las sostiene en la mesa. Ver también ',
+        { ref: '1a2', label: '1a2 · 1409' },
+        '.',
+      ],
+    },
+    '1a2': {
+      code: 'Ficha 1a2 · 1409 (Mil cuatrocientos nueve)',
+      parts: [
+        'Extensión y ',
+        { extUrl: URL_LECTOR_1409, label: 'lector para móvil ↗' },
+        ' que traduce palabras y oraciones directamente dentro del párrafo, sin ventanas emergentes encima del texto. Ver ',
+        { ref: '1b', label: '1b · escritos' },
         '.',
       ],
     },
     '1b': {
-      code: 'Ficha 1b · Works',
+      code: 'Ficha 1b · Escritos (donde surgen las herramientas)',
       parts: [
-        'Rama Works. Contiene ',
-        { ref: '1b1', label: '1b1 · Tecté' },
-        ' y ',
-        { ref: '1b2', label: '1b2 · Contributors' },
-        '. Volver a ',
-        { ref: '1', label: '1 · Tecté' },
+        'Espacio editorial de piezas breves donde germinan las ideas. Reúne los textos propios ',
+        { ref: '1b1', label: '1b1 · de Tecté' },
+        ' y la autopublicación abierta de ',
+        { ref: '1b2', label: '1b2 · colaboradores' },
         '.',
       ],
     },
     '1b1': {
-      code: 'Ficha 1b1 · Tecté',
+      code: 'Ficha 1b1 · Escritos de Tecté',
       parts: [
-        'Tecté dentro de ',
-        { ref: '1b', label: '1b · Works' },
-        '. Ver también ',
-        { ref: '1b2', label: '1b2 · Contributors' },
-        ' o ',
-        { ref: '1a1', label: '1a1 · 1409' },
+        'Ensayos breves y apuntes firmados desde el proyecto para comprimir lo meramente utilitario hasta dejar solo lo esencial. Ver ',
+        { ref: '1b2', label: '1b2 · colaboradores' },
         '.',
       ],
     },
     '1b2': {
-      code: 'Ficha 1b2 · Contributors',
+      code: 'Ficha 1b2 · Colaboradores',
       parts: [
-        'Contributors dentro de ',
-        { ref: '1b', label: '1b · Works' },
-        '. Ver ',
-        { ref: '1b1', label: '1b1 · Tecté' },
-        ' o volver a ',
-        { ref: '1', label: '1 · Tecté' },
+        'Todo el público está invitado: cualquier persona puede enviar un escrito y autopublicarlo aquí si dialoga con la filosofía y la brevedad de Tecté. Volver a ',
+        { ref: '1', label: '1 · inicio' },
         '.',
       ],
     },
@@ -1339,6 +1520,14 @@ if (flightCanvas && heroTrack) {
     for (const part of slip.parts) {
       if (typeof part === 'string') {
         p.appendChild(document.createTextNode(part));
+      } else if (part.extUrl) {
+        const a = document.createElement('a');
+        a.href = part.extUrl;
+        a.target = '_blank';
+        a.rel = 'noopener';
+        a.className = 'inline-ext-link';
+        a.textContent = part.label;
+        p.appendChild(a);
       } else {
         const refBtn = document.createElement('button');
         refBtn.type = 'button';
@@ -1354,48 +1543,42 @@ if (flightCanvas && heroTrack) {
   renderZettel();
 
   /* ==========================================================================
-     10 · R3: MARGEN DE LÁPIZ (nodos exactos de Tecté.mm)
+     10 · R3: MARGEN DE LÁPIZ (párrafo continuo + glosa clara al margen)
      ========================================================================== */
   const PENCIL_NOTES = {
-    tools: {
-      head: 'Rama · Tools',
-      note: '“Landing Page → Tools → 1409.”',
+    tecte: {
+      head: 'Glosa · Del latín tēctē',
+      html: '“De modo velado, con reserva: acercarse al silencio del libro blanco de Ulises Carrión comprimiendo lo cuantitativo en cosas breves.”',
+    },
+    herramientas: {
+      head: 'Glosa · Herramientas (medios)',
+      html: '“No son productos finales, sino medios para obrar o leer: desde cómo ordenar fichas físicas de papel o plegarles un soporte en origami, hasta programas discretos.”',
     },
     '1409': {
-      head: 'Tools / 1409',
-      note: '“Herramienta perteneciente a Tools.”',
+      head: 'Glosa · 1409 (Mil cuatrocientos nueve)',
+      html: `“Extensión y <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector para celular ↗</a> que traduce palabras y oraciones dentro del propio renglón, sin ventanas emergentes.”`,
     },
-    works: {
-      head: 'Rama · Works',
-      note: '“Landing Page → Works → Tecté · Contributors.”',
-    },
-    tecte: {
-      head: 'Works / Tecté',
-      note: '“Obra principal dentro de Works.”',
-    },
-    contributors: {
-      head: 'Works / Contributors',
-      note: '“Colaboradores dentro de Works.”',
+    escritos: {
+      head: 'Glosa · Escritos y colaboradores',
+      html: '“Donde nacen las ideas: conviven textos oficiales de Tecté con escritos autopublicados por cualquier lector afín a esta filosofía.”',
     },
   };
-  let activePencilKey = 'tools';
+  let activePencilKey = '1409';
   let pencilTimer = 0;
 
   function initPencil() {
     if (!pencilText) return;
     pencilText.innerHTML = '';
     const pieces = [
-      'Tecté reúne ',
-      { key: 'tools', text: 'Tools' },
-      ' (',
+      'Desde la discreción del latín ',
+      { key: 'tecte', text: 'tēctē' },
+      ', este espacio reúne ',
+      { key: 'herramientas', text: 'herramientas concebidas como medios' },
+      ' —entre fichas de papel, pliegues de origami y la traducción en el renglón de ',
       { key: '1409', text: '1409' },
-      ') y ',
-      { key: 'works', text: 'Works' },
-      ' (',
-      { key: 'tecte', text: 'Tecté' },
-      ' y ',
-      { key: 'contributors', text: 'Contributors' },
-      ').',
+      '— junto a un cuaderno abierto de ',
+      { key: 'escritos', text: 'escritos propios y de colaboradores' },
+      '.',
     ];
 
     const btns = [];
@@ -1432,7 +1615,7 @@ if (flightCanvas && heroTrack) {
     const item = PENCIL_NOTES[activePencilKey];
     if (!item) return;
     const apply = () => {
-      pencilNote.innerHTML = `<span class="pencil-note-head">${item.head}</span>${item.note}`;
+      pencilNote.innerHTML = `<span class="pencil-note-head">${item.head}</span>${item.html}`;
     };
     if (immediate) {
       apply();
@@ -1448,24 +1631,28 @@ if (flightCanvas && heroTrack) {
   initPencil();
 
   /* ==========================================================================
-     11 · R3: LIBRETO A DOS VOCES (árbol exacto de Tecté.mm)
+     11 · R3: LIBRETO A DOS VOCES (conversación real LECTOR. / TECTÉ.)
      ========================================================================== */
   const SCRIPT_SCENES = {
-    tools: {
-      ask: 'Tools',
-      answer: '1409.',
+    origen: {
+      ask: '¿Qué significa la palabra Tecté?',
+      answer:
+        'Viene del adverbio latino tēctē: de modo velado, resguardado, sin palabras de más. Después de la página en blanco queda el lenguaje, reducido a lo esencial.',
     },
-    works: {
-      ask: 'Works',
-      answer: 'Tecté y Contributors.',
+    herramientas: {
+      ask: '¿Qué guardan bajo el nombre de herramientas?',
+      answer:
+        'Medios, no resultados cerrados: desde cómo gestionar fichas físicas de cartulina o plegar en origami un soporte de mesa, hasta programas silenciosos.',
     },
-    '1409': {
-      ask: 'Tools / 1409',
-      answer: 'Herramienta dentro de Tools.',
+    catorce: {
+      ask: '¿Qué hace distinto a 1409?',
+      answer:
+        'Es una extensión y lector para celular (Mil cuatrocientos nueve) que traduce palabras y oraciones directamente dentro del renglón, sin ventanas emergentes que interrumpan la lectura.',
     },
-    contributors: {
-      ask: 'Works / Contributors',
-      answer: 'Colaboradores dentro de Works.',
+    escritos: {
+      ask: '¿Quién escribe en los trabajos editoriales?',
+      answer:
+        'Hay textos propios de Tecté y también autopublicación abierta: cualquier lector puede enviar un escrito y aparecer como colaborador si comparte esta búsqueda de brevedad.',
     },
   };
 
@@ -1473,7 +1660,7 @@ if (flightCanvas && heroTrack) {
     {
       speaker: 'TECTÉ.',
       isTecte: true,
-      text: 'Landing Page: Tools y Works.',
+      text: 'La página está en blanco. Pregunta solo lo que haga falta.',
     },
   ];
   const scriptAsked = new Set();
@@ -1512,7 +1699,7 @@ if (flightCanvas && heroTrack) {
       const resetBtn = document.createElement('button');
       resetBtn.type = 'button';
       resetBtn.className = 'script-choice';
-      resetBtn.textContent = '(volver a abrir la escena ↺)';
+      resetBtn.textContent = '(volver al silencio inicial ↺)';
       resetBtn.addEventListener('click', () => {
         scriptAsked.clear();
         scriptLog = [scriptLog[0]];
@@ -1545,31 +1732,40 @@ if (flightCanvas && heroTrack) {
   renderScript();
 
   /* ==========================================================================
-     12 · R3: APARATO CRÍTICO / NOTAS AL PIE VIVAS (árbol exacto de Tecté.mm)
+     12 · R3: APARATO CRÍTICO / NOTAS AL PIE VIVAS (prosa cristalina en español)
      ========================================================================== */
   const FOOTNOTES_DATA = [
     {
       num: '1',
-      word: 'Tools',
-      note: 'Tools → 1409.',
+      word: 'tēctē',
+      noteHtml:
+        'Adverbio latino (de <em>tegō</em>, cubrir o resguardar): hablar con mesura, diciendo lo justo. Como el libro blanco de Ulises Carrión, tras apartar el ruido queda el lenguaje.',
     },
     {
       num: '2',
-      word: 'Works',
-      note: 'Works → Tecté · Contributors.',
+      word: 'herramientas',
+      noteHtml: `Medios y no fines: desde ordenar fichas físicas o plegarles un soporte en origami hasta <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector móvil que traduce dentro del propio renglón sin ventanas emergentes.`,
+    },
+    {
+      num: '3',
+      word: 'escritos abiertos',
+      noteHtml:
+        'Trabajos editoriales donde germinan las herramientas: conviven textos propios de Tecté con la autopublicación abierta a cualquier colaborador cuyo texto busque esta misma brevedad.',
     },
   ];
-  const openFootnotes = new Set(['1', '2']);
+  const openFootnotes = new Set(['1', '2', '3']);
 
   function renderFootnotes() {
     if (!footnotesStem || !footnotesApparatus) return;
     footnotesStem.innerHTML = '';
 
     const parts = [
-      'Tecté se divide en ',
+      'Bajo el signo de ',
       FOOTNOTES_DATA[0],
-      ' y ',
+      ', Tecté comprime lo cuantitativo en ',
       FOOTNOTES_DATA[1],
+      ' y en ',
+      FOOTNOTES_DATA[2],
       '.',
     ];
 
@@ -1596,7 +1792,7 @@ if (flightCanvas && heroTrack) {
       if (!openFootnotes.has(item.num)) continue;
       const row = document.createElement('div');
       row.className = 'fn-entry';
-      row.innerHTML = `<span class="fn-num">[${item.num}]</span><p>${item.note}</p>`;
+      row.innerHTML = `<span class="fn-num">[${item.num}]</span><p>${item.noteHtml}</p>`;
       footnotesApparatus.appendChild(row);
     }
   }
@@ -1609,54 +1805,36 @@ if (flightCanvas && heroTrack) {
     const q = ((cmdInput && cmdInput.value) || '').trim().toLowerCase();
     const all = [
       {
-        id: 'tools',
-        label: 'Tools',
+        id: 'herramientas',
+        label: 'Ir a Herramientas (1409, fichas y origami)',
         hint: '1',
         run: () => {
-          setActiveNav('tools', true);
+          setActiveNav('herramientas', true);
           closeCommandPalette();
         },
       },
       {
-        id: 'tools-1409',
-        label: 'Tools / 1409',
-        hint: '↵',
+        id: 'abrir-1409',
+        label: 'Abrir lector 1409 · Mil cuatrocientos nueve ↗',
+        hint: '1409',
         run: () => {
-          setActiveNav('tools', true);
           closeCommandPalette();
+          window.open(URL_LECTOR_1409, '_blank', 'noopener');
         },
       },
       {
-        id: 'works',
-        label: 'Works',
+        id: 'escritos',
+        label: 'Ir a Escritos (De Tecté y Colaboradores)',
         hint: '2',
         run: () => {
-          setActiveNav('works', true);
-          closeCommandPalette();
-        },
-      },
-      {
-        id: 'works-tecte',
-        label: 'Works / Tecté',
-        hint: '↵',
-        run: () => {
-          setActiveNav('works', true);
-          closeCommandPalette();
-        },
-      },
-      {
-        id: 'works-contributors',
-        label: 'Works / Contributors',
-        hint: '↵',
-        run: () => {
-          setActiveNav('works', true);
+          setActiveNav('escritos', true);
           closeCommandPalette();
         },
       },
       {
         id: 'open-lab',
-        label: 'Abrir Laboratorio de 25 movimientos ↗',
-        hint: 'Lab',
+        label: 'Abrir taller tipográfico (25 movimientos) ↗',
+        hint: 'Taller',
         run: () => {
           window.location.href = 'index.html';
         },
@@ -1719,6 +1897,7 @@ if (flightCanvas && heroTrack) {
   }
 
   function setActiveNav(id, viaKeyboard = false) {
+    const changed = activeNavId !== id;
     activeNavId = id;
     if (viaKeyboard && stickyNav) {
       stickyNav.dataset.kbdTrigger = 'true';
@@ -1738,11 +1917,13 @@ if (flightCanvas && heroTrack) {
         window.setTimeout(() => link.classList.remove('is-morphing'), 140);
       }
     }
+    renderEditorialSheet(changed && !viaKeyboard);
     syncSidenoteGloss();
   }
 
   function syncLiteraryStagesVisibility() {
     const modeId = NAV_STYLES[activeStyleIdx].id;
+    renderEditorialSheet(false);
     if (telescopicStage)
       telescopicStage.hidden = !(navVisible && modeId === 'telescopic');
     if (borgesStage) borgesStage.hidden = !(navVisible && modeId === 'borges');
