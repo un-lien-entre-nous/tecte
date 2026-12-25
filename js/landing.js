@@ -382,7 +382,6 @@ export class LandingExactChoreographer extends WordChoreographer {
    ============================================================================ */
 const URL_LECTOR_1409 =
   'https://un-lien-entre-nous.github.io/mil-cuatrocientos-nueve/';
-const URL_BITACORA = 'https://escritura.social/un-lien-entre-nous/';
 
 const NAV_STYLES = [
   {
@@ -406,8 +405,8 @@ const NAV_STYLES = [
   {
     id: 'sidenote',
     code: '04',
-    title: 'Glosa e Hilo ★',
-    ref: 'Matuschak / Tufte · aire y sencillez',
+    title: 'Glosa ★',
+    ref: 'Matuschak / Tufte · centrada, sin hilo',
   },
   {
     id: 'telescopic',
@@ -485,7 +484,7 @@ const EDITORIAL_SECTIONS = {
       {
         title: 'De Tecté',
         tag: 'publicación propia',
-        html: `Textos firmados desde el proyecto — puede leerse el pulso actual en <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">nuestro cuaderno ↗</a>.`,
+        html: 'Textos, ensayos breves y narrativa firmados desde el proyecto.',
       },
       {
         title: 'Colaboradores',
@@ -544,7 +543,8 @@ const MATUSCHAK_NOTES = {
     body: 'Un lugar donde las ideas circulan hacia afuera antes de volverse objetos, escrito a varias manos entre el equipo y quien llega de fuera.',
     glossText:
       'Ensayos, narrativa y apuntes abiertos al mundo — escritos desde adentro y desde afuera.',
-    glossDoorsHtml: `<a class="sidenote-door-link" href="${URL_BITACORA}" target="_blank" rel="noopener">De Tecté ↗</a><span class="sidenote-door-note">·</span><span class="sidenote-door-note">Colaboradores (abierto al público)</span>`,
+    glossDoorsHtml:
+      '<span class="sidenote-door-note">De Tecté</span><span class="sidenote-door-note">·</span><span class="sidenote-door-note">Colaboradores (abierto al público)</span>',
     links: [
       { id: 'de_tecte', label: '§ 02.1 De Tecté →' },
       { id: 'colaboradores', label: '§ 02.2 Colaboradores →' },
@@ -557,8 +557,6 @@ const MATUSCHAK_NOTES = {
     title: 'De Tecté',
     preview: 'Cuentos, ensayos breves y notas publicadas desde el proyecto.',
     body: 'Textos propios sobre lenguaje, calle, objetos y vida cotidiana, escritos con economía verbal.',
-    extUrl: URL_BITACORA,
-    extLabel: 'Leer cuaderno actual ↗',
     links: [{ id: 'colaboradores', label: '§ 02.2 Colaboradores →' }],
   },
   colaboradores: {
@@ -749,28 +747,13 @@ if (flightCanvas && heroTrack) {
       sidenoteGloss.dataset.open = 'false';
       return;
     }
-    const targetId =
-      (hoveredNavPill && hoveredNavPill.dataset.nav) || sidenotePinnedId;
+    const targetId = sidenotePinnedId;
     if (!targetId) {
       sidenoteGloss.dataset.open = 'false';
       return;
     }
-    const pill = navLinks.find((el) => el.dataset.nav === targetId);
     const note = MATUSCHAK_NOTES[targetId];
-    if (!pill || !note) return;
-
-    const r = pill.getBoundingClientRect();
-    const glossW = sidenoteGloss.offsetWidth || 344;
-    const pillCenterX = r.left + r.width * 0.5;
-    const x = clamp(pillCenterX - glossW * 0.5, 18, vw - glossW - 18);
-    const stemOffset = clamp(pillCenterX - x, 20, glossW - 20);
-
-    sidenoteGloss.style.setProperty('--sn-x', `${Math.round(x)}px`);
-    sidenoteGloss.style.setProperty(
-      '--stem-offset',
-      `${Math.round(stemOffset)}px`
-    );
-    sidenoteGloss.style.top = `${Math.round(r.bottom + 2)}px`;
+    if (!note) return;
 
     const setCopy = () => {
       const numEl = document.getElementById('sn-num');
@@ -995,14 +978,7 @@ if (flightCanvas && heroTrack) {
         {
           id: 'de_tecte',
           label: 'en casa',
-          children: [
-            'en casa (vea ',
-            {
-              extUrl: URL_BITACORA,
-              label: 'nuestro cuaderno ↗',
-            },
-            ')',
-          ],
+          children: ['en casa —ensayos breves, narrativa y apuntes propios—'],
         },
         ' o enviados por ',
         {
@@ -1134,7 +1110,6 @@ if (flightCanvas && heroTrack) {
       reply:
         'Ensayos, ficción y observaciones sobre el mundo exterior. Conviven publicaciones propias con textos enviados libremente por colaboradores de cualquier lugar.',
       forks: [
-        { label: 'Leer el cuaderno actual ↗', action: 'openBlog' },
         { label: '¿Cómo funciona la apertura a colaboradores?', next: 'colaboradores' },
         { label: 'Ver las herramientas', next: 'herramientas' },
       ],
@@ -1196,10 +1171,6 @@ if (flightCanvas && heroTrack) {
           window.open(URL_LECTOR_1409, '_blank', 'noopener');
           return;
         }
-        if (fork.action === 'openBlog') {
-          window.open(URL_BITACORA, '_blank', 'noopener');
-          return;
-        }
         if (fork.action === 'lab') {
           window.location.href = 'index.html';
           return;
@@ -1249,7 +1220,8 @@ if (flightCanvas && heroTrack) {
       code: '‸³',
       draft: 'hablar en monólogo',
       revised: 'publicar escritos propios junto a colaboradores de cualquier parte',
-      noteHtml: `<strong>‸³ Escritos —</strong> Vea <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">el cuaderno actual ↗</a>; autopublicación abierta al público.`,
+      noteHtml:
+        '<strong>‸³ Escritos —</strong> Publicaciones de Tecté y autopublicación abierta al público.',
     },
   ];
   const acceptedProofs = new Set(['r1', 'r2', 'r3']);
@@ -1382,12 +1354,12 @@ if (flightCanvas && heroTrack) {
     if (mode === 'two') {
       wrap.innerHTML = `
         <p><strong>Herramientas —</strong> Medios en cualquier soporte para pensar, leer y obrar con autonomía. Hoy: <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>.</p>
-        <p><strong>Escritos —</strong> Ensayos, narrativa e ideas publicadas desde <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">casa ↗</a> y por colaboradores de cualquier lugar.</p>
+        <p><strong>Escritos —</strong> Ensayos, narrativa e ideas publicadas desde Tecté y por colaboradores de cualquier lugar.</p>
       `;
     } else {
       wrap.innerHTML = `
         <p><strong>Tecté</strong> —del latín <em>tēctē</em>, con mesura— parte de una idea simple: lo que merece compartirse gana fuerza cuando no está enterrado bajo ruido cuantitativo ni encerrado sobre sí mismo.</p>
-        <p>Por eso mira hacia dos frentes abiertos al exterior: <strong>Escritos</strong>, donde conviven textos propios (<a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">cuaderno actual ↗</a>) con la autopublicación libre de cualquier colaborador; y <strong>Herramientas</strong>, donde se publican medios concretos —físicos o digitales, como <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 ↗</a>— hechos para acompañar el oficio ajeno sin estorbar.</p>
+        <p>Por eso mira hacia dos frentes abiertos al exterior: <strong>Escritos</strong>, donde conviven textos propios con la autopublicación libre de cualquier colaborador; y <strong>Herramientas</strong>, donde se publican medios concretos —físicos o digitales, como <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 ↗</a>— hechos para acompañar el oficio ajeno sin estorbar.</p>
       `;
     }
     densityBody.appendChild(wrap);
@@ -1421,9 +1393,7 @@ if (flightCanvas && heroTrack) {
     '1b': {
       code: 'Ficha 1b · Escritos',
       parts: [
-        'Casa editorial abierta al mundo: textos propios en ',
-        { extUrl: URL_BITACORA, label: 'nuestro cuaderno ↗' },
-        ' junto a ',
+        'Casa editorial abierta al mundo: textos propios de Tecté junto a ',
         { ref: '1b1', label: '1b1 · colaboradores' },
         '.',
       ],
@@ -1516,7 +1486,7 @@ if (flightCanvas && heroTrack) {
     },
     escritos: {
       head: 'Escritos',
-      html: `“Textos que miran hacia el mundo exterior, desde <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">casa ↗</a> y desde colaboradores abiertos.”`,
+      html: '“Textos que miran hacia el mundo exterior, escritos desde Tecté y desde colaboradores abiertos.”',
     },
   };
   let activePencilKey = 'herramientas';
@@ -1599,7 +1569,8 @@ if (flightCanvas && heroTrack) {
     },
     escritos: {
       ask: '¿Y qué papel juega el exterior en los escritos?',
-      answerHtml: `Casi todo. Publicamos ensayos y ficción propios —vea <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">el cuaderno actual ↗</a>—, pero la puerta está abierta a colaboradores de cualquier parte que quieran autopublicar un texto franco y sin relleno.`,
+      answerHtml:
+        'Casi todo. Publicamos ensayos y ficción propios, pero la puerta está abierta a colaboradores de cualquier parte que quieran autopublicar un texto franco y sin relleno.',
     },
   };
 
@@ -1700,7 +1671,8 @@ if (flightCanvas && heroTrack) {
     {
       num: '2',
       word: 'escritos',
-      noteHtml: `Ensayos, narrativa y observaciones sobre el mundo — firmados desde <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">casa ↗</a> o enviados libremente por <strong>colaboradores</strong> de cualquier lugar.`,
+      noteHtml:
+        'Ensayos, narrativa y observaciones sobre el mundo — firmados desde Tecté o enviados libremente por <strong>colaboradores</strong> de cualquier lugar.',
     },
     {
       num: '3',
@@ -1925,7 +1897,15 @@ if (flightCanvas && heroTrack) {
     hideRaunoGhost();
     hideMatuschakPreview();
     closeCommandPalette();
-    sidenotePinnedId = item.id === 'sidenote' ? activeNavId : '';
+    if (item.id === 'sidenote') {
+      sidenotePinnedId = '';
+      for (const link of navLinks) link.classList.remove('is-active');
+    } else {
+      sidenotePinnedId = '';
+      for (const link of navLinks) {
+        link.classList.toggle('is-active', link.dataset.nav === activeNavId);
+      }
+    }
     syncLiteraryStagesVisibility();
 
     requestAnimationFrame(() => {
@@ -2085,8 +2065,11 @@ if (flightCanvas && heroTrack) {
     } else if (e.key === 'Escape') {
       setDrawerOpen(false);
       hideMatuschakPreview();
-      sidenotePinnedId = '';
-      syncSidenoteGloss();
+      if (NAV_STYLES[activeStyleIdx].id === 'sidenote') {
+        sidenotePinnedId = '';
+        for (const link of navLinks) link.classList.remove('is-active');
+        syncSidenoteGloss();
+      }
     }
   });
 
@@ -2096,30 +2079,33 @@ if (flightCanvas && heroTrack) {
       const modeId = NAV_STYLES[activeStyleIdx].id;
       if (modeId === 'rauno') showRaunoGhostOn(pill);
       else if (modeId === 'matuschak') openMatuschakPreviewFor(pill);
-      else if (modeId === 'sidenote') {
-        sidenotePinnedId = pill.dataset.nav;
-        setActiveNav(pill.dataset.nav, true);
-      }
     });
 
     pill.addEventListener('pointerleave', () => {
       if (hoveredNavPill === pill) hoveredNavPill = null;
       const modeId = NAV_STYLES[activeStyleIdx].id;
       if (modeId === 'matuschak') hideMatuschakPreview();
-      else if (modeId === 'sidenote') syncSidenoteGloss();
     });
 
     pill.addEventListener('click', (e) => {
       e.preventDefault();
       const id = pill.dataset.nav;
-      setActiveNav(id, false);
       const modeId = NAV_STYLES[activeStyleIdx].id;
+      if (modeId === 'sidenote') {
+        if (sidenotePinnedId === id) {
+          sidenotePinnedId = '';
+          for (const link of navLinks) link.classList.remove('is-active');
+          syncSidenoteGloss();
+        } else {
+          sidenotePinnedId = id;
+          setActiveNav(id, false);
+        }
+        return;
+      }
+      setActiveNav(id, false);
       if (modeId === 'matuschak') {
         hideMatuschakPreview();
         stackMatuschakNote(id);
-      } else if (modeId === 'sidenote') {
-        sidenotePinnedId = sidenotePinnedId === id ? '' : id;
-        syncSidenoteGloss();
       }
     });
   }

@@ -438,39 +438,28 @@ button:focus-visible {
   color: var(--ink);
 }
 
+@media (hover: hover) and (pointer: fine) {
+  .sticky-nav[data-nav-style='sidenote'][data-visible='true'] .nav-pill:hover {
+    color: var(--ink);
+  }
+}
+
 .sidenote-gloss {
   position: fixed;
-  top: 94px;
-  left: 0;
-  width: min(344px, calc(100vw - 36px));
-  padding-top: 6px;
+  top: clamp(166px, 21.5vh, 202px);
+  left: 50%;
+  width: min(400px, calc(100vw - 40px));
   pointer-events: none;
   opacity: 0;
-  transform: translate3d(var(--sn-x, 50vw), 0, 0);
-  transition: transform 200ms var(--ease-out), opacity 150ms var(--ease-out);
+  transform: translate3d(-50%, 5px, 0);
+  transition: transform 190ms var(--ease-out), opacity 150ms var(--ease-out);
   z-index: 47;
 }
 
 .sidenote-gloss[data-open='true'] {
   opacity: 1;
   pointer-events: auto;
-}
-
-.sidenote-stem {
-  display: block;
-  width: 1px;
-  height: 36px;
-  margin-left: var(--stem-offset, 50%);
-  margin-bottom: 13px;
-  background: rgba(20, 21, 24, 0.19);
-  transform: scaleY(0.4);
-  transform-origin: top center;
-  transition: transform 180ms var(--ease-out),
-    margin-left 190ms var(--ease-out);
-}
-
-.sidenote-gloss[data-open='true'] .sidenote-stem {
-  transform: scaleY(1);
+  transform: translate3d(-50%, 0, 0);
 }
 
 .sidenote-content {
@@ -1969,6 +1958,7 @@ button:focus-visible {
     gap: 18px;
   }
 
+  .sidenote-gloss,
   .editorial-sheet,
   .telescopic-stage,
   .borges-stage,
