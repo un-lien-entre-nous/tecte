@@ -1878,12 +1878,12 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   Escenario Hero fijado + lienzo blanco puro
+   Escenario Hero fijado: el periódico se disuelve a blanco puro al hacer scroll
    ========================================================================== */
 .hero-track {
   position: relative;
   width: 100%;
-  height: 245svh;
+  height: 240svh;
   background-color: var(--paper);
 }
 
@@ -1894,17 +1894,18 @@ button:focus-visible {
   height: 100svh;
   min-height: 540px;
   background-color: var(--paper);
+  overflow: hidden;
+}
+
+.hero-newspaper {
+  position: absolute;
+  inset: 0;
   background-image: url('assets/newspaper-1922.jpg?v=2');
   background-size: cover;
   background-position: center 22%;
   background-repeat: no-repeat;
-  overflow: hidden;
-}
-
-.white-stage {
-  min-height: 115svh;
-  width: 100%;
-  background: var(--paper);
+  pointer-events: none;
+  will-change: opacity;
 }
 
 @media (max-width: 1020px) {

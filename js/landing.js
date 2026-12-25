@@ -573,6 +573,9 @@ const MATUSCHAK_NOTES = {
 const hasDOM = typeof document !== 'undefined';
 const flightCanvas = hasDOM ? document.getElementById('tecte-flight') : null;
 const heroTrack = hasDOM ? document.getElementById('hero') : null;
+const heroNewspaper = hasDOM
+  ? document.getElementById('hero-newspaper')
+  : null;
 const stickyNav = hasDOM ? document.getElementById('sticky-nav') : null;
 const navInner = hasDOM ? document.getElementById('sticky-nav-inner') : null;
 const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
@@ -1868,9 +1871,9 @@ if (flightCanvas && heroTrack) {
 
   function scrollToRevealNavIfNeeded() {
     const y = window.scrollY || window.pageYOffset || 0;
-    if (y < pinDistance * 0.92) {
+    if (y < pinDistance * 0.9) {
       window.scrollTo({
-        top: Math.ceil(pinDistance * 1.04),
+        top: Math.ceil(pinDistance),
         behavior: reducedMotion ? 'auto' : 'smooth',
       });
     }
@@ -2222,6 +2225,13 @@ if (flightCanvas && heroTrack) {
     liveInks.dot[1] = baseInks.dot[1] + (1.0 - baseInks.dot[1]) * dotFade;
     liveInks.dot[2] = baseInks.dot[2] + (1.0 - baseInks.dot[2]) * dotFade;
 
+    if (heroNewspaper) {
+      const paperOpacity = 1.0 - smoothstep(0.1, 0.74, scrollT);
+      heroNewspaper.style.opacity = paperOpacity.toFixed(4);
+      heroNewspaper.style.visibility =
+        paperOpacity <= 0.002 ? 'hidden' : 'visible';
+    }
+
     choreographer.setScrollProgress(scrollT);
 
     renderer.setCustomGridFrame(
@@ -2239,16 +2249,12 @@ if (flightCanvas && heroTrack) {
     const dt = Math.min(0.05, (now - lastFrame) / 1000);
     lastFrame = now;
 
-    const y = window.scrollY || window.pageYOffset || 0;
-
     if (!reducedMotion) {
       time += dt;
       choreographer.stepViralMolnar(dt);
       const alpha = 1.0 - Math.exp(-dt * 11.5);
       smoothScrollT += (targetScrollT - smoothScrollT) * alpha;
-      if (y >= pinDistance) {
-        smoothScrollT = 1.0;
-      } else if (Math.abs(targetScrollT - smoothScrollT) < 0.0004) {
+      if (Math.abs(targetScrollT - smoothScrollT) < 0.0004) {
         smoothScrollT = targetScrollT;
       }
     } else {
