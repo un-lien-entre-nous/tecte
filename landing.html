@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Commissioner:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400..600;1,400..500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=31" />
+    <link rel="stylesheet" href="landing.css?v=32" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -92,7 +92,7 @@
             <kbd>⌘K</kbd>
           </button>
 
-          <!-- 13 · Experimento EB Garamond (lado derecho del logo 1% Molnár) -->
+          <!-- 13 · Frase EB Garamond junto al logo 1% Molnár -->
           <span
             class="garamond-phrase garamond-phrase--right"
             id="garamond-right"
@@ -101,6 +101,26 @@
           </span>
         </div>
       </nav>
+
+      <!-- 13 · Navegación sencilla estilo 04 debajo de la frase en EB Garamond -->
+      <div
+        class="garamond-subnav"
+        id="garamond-subnav"
+        aria-label="Secciones de Tecté"
+      >
+        <a
+          href="#herramientas"
+          class="garamond-subpill"
+          data-gnav="herramientas"
+        >
+          <span class="nav-label">Herramientas</span>
+          <sup class="nav-sup" aria-hidden="true">1</sup>
+        </a>
+        <a href="#escritos" class="garamond-subpill" data-gnav="escritos">
+          <span class="nav-label">Escritos</span>
+          <sup class="nav-sup" aria-hidden="true">2</sup>
+        </a>
+      </div>
 
       <!-- Previsualización flotante (02 · Notas Apiladas) -->
       <div
@@ -248,37 +268,6 @@
       <div class="footnotes-apparatus" id="footnotes-apparatus"></div>
     </section>
 
-    <!-- 13 · Diálogo literario propio en EB Garamond (independiente de 04) -->
-    <section
-      class="garamond-dialogue"
-      id="garamond-reply"
-      aria-label="Diálogo con Tecté"
-      hidden
-    >
-      <form class="garamond-form" id="garamond-form">
-        <span class="garamond-dash" aria-hidden="true">— Je m’appelle</span>
-        <label class="sr-only" for="garamond-input">Tu nombre</label>
-        <input
-          type="text"
-          class="garamond-input"
-          id="garamond-input"
-          placeholder="…"
-          maxlength="32"
-          autocomplete="off"
-          spellcheck="false"
-        />
-        <button
-          type="button"
-          class="garamond-incognito"
-          id="garamond-incognito"
-        >
-          o pasar de incógnito
-        </button>
-      </form>
-
-      <div class="garamond-exchange" id="garamond-greeting" hidden></div>
-    </section>
-
     <!-- 03 · Paleta de comandos instantánea sin latencia (⌘K) -->
     <div class="cmd-backdrop" id="cmd-backdrop" hidden>
       <div
@@ -342,7 +331,7 @@
           >
             <span class="nav-lab-code" id="nav-active-code">13</span>
             <span class="nav-lab-title" id="nav-active-title"
-              >Je m’appelle… ★</span
+              >Je m’appelle + 04 ★</span
             >
             <span class="nav-lab-chev" aria-hidden="true">▴</span>
           </button>
@@ -372,6 +361,6 @@
       </div>
     </main>
 
-    <script type="module" src="js/landing.js?v=31"></script>
+    <script type="module" src="js/landing.js?v=32"></script>
   </body>
 </html>
