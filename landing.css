@@ -201,8 +201,162 @@ button:focus-visible {
 .nav-sup,
 .nav-kbd,
 .cmd-trigger,
-.rauno-ghost {
+.rauno-ghost,
+.garamond-phrase {
   display: none;
+}
+
+/* ==========================================================================
+   13 · Experimento EB Garamond: “Je m’appelle [Tecté] et toi comment t’appelles-tu?”
+   ========================================================================== */
+.sticky-nav[data-nav-style='garamond'] {
+  padding-top: calc(clamp(54px, 13.5vh, 134px) + env(safe-area-inset-top, 0px));
+}
+
+.sticky-nav[data-nav-style='garamond'] .sticky-nav-inner {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(10px, 1.25vw, 18px);
+}
+
+.sticky-nav[data-nav-style='garamond'] .nav-pill,
+.sticky-nav[data-nav-style='garamond'] .cmd-trigger {
+  display: none;
+}
+
+.sticky-nav[data-nav-style='garamond'] .nav-brand-slot {
+  position: relative;
+  top: -8px;
+  width: clamp(162px, 15.8vw, 224px);
+  height: clamp(64px, 6.2vw, 88px);
+}
+
+.sticky-nav[data-nav-style='garamond'] .garamond-phrase {
+  display: inline-block;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 0;
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(25px, 2.75vw, 39px);
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: -0.008em;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  color: var(--ink);
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  will-change: transform, opacity, filter;
+}
+
+.sticky-nav[data-nav-style='garamond'] .garamond-phrase--right {
+  cursor: pointer;
+  border-bottom: 1px solid transparent;
+  transition: border-color 160ms var(--ease-out);
+}
+
+.sticky-nav[data-nav-style='garamond'][data-visible='true']
+  .garamond-phrase--right {
+  pointer-events: auto;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sticky-nav[data-nav-style='garamond'][data-visible='true']
+    .garamond-phrase--right:hover {
+    border-bottom-color: rgba(20, 21, 24, 0.28);
+  }
+}
+
+.garamond-reply {
+  position: fixed;
+  top: calc(clamp(54px, 13.5vh, 134px) + clamp(86px, 11vh, 118px));
+  left: 50%;
+  transform: translateX(-50%);
+  width: min(460px, calc(100vw - 40px));
+  text-align: center;
+  z-index: 48;
+  animation: quietStageIn 200ms var(--ease-out) both;
+}
+
+.garamond-reply[hidden],
+.garamond-form[hidden],
+.garamond-greeting[hidden] {
+  display: none;
+}
+
+.garamond-input {
+  width: min(260px, 76vw);
+  border: 0;
+  border-bottom: 1px solid rgba(20, 21, 24, 0.26);
+  background: transparent;
+  padding: 4px 6px 6px;
+  text-align: center;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: italic;
+  font-size: clamp(22px, 2.2vw, 29px);
+  color: var(--ink);
+  outline: none;
+  transition: border-color 150ms var(--ease-out);
+}
+
+.garamond-input:focus {
+  border-bottom-color: var(--ink);
+}
+
+.garamond-input::placeholder {
+  color: var(--subtle);
+}
+
+.garamond-greeting {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(22px, 2.2vw, 28px);
+  color: var(--ink);
+  animation: teleUnfold 190ms var(--ease-out) both;
+}
+
+.garamond-greeting-links {
+  display: inline-flex;
+  align-items: center;
+  gap: 16px;
+  font-family: 'Commissioner', -apple-system, sans-serif;
+  font-size: 14.5px;
+  color: var(--muted);
+}
+
+.garamond-door-btn {
+  appearance: none;
+  border: 0;
+  background: transparent;
+  padding: 2px 0;
+  font: inherit;
+  color: #484d56;
+  cursor: pointer;
+  transition: color 140ms var(--ease-out);
+}
+
+.garamond-door-btn.is-active {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .garamond-door-btn:hover {
+    color: var(--ink);
+  }
+}
+
+.garamond-door-btn sup {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 10px;
+  font-weight: 600;
+  color: var(--subtle);
+  margin-left: 1px;
 }
 
 /* ==========================================================================
@@ -1952,6 +2106,30 @@ button:focus-visible {
   .nav-brand-slot {
     width: 176px;
     height: 68px;
+  }
+
+  .sticky-nav[data-nav-style='garamond'] {
+    padding-top: calc(36px + env(safe-area-inset-top, 0px));
+  }
+
+  .sticky-nav[data-nav-style='garamond'] .sticky-nav-inner {
+    flex-wrap: wrap;
+    row-gap: 2px;
+    column-gap: 8px;
+  }
+
+  .sticky-nav[data-nav-style='garamond'] .nav-brand-slot {
+    top: -4px;
+    width: 132px;
+    height: 52px;
+  }
+
+  .sticky-nav[data-nav-style='garamond'] .garamond-phrase {
+    font-size: clamp(21px, 5.4vw, 25px);
+  }
+
+  .garamond-reply {
+    top: 138px;
   }
 
   .pencil-layout {

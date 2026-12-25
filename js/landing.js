@@ -454,7 +454,13 @@ const NAV_STYLES = [
     id: 'footnotes',
     code: '12',
     title: 'Aparato Crítico ★',
-    ref: 'Finalista R3 · prólogo con llamadas [1]–[4]',
+    ref: 'Finalista R3 · prólogo con llamadas [1]–[3]',
+  },
+  {
+    id: 'garamond',
+    code: '13',
+    title: 'Je m’appelle… ★',
+    ref: 'Experimento · EB Garamond + 1% Molnár',
   },
 ];
 
@@ -629,6 +635,14 @@ const footnotesStem = hasDOM ? document.getElementById('footnotes-stem') : null;
 const footnotesApparatus = hasDOM
   ? document.getElementById('footnotes-apparatus')
   : null;
+const garamondLeft = hasDOM ? document.getElementById('garamond-left') : null;
+const garamondRight = hasDOM ? document.getElementById('garamond-right') : null;
+const garamondReply = hasDOM ? document.getElementById('garamond-reply') : null;
+const garamondForm = hasDOM ? document.getElementById('garamond-form') : null;
+const garamondInput = hasDOM ? document.getElementById('garamond-input') : null;
+const garamondGreeting = hasDOM
+  ? document.getElementById('garamond-greeting')
+  : null;
 const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
 const cmdBackdrop = hasDOM ? document.getElementById('cmd-backdrop') : null;
 const cmdInput = hasDOM ? document.getElementById('cmd-input') : null;
@@ -667,8 +681,8 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca en 04 · Glosa e Hilo ★ (aire, sencillez y horizonte abierto)
-  let activeStyleIdx = 3;
+  // Arranca en 13 · Experimento EB Garamond (“Je m’appelle [Tecté] et toi comment t’appelles-tu?”)
+  let activeStyleIdx = 12;
   let activeNavId = 'herramientas';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
@@ -746,7 +760,8 @@ if (flightCanvas && heroTrack) {
 
   function syncSidenoteGloss() {
     if (!sidenoteGloss || !sidenoteContent) return;
-    if (NAV_STYLES[activeStyleIdx].id !== 'sidenote' || !navVisible) {
+    const modeId = NAV_STYLES[activeStyleIdx].id;
+    if ((modeId !== 'sidenote' && modeId !== 'garamond') || !navVisible) {
       sidenoteGloss.dataset.open = 'false';
       return;
     }
@@ -757,6 +772,11 @@ if (flightCanvas && heroTrack) {
     }
     const note = MATUSCHAK_NOTES[targetId];
     if (!note) return;
+
+    sidenoteGloss.style.top =
+      modeId === 'garamond'
+        ? 'calc(clamp(54px, 13.5vh, 134px) + clamp(168px, 20vh, 212px))'
+        : '';
 
     const setCopy = () => {
       const numEl = document.getElementById('sn-num');
@@ -1729,7 +1749,82 @@ if (flightCanvas && heroTrack) {
   renderFootnotes();
 
   /* ==========================================================================
-     03 · Paleta de Comandos ⌘K + Coordinador de los 12 modos
+     13 · EXPERIMENTO EB GARAMOND: “Je m’appelle [Tecté] et toi comment t’appelles-tu?”
+     ========================================================================== */
+  let garamondReplyOpen = false;
+  let garamondVisitorName = '';
+
+  function renderGaramondGreeting() {
+    if (!garamondGreeting) return;
+    garamondGreeting.innerHTML = '';
+
+    const line = document.createElement('p');
+    line.innerHTML = `<em>Enchanté, ${garamondVisitorName.replace(/[<>&"]/g, '')}.</em>`;
+
+    const linksRow = document.createElement('div');
+    linksRow.className = 'garamond-greeting-links';
+
+    const items = [
+      { id: 'herramientas', label: 'Herramientas', sup: '1' },
+      { id: 'escritos', label: 'Escritos', sup: '2' },
+    ];
+
+    items.forEach((it) => {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className =
+        'garamond-door-btn' + (sidenotePinnedId === it.id ? ' is-active' : '');
+      b.innerHTML = `${it.label}<sup>${it.sup}</sup>`;
+      b.addEventListener('click', () => {
+        sidenotePinnedId = sidenotePinnedId === it.id ? '' : it.id;
+        renderGaramondGreeting();
+        syncSidenoteGloss();
+      });
+      linksRow.appendChild(b);
+    });
+
+    garamondGreeting.append(line, linksRow);
+  }
+
+  function syncGaramondStage() {
+    if (!garamondReply) return;
+    const isGaramond = NAV_STYLES[activeStyleIdx].id === 'garamond';
+    garamondReply.hidden = !(navVisible && isGaramond && garamondReplyOpen);
+  }
+
+  if (garamondRight) {
+    garamondRight.addEventListener('click', () => {
+      if (NAV_STYLES[activeStyleIdx].id !== 'garamond') return;
+      garamondReplyOpen = true;
+      garamondVisitorName = '';
+      sidenotePinnedId = '';
+      syncSidenoteGloss();
+      if (garamondForm) garamondForm.hidden = false;
+      if (garamondGreeting) garamondGreeting.hidden = true;
+      syncGaramondStage();
+      if (garamondInput) {
+        garamondInput.value = '';
+        requestAnimationFrame(() => garamondInput.focus());
+      }
+    });
+  }
+
+  if (garamondForm) {
+    garamondForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const val = ((garamondInput && garamondInput.value) || '').trim();
+      if (!val) return;
+      garamondVisitorName = val;
+      garamondForm.hidden = true;
+      if (garamondGreeting) {
+        renderGaramondGreeting();
+        garamondGreeting.hidden = false;
+      }
+    });
+  }
+
+  /* ==========================================================================
+     03 · Paleta de Comandos ⌘K + Coordinador de los 13 modos
      ========================================================================== */
   function getCommandItems() {
     const q = ((cmdInput && cmdInput.value) || '').trim().toLowerCase();
@@ -1865,6 +1960,7 @@ if (flightCanvas && heroTrack) {
     if (scriptStage) scriptStage.hidden = !(navVisible && modeId === 'script');
     if (footnotesStage)
       footnotesStage.hidden = !(navVisible && modeId === 'footnotes');
+    syncGaramondStage();
     renderMatuschakDeck();
     syncSidenoteGloss();
   }
@@ -1900,7 +1996,7 @@ if (flightCanvas && heroTrack) {
     hideRaunoGhost();
     hideMatuschakPreview();
     closeCommandPalette();
-    if (item.id === 'sidenote') {
+    if (item.id === 'sidenote' || item.id === 'garamond') {
       sidenotePinnedId = '';
       for (const link of navLinks) link.classList.remove('is-active');
     } else {
@@ -1909,10 +2005,14 @@ if (flightCanvas && heroTrack) {
         link.classList.toggle('is-active', link.dataset.nav === activeNavId);
       }
     }
+    if (item.id !== 'garamond') {
+      garamondReplyOpen = false;
+    }
     syncLiteraryStagesVisibility();
 
     requestAnimationFrame(() => {
       measureBrandSlotOnly();
+      requestAnimationFrame(() => measureBrandSlotOnly());
     });
 
     if (autoReveal) scrollToRevealNavIfNeeded();
@@ -2047,6 +2147,28 @@ if (flightCanvas && heroTrack) {
 
     if (e.metaKey || e.ctrlKey || e.altKey) return;
 
+    const isTyping =
+      e.target &&
+      e.target.closest &&
+      e.target.closest('input, textarea, [contenteditable]');
+
+    if (e.key === 'Escape') {
+      if (isTyping && e.target.blur) e.target.blur();
+      setDrawerOpen(false);
+      hideMatuschakPreview();
+      const modeId = NAV_STYLES[activeStyleIdx].id;
+      if (modeId === 'sidenote' || modeId === 'garamond') {
+        sidenotePinnedId = '';
+        garamondReplyOpen = false;
+        for (const link of navLinks) link.classList.remove('is-active');
+        syncGaramondStage();
+        syncSidenoteGloss();
+      }
+      return;
+    }
+
+    if (isTyping) return;
+
     if (e.key === '/' && NAV_STYLES[activeStyleIdx].id === 'command') {
       e.preventDefault();
       openCommandPalette(true);
@@ -2065,14 +2187,6 @@ if (flightCanvas && heroTrack) {
     ) {
       const targetPill = navLinks[Number(e.key) - 1];
       if (targetPill) setActiveNav(targetPill.dataset.nav, true);
-    } else if (e.key === 'Escape') {
-      setDrawerOpen(false);
-      hideMatuschakPreview();
-      if (NAV_STYLES[activeStyleIdx].id === 'sidenote') {
-        sidenotePinnedId = '';
-        for (const link of navLinks) link.classList.remove('is-active');
-        syncSidenoteGloss();
-      }
     }
   });
 
@@ -2232,6 +2346,32 @@ if (flightCanvas && heroTrack) {
         paperOpacity <= 0.002 ? 'hidden' : 'visible';
     }
 
+    if (garamondLeft && garamondRight) {
+      if (NAV_STYLES[activeStyleIdx].id === 'garamond') {
+        const leftU = smoothstep(0.56, 0.88, scrollT);
+        const rightU = smoothstep(0.68, 0.985, scrollT);
+
+        garamondLeft.style.opacity = leftU.toFixed(4);
+        garamondLeft.style.transform = `translate3d(${((1 - leftU) * -16).toFixed(2)}px, ${((1 - leftU) * 5).toFixed(2)}px, 0)`;
+        garamondLeft.style.filter =
+          leftU < 0.98 ? `blur(${((1 - leftU) * 2.2).toFixed(2)}px)` : 'none';
+
+        garamondRight.style.opacity = rightU.toFixed(4);
+        garamondRight.style.transform = `translate3d(${((1 - rightU) * 16).toFixed(2)}px, ${((1 - rightU) * 5).toFixed(2)}px, 0)`;
+        garamondRight.style.filter =
+          rightU < 0.98
+            ? `blur(${((1 - rightU) * 2.2).toFixed(2)}px)`
+            : 'none';
+      } else {
+        garamondLeft.style.opacity = '';
+        garamondLeft.style.transform = '';
+        garamondLeft.style.filter = '';
+        garamondRight.style.opacity = '';
+        garamondRight.style.transform = '';
+        garamondRight.style.filter = '';
+      }
+    }
+
     choreographer.setScrollProgress(scrollT);
 
     renderer.setCustomGridFrame(
@@ -2284,6 +2424,14 @@ if (flightCanvas && heroTrack) {
 
   window.addEventListener('scroll', syncScrollTarget, { passive: true });
   window.addEventListener('resize', measureLayout, { passive: true });
+
+  if (typeof ResizeObserver !== 'undefined' && navInner) {
+    const ro = new ResizeObserver(() => {
+      measureBrandSlotOnly();
+    });
+    ro.observe(navInner);
+    if (brandSlot) ro.observe(brandSlot);
+  }
 
   if (document.fonts && document.fonts.ready) {
     document.fonts.ready.then(() => {

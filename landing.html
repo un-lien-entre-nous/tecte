@@ -15,10 +15,10 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Commissioner:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Commissioner:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400..600;1,400..500&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=29" />
+    <link rel="stylesheet" href="landing.css?v=30" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -30,7 +30,7 @@
       id="sticky-nav"
       aria-label="Navegación principal"
       data-visible="false"
-      data-nav-style="sidenote"
+      data-nav-style="garamond"
     >
       <nav class="sticky-nav-inner" id="sticky-nav-inner">
         <!-- Pastilla fantasma compartida (01 · Cursor Fantasma) -->
@@ -53,6 +53,11 @@
             <sup class="nav-sup" aria-hidden="true">1</sup>
             <kbd class="nav-kbd" aria-hidden="true">1</kbd>
           </a>
+
+          <!-- 13 · Experimento EB Garamond (lado izquierdo del logo 1% Molnár) -->
+          <span class="garamond-phrase garamond-phrase--left" id="garamond-left"
+            >Je m’appelle</span
+          >
         </div>
 
         <a
@@ -85,6 +90,16 @@
             title="Buscar o saltar (⌘K o /)"
           >
             <kbd>⌘K</kbd>
+          </button>
+
+          <!-- 13 · Experimento EB Garamond (lado derecho del logo 1% Molnár) -->
+          <button
+            type="button"
+            class="garamond-phrase garamond-phrase--right"
+            id="garamond-right"
+            title="Responder"
+          >
+            et toi comment t’appelles-tu?
           </button>
         </div>
       </nav>
@@ -235,6 +250,28 @@
       <div class="footnotes-apparatus" id="footnotes-apparatus"></div>
     </section>
 
+    <!-- 13 · Respuesta silenciosa opcional para “et toi comment t’appelles-tu?” -->
+    <section
+      class="garamond-reply"
+      id="garamond-reply"
+      aria-label="Respuesta en francés"
+      hidden
+    >
+      <form class="garamond-form" id="garamond-form">
+        <label class="sr-only" for="garamond-input">Tu nombre</label>
+        <input
+          type="text"
+          class="garamond-input"
+          id="garamond-input"
+          placeholder="…"
+          maxlength="36"
+          autocomplete="off"
+          spellcheck="false"
+        />
+      </form>
+      <div class="garamond-greeting" id="garamond-greeting" hidden></div>
+    </section>
+
     <!-- 03 · Paleta de comandos instantánea sin latencia (⌘K) -->
     <div class="cmd-backdrop" id="cmd-backdrop" hidden>
       <div
@@ -296,9 +333,9 @@
             aria-expanded="false"
             aria-controls="nav-lab-drawer"
           >
-            <span class="nav-lab-code" id="nav-active-code">04</span>
+            <span class="nav-lab-code" id="nav-active-code">13</span>
             <span class="nav-lab-title" id="nav-active-title"
-              >Glosa ★</span
+              >Je m’appelle… ★</span
             >
             <span class="nav-lab-chev" aria-hidden="true">▴</span>
           </button>
@@ -328,6 +365,6 @@
       </div>
     </main>
 
-    <script type="module" src="js/landing.js?v=29"></script>
+    <script type="module" src="js/landing.js?v=30"></script>
   </body>
 </html>
