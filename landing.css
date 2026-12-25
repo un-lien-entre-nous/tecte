@@ -442,27 +442,31 @@ button:focus-visible {
   position: fixed;
   top: 94px;
   left: 0;
-  width: 280px;
+  width: min(344px, calc(100vw - 36px));
+  padding-top: 6px;
   pointer-events: none;
   opacity: 0;
   transform: translate3d(var(--sn-x, 50vw), 0, 0);
-  transition: transform 190ms var(--ease-out), opacity 140ms var(--ease-out);
+  transition: transform 200ms var(--ease-out), opacity 150ms var(--ease-out);
   z-index: 47;
 }
 
 .sidenote-gloss[data-open='true'] {
   opacity: 1;
+  pointer-events: auto;
 }
 
 .sidenote-stem {
   display: block;
   width: 1px;
-  height: 34px;
-  margin: 0 auto 10px;
-  background: rgba(20, 21, 24, 0.22);
+  height: 36px;
+  margin-left: var(--stem-offset, 50%);
+  margin-bottom: 13px;
+  background: rgba(20, 21, 24, 0.19);
   transform: scaleY(0.4);
   transform-origin: top center;
-  transition: transform 180ms var(--ease-out);
+  transition: transform 180ms var(--ease-out),
+    margin-left 190ms var(--ease-out);
 }
 
 .sidenote-gloss[data-open='true'] .sidenote-stem {
@@ -472,27 +476,65 @@ button:focus-visible {
 .sidenote-content {
   display: grid;
   grid-template-columns: auto 1fr;
-  gap: 8px;
+  gap: 10px;
   align-items: baseline;
   transition: filter 130ms ease, opacity 130ms ease;
 }
 
 .sidenote-content.is-swapping {
   filter: blur(1.4px);
-  opacity: 0.65;
+  opacity: 0.6;
 }
 
 .sidenote-num {
   font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
   font-size: 11px;
   font-weight: 600;
-  color: var(--ink);
+  color: var(--subtle);
+}
+
+.sidenote-body {
+  display: flex;
+  flex-direction: column;
+  gap: 11px;
 }
 
 .sidenote-text {
+  font-family: 'Commissioner', -apple-system, sans-serif;
+  font-size: 15px;
+  line-height: 1.62;
+  letter-spacing: -0.01em;
+  color: #383d46;
+}
+
+.sidenote-doors {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 14px;
+  font-family: 'Commissioner', -apple-system, sans-serif;
   font-size: 13.5px;
-  line-height: 1.56;
-  color: #4a4f58;
+  color: var(--subtle);
+}
+
+.sidenote-door-link {
+  color: var(--ink);
+  font-weight: 500;
+  text-decoration: none;
+  border-bottom: 1px solid rgba(20, 21, 24, 0.28);
+  padding-bottom: 1px;
+  transition: border-color 140ms var(--ease-out), color 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sidenote-door-link:hover {
+    border-bottom-color: var(--ink);
+  }
+}
+
+.sidenote-door-note {
+  color: var(--subtle);
+  font-size: 13px;
 }
 
 .inline-ext-link {

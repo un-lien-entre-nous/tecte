@@ -9,7 +9,7 @@
     <meta name="theme-color" content="#ffffff" />
     <meta
       name="description"
-      content="Tecté — del latín tēctē: escritos breves y herramientas silenciosas sobre la página blanca."
+      content="Tecté — escritos abiertos al exterior y medios autónomos en cualquier soporte."
     />
     <title>Tecté</title>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=Commissioner:ital,wght@0,400;0,500;0,600;0,700;1,400&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=26" />
+    <link rel="stylesheet" href="landing.css?v=27" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -30,7 +30,7 @@
       id="sticky-nav"
       aria-label="Navegación principal"
       data-visible="false"
-      data-nav-style="script"
+      data-nav-style="sidenote"
     >
       <nav class="sticky-nav-inner" id="sticky-nav-inner">
         <!-- Pastilla fantasma compartida (01 · Cursor Fantasma) -->
@@ -104,7 +104,7 @@
         <span class="matuschak-preview-hint">Clic para apilar nota ↓</span>
       </div>
 
-      <!-- Glosa editorial sin caja conectada por hilo capilar (04 · Glosa & Hilo) -->
+      <!-- Glosa editorial sin caja conectada por hilo capilar (04 · Glosa e Hilo) -->
       <div
         class="sidenote-gloss"
         id="sidenote-gloss"
@@ -114,7 +114,10 @@
         <span class="sidenote-stem" id="sidenote-stem" aria-hidden="true"></span>
         <div class="sidenote-content" id="sidenote-content">
           <span class="sidenote-num" id="sn-num">1.</span>
-          <p class="sidenote-text" id="sn-text"></p>
+          <div class="sidenote-body">
+            <p class="sidenote-text" id="sn-text"></p>
+            <div class="sidenote-doors" id="sn-doors"></div>
+          </div>
         </div>
       </div>
     </header>
@@ -294,9 +297,9 @@
             aria-expanded="false"
             aria-controls="nav-lab-drawer"
           >
-            <span class="nav-lab-code" id="nav-active-code">11</span>
+            <span class="nav-lab-code" id="nav-active-code">04</span>
             <span class="nav-lab-title" id="nav-active-title"
-              >Libreto a Dos Voces ★</span
+              >Glosa e Hilo ★</span
             >
             <span class="nav-lab-chev" aria-hidden="true">▴</span>
           </button>
@@ -322,6 +325,6 @@
       <div class="white-stage" aria-hidden="true"></div>
     </main>
 
-    <script type="module" src="js/landing.js?v=26"></script>
+    <script type="module" src="js/landing.js?v=27"></script>
   </body>
 </html>
