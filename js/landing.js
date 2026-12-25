@@ -378,10 +378,11 @@ export class LandingExactChoreographer extends WordChoreographer {
 }
 
 /* ============================================================================
-   Catálogo: 01–07 Finalistas + 08–12 Ronda 3 (en español puro, sin fricción)
+   Catálogo: 01–07 Finalistas + 08–12 Ronda 3 (voz literaria propia, en español)
    ============================================================================ */
 const URL_LECTOR_1409 =
   'https://un-lien-entre-nous.github.io/mil-cuatrocientos-nueve/';
+const URL_BITACORA = 'https://escritura.social/un-lien-entre-nous/';
 
 const NAV_STYLES = [
   {
@@ -430,7 +431,7 @@ const NAV_STYLES = [
     id: 'density',
     code: '08',
     title: 'Regulador de Densidad',
-    ref: 'R3 · de la etimología al texto completo',
+    ref: 'R3 · de la acepción al texto completo',
   },
   {
     id: 'zettel',
@@ -447,49 +448,49 @@ const NAV_STYLES = [
   {
     id: 'script',
     code: '11',
-    title: 'Libreto a Dos Voces',
-    ref: 'R3 · diálogo LECTOR / TECTÉ',
+    title: 'Libreto a Dos Voces ★',
+    ref: 'Finalista R3 · diálogo USTED / TECTÉ',
   },
   {
     id: 'footnotes',
     code: '12',
-    title: 'Aparato Crítico',
-    ref: 'R3 · una oración + notas al pie desplegables',
+    title: 'Aparato Crítico ★',
+    ref: 'Finalista R3 · prólogo con llamadas [1]–[4]',
   },
 ];
 
 const EDITORIAL_SECTIONS = {
   herramientas: {
     epigraph:
-      'Del adverbio latino <em>tēctē</em> —decir de modo velado, sin palabras de más—. Como el libro de páginas blancas de Ulises Carrión, tras apartar el ruido queda el lenguaje.',
-    lead: 'Aquí reunimos medios, nunca fines ni productos cerrados: instrumentos sencillos —de papel o de código— con los que se llega a una lectura o a una obra.',
+      '«El libro más hermoso y perfecto del mundo es un libro con solo páginas en blanco» — Ulises Carrión. Hurtado del adverbio latino <em>tēctē</em> (a cubierto, sin soltar prenda de más): lo que sigue después del blanco es lenguaje sin información mascada.',
+    lead: 'Quizá «herramienta» sea una palabra aparatosa. Considere aquí medios —no mercancías ni resultados finales—, juguetes serios de esos que no se toman a juego sino como oficio para conseguir otra cosa.',
     entries: [
       {
         title: '1409 · Mil cuatrocientos nueve',
-        tag: 'extensión y lector móvil',
-        html: `Traduce palabras y oraciones directamente dentro del propio renglón que estás leyendo, sin ventanas emergentes que tapen la página ni rompan la atención. Cuenta además con su propio <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector limpio para celular ↗</a>.`,
+        tag: 'extensión y lector de bolsillo',
+        html: `En lugar de escupirle una ventana emergente a mitad de la frase, limpia la maleza del sitio hasta dejar solo lo concreto —la lectura— y traduce palabras u oraciones ahí mismo, dentro del renglón; un toque devuelve el original. También vive como <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector web y móvil ↗</a>.`,
       },
       {
-        title: 'Papel, fichas y pliegues',
-        tag: 'medios físicos',
-        html: 'No toda herramienta habita una pantalla: aquí caben también métodos para ordenar fichas físicas de lectura o una plantilla en origami para plegar un soporte donde sostenerlas sobre la mesa.',
+        title: 'Cartulina, fichas y pliegues',
+        tag: 'medios de mesa',
+        html: 'No todo pasa por un enchufe: cabe igual una manera decente de llevar fichas físicas de lectura o una plantilla en origami para doblar una hoja y sostenerlas en la mesa sin que se resbalen.',
       },
     ],
   },
   escritos: {
     epigraph:
-      'Del adverbio latino <em>tēctē</em> —decir de modo velado, sin palabras de más—. Como el libro de páginas blancas de Ulises Carrión, tras apartar el ruido queda el lenguaje.',
-    lead: 'Espacio editorial de textos breves que comprimen lo meramente cuantitativo —lo que solo acumula datos— hasta quedarse con lo esencial. De estas páginas suelen nacer después las herramientas.',
+      '«El libro más hermoso y perfecto del mundo es un libro con solo páginas en blanco» — Ulises Carrión. Hurtado del adverbio latino <em>tēctē</em> (a cubierto, sin soltar prenda de más): lo que sigue después del blanco es lenguaje sin información mascada.',
+    lead: 'Tentativas breves que comprimen lo meramente cuantitativo —eso que «solo sirve»— antes de que la lengua retroceda ante su límite descriptivo. De estos apuntes salen a veces, casi por accidente, las herramientas.',
     entries: [
       {
-        title: 'Escritos de Tecté',
-        tag: 'textos propios',
-        html: 'Ensayos breves, apuntes y observaciones publicados desde el núcleo del proyecto.',
+        title: 'De Tecté',
+        tag: 'textos de la casa',
+        html: `Ensayos cortos, cuentos y discusiones cercanas al jaiku o a Augusto Monterroso, primos de nuestra <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">bitácora literaria ↗</a>.`,
       },
       {
         title: 'Colaboradores',
         tag: 'autopublicación abierta',
-        html: 'Abierto a todo lector: cualquier persona puede enviar un escrito y aparecer aquí, siempre que su texto dialogue con la búsqueda de brevedad y silencio de Tecté.',
+        html: 'Los colaboradores son usted o cualquier peatón que envíe un texto propio. Solo se pide alergia al relleno y ganas de decir mucho con poco.',
       },
     ],
   },
@@ -500,25 +501,25 @@ const MATUSCHAK_NOTES = {
     num: '0.',
     sec: '§ 00',
     short: 'Tecté',
-    title: 'Tecté (del latín tēctē)',
+    title: 'Tecté (hurtado del latín tēctē)',
     preview:
-      'Hablar con discreción y sin exceso: reducir lo cuantitativo a piezas breves sobre la página blanca.',
-    body: 'Tēctē significa en latín «de modo velado, resguardado». Igual que el libro de blancura absoluta del que hablaba Ulises Carrión, Tecté aparta el ruido utilitario para que permanezca solo el lenguaje.',
+      'A cubierto, con cautela: reducir la información mascada a piezas breves antes de que se vuelva cartón mojado.',
+    body: 'Tēctē es un adverbio latino: hablar veladamente, sin gastar pólvora en explicaciones que solo sirven. Si el libro perfecto de Ulises Carrión tiene las páginas en blanco, lo que escribimos encima más vale que sea breve.',
     links: [
-      { id: 'herramientas', label: 'Explorar § 01 Herramientas →' },
-      { id: 'escritos', label: 'Explorar § 02 Escritos →' },
+      { id: 'herramientas', label: 'Pasar a § 01 Herramientas →' },
+      { id: 'escritos', label: 'Pasar a § 02 Escritos →' },
     ],
   },
   herramientas: {
     num: '1.',
     sec: '§ 01',
     short: 'Herramientas',
-    title: 'Herramientas (medios, no fines)',
+    title: 'Herramientas (o medios, a falta de mejor nombre)',
     preview:
-      'Instrumentos físicos o digitales para obrar y leer en calma: fichas de papel, origami y 1409.',
-    body: 'Llamamos herramientas a aquello que sirve de medio silencioso para alcanzar otra cosa: desde cómo llevar fichas físicas o plegar en origami un soporte de mesa, hasta programas sin estridencia como 1409.',
-    htmlGloss: `Medios, no resultados cerrados: desde fichas físicas y soportes de origami hasta <strong>1409</strong>, extensión y <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector móvil ↗</a> que traduce dentro del propio renglón sin ventanas emergentes.`,
-    links: [{ id: '1409', label: 'Abrir nota: § 01.1 · 1409 →' }],
+      'Juguetes serios con los que llegar a otra cosa: fichas de cartulina, origami de mesa y 1409.',
+    body: 'Aquí no se guardan resultados cerrados, sino medios: sirve lo mismo una guía para gobernar fichas físicas, un pliegue de origami donde calzarlas sobre el escritorio, o un programa discreto como 1409.',
+    htmlGloss: `Juguetes serios que sirven de medio y no de escaparate: de fichas físicas con su soporte en origami a <strong>1409</strong>, extensión y <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector de bolsillo ↗</a> que traduce en el mismo renglón sin ventanas encima.`,
+    links: [{ id: '1409', label: 'Abrir ficha: § 01.1 · 1409 →' }],
   },
   '1409': {
     num: '1.1',
@@ -526,25 +527,24 @@ const MATUSCHAK_NOTES = {
     short: '1409',
     title: '1409 · Mil cuatrocientos nueve',
     preview:
-      'Traducción directa dentro del renglón, sin ventanas flotantes, con lector propio para celular.',
-    body: 'En vez de abrir recuadros encima de lo que lees, 1409 traduce palabras y oraciones en su mismo sitio dentro del párrafo —un toque alterna entre el original y tu idioma— e incluye un lector limpio para móvil.',
+      'Limpia el sitio para dejar solo lenguaje y traduce palabras u oraciones dentro del propio renglón.',
+    body: 'Traductores sobran, pero casi todos le arrojan un recuadro encima del párrafo. 1409 cambia la palabra o la oración en su mismo sitio —un toque alterna original y traducción— e incluye lector propio para celular.',
     extUrl: URL_LECTOR_1409,
-    extLabel: 'Abrir lector Mil cuatrocientos nueve ↗',
-    links: [{ id: 'escritos', label: 'Pasar a § 02 Escritos →' }],
+    extLabel: 'Probar Mil cuatrocientos nueve ↗',
+    links: [{ id: 'escritos', label: 'Ir a § 02 Escritos →' }],
   },
   escritos: {
     num: '2.',
     sec: '§ 02',
     short: 'Escritos',
-    title: 'Escritos (donde germinan las ideas)',
+    title: 'Escritos (tentativas y autopublicación)',
     preview:
-      'Trabajos editoriales breves: textos propios de Tecté y autopublicación abierta de colaboradores.',
-    body: 'Antes de existir una herramienta suele haber una idea escrita con brevedad. Aquí conviven los textos firmados por Tecté con las aportaciones abiertas de cualquier lector.',
-    htmlGloss:
-      'Cuaderno editorial donde germinan las herramientas: reúne textos propios <strong>de Tecté</strong> y escritos autopublicados por <strong>colaboradores</strong> afines a esta búsqueda de brevedad.',
+      'Textos breves de la casa y de cualquier peatón que quiera publicar sin relleno.',
+    body: 'Espacio editorial donde suelen gestarse las futuras herramientas. Conviven allí los textos firmados por Tecté con los que envíe cualquier lector con la misma economía verbal.',
+    htmlGloss: `Tentativas cercanas al jaiku o a Monterroso: conviven <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">textos de la casa ↗</a> con la autopublicación abierta a cualquier <strong>colaborador</strong> que rehúya la información mascada.`,
     links: [
-      { id: 'de_tecte', label: 'Abrir nota: § 02.1 Escritos de Tecté →' },
-      { id: 'colaboradores', label: 'Abrir nota: § 02.2 Colaboradores →' },
+      { id: 'de_tecte', label: 'Abrir ficha: § 02.1 De Tecté →' },
+      { id: 'colaboradores', label: 'Abrir ficha: § 02.2 Colaboradores →' },
     ],
   },
   de_tecte: {
@@ -552,18 +552,20 @@ const MATUSCHAK_NOTES = {
     sec: '§ 02.1',
     short: 'De Tecté',
     title: 'Escritos de Tecté',
-    preview: 'Ensayos breves y apuntes publicados por el propio equipo.',
-    body: 'Textos oficiales del proyecto que intentan comprimir información dispersa o meramente cuantitativa en lecturas breves y perdurables.',
+    preview: 'Ensayos cortos, cuentos y quejas medidas desde la casa.',
+    body: 'Piezas breves próximas al jaiku y a Monterroso donde intentamos decir aquello donde la lengua suele tropezar con su límite descriptivo.',
+    extUrl: URL_BITACORA,
+    extLabel: 'Leer cuaderno literario actual ↗',
     links: [{ id: 'colaboradores', label: 'Ver § 02.2 Colaboradores →' }],
   },
   colaboradores: {
     num: '2.2',
     sec: '§ 02.2',
     short: 'Colaboradores',
-    title: 'Colaboradores (autopublicación abierta)',
+    title: 'Colaboradores (cualquier peatón)',
     preview:
-      'Cualquier persona puede enviar un escrito afín a la filosofía de Tecté.',
-    body: 'Los colaboradores son el público mismo: cualquier lector puede enviar un texto propio y publicarlo en este espacio, siempre que esté orientado a la sobriedad y al espíritu de Tecté.',
+      'Autopublicación abierta al público, sin comité solemne ni paja cuantitativa.',
+    body: 'Aquí los colaboradores son todo el público: cualquiera que envíe un texto orientado a esta misma brevedad aparece junto a los demás. Un vínculo entre nosotros.',
     links: [{ id: 'herramientas', label: 'Volver a § 01 Herramientas →' }],
   },
 };
@@ -662,8 +664,8 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca en 01 · Cursor Fantasma con pliego editorial limpio debajo
-  let activeStyleIdx = 0;
+  // Arranca en 11 · Libreto a Dos Voces ★ (justo al lado de 12 · Aparato Crítico ★)
+  let activeStyleIdx = 10;
   let activeNavId = 'herramientas';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
@@ -970,30 +972,40 @@ if (flightCanvas && heroTrack) {
   }
 
   /* ==========================================================================
-     05 · FINALISTA R1: FRASE TELESCÓPICA (prosa natural sin costuras)
+     05 · FINALISTA R1: FRASE TELESCÓPICA (tono cortés, seco y sin relleno)
      ========================================================================== */
   const teleOpenSet = new Set();
 
   const TELE_TREE = [
-    'Tecté —del latín ',
+    'Por favor, no busque más abajo: Tecté —hurtado del latín ',
     {
       id: 'tecte_lat',
       label: 'tēctē',
+      children: ['tēctē, hablar a cubierto y sin gastar palabras de sobra'],
+    },
+    '— deja la hoja en ',
+    {
+      id: 'blanco',
+      label: 'blanco',
       children: [
-        'tēctē, decir de modo velado y sin palabras de más, cerca del libro blanco de Ulises Carrión',
+        'blanco, detrás de aquel libro sin tinta que pedía Ulises Carrión antes de cederle sitio solo al lenguaje,',
       ],
     },
-    '— busca en la página despejada lo que permanece cuando se aparta el ruido: ',
+    ' y reduce la información mascada a ',
     {
       id: 'escritos',
-      label: 'escritos breves',
+      label: 'escritos',
       children: [
-        'escritos donde germinan las ideas, firmados ',
+        'escritos breves —firmados ',
         {
           id: 'de_tecte',
-          label: 'por Tecté',
+          label: 'en casa',
           children: [
-            'por Tecté para comprimir lo meramente cuantitativo hasta dejar solo lenguaje',
+            'en casa, entre la tentativa, el jaiku y ',
+            {
+              extUrl: URL_BITACORA,
+              label: 'nuestro cuaderno ↗',
+            },
           ],
         },
         ' o enviados por ',
@@ -1001,27 +1013,28 @@ if (flightCanvas && heroTrack) {
           id: 'colaboradores',
           label: 'colaboradores',
           children: [
-            'colaboradores —cualquier lector que autopublique aquí un texto afín a esta búsqueda de brevedad—',
+            'colaboradores, cualquier peatón que autopublique aquí un texto propio sin paja cuantitativa',
           ],
         },
+        '—',
       ],
     },
     ' y ',
     {
       id: 'herramientas',
-      label: 'herramientas silenciosas',
+      label: 'herramientas',
       children: [
-        'herramientas concebidas como medios y no como fines —desde un pliegue en origami para sostener fichas de papel hasta ',
+        'herramientas que son medios y no mercancías —de un pliegue en origami para calzar fichas de cartulina a ',
         {
           id: '1409',
           label: '1409',
           children: [
-            '1409, extensión y ',
+            '1409, juguete serio y ',
             {
               extUrl: URL_LECTOR_1409,
-              label: 'lector móvil ↗',
+              label: 'lector de bolsillo ↗',
             },
-            ' que traduce palabras y oraciones dentro del propio renglón, sin ventanas emergentes',
+            ' que traduce palabras y oraciones dentro del mismo renglón sin escupirle ventanas encima',
           ],
         },
         '—',
@@ -1094,58 +1107,59 @@ if (flightCanvas && heroTrack) {
   renderTelescopicProse();
 
   /* ==========================================================================
-     06 · FINALISTA R2: SENDEROS QUE SE BIFURCAN (conversación fluida en español)
+     06 · FINALISTA R2: SENDEROS QUE SE BIFURCAN (voz de usted, corte seco)
      ========================================================================== */
   const BORGES_GRAPH = {
     root: {
       opening:
-        'Tecté proviene del latín tēctē: hablar de modo velado, resguardado, sin decir de más. Después del blanco de la página queda el lenguaje.',
+        'Por favor, considere que el resto de la página se dejó vacío a propósito. Tecté procede del adverbio latino tēctē: hablar a cubierto, ahorrándose lo que sobra.',
       forks: [
-        { label: '¿Qué entienden por herramientas?', next: 'herramientas' },
-        { label: '¿Qué se publica en los escritos?', next: 'escritos' },
-        { label: '¿Qué relación guarda con el libro en blanco?', next: 'carrion' },
+        { label: '¿Por qué dejar casi toda la hoja en blanco?', next: 'carrion' },
+        { label: '¿Qué lleva usted en esa maleta de herramientas?', next: 'herramientas' },
+        { label: '¿Quién publica en los escritos?', next: 'escritos' },
       ],
     },
     carrion: {
       reply:
-        'Ulises Carrión escribió que todo libro del arte nuevo busca el libro de blancura absoluta, del mismo modo que todo poema busca el silencio. Tecté intenta comprimir lo cuantitativo —lo que solo sirve— en piezas breves.',
+        'Ulises Carrión advertía que todo libro del arte nuevo persigue aquel libro de blancura absoluta, del mismo modo que todo poema busca el silencio. Como todavía necesitamos palabras, intentamos que lo meramente cuantitativo —eso que solo sirve— no se vuelva cartón mojado.',
       forks: [
-        { label: 'Ver las herramientas nacidas de esa idea', next: 'herramientas' },
-        { label: 'Ir a los escritos y colaboradores', next: 'escritos' },
+        { label: 'Enséñeme entonces esas herramientas', next: 'herramientas' },
+        { label: 'Prefiero ver los escritos y colaboradores', next: 'escritos' },
       ],
     },
     herramientas: {
       reply:
-        'Son medios, nunca resultados cerrados: instrumentos con los que se alcanza otra cosa. Cabe desde un método para ordenar fichas de cartulina o una plantilla de origami para sostenerlas en la mesa, hasta un programa como 1409.',
+        'Son medios, nunca mercancías cerradas; juguetes serios de esos que se toman como oficio. Cabe igual una forma sensata de ordenar fichas de cartulina, un pliegue de origami para sostenerlas en la mesa, o 1409.',
       forks: [
-        { label: '¿Cómo traduce 1409 sin ventanas emergentes?', next: '1409' },
-        { label: 'Explorar los escritos donde nacen estas ideas', next: 'escritos' },
+        { label: '¿Qué hace distinto a 1409 frente a tanto traductor?', next: '1409' },
+        { label: 'Ir a los escritos donde surgen estas tentativas', next: 'escritos' },
       ],
     },
     '1409': {
       reply:
-        '1409 traduce palabras y oraciones directamente dentro del renglón que estás leyendo —un toque alterna entre el idioma original y el tuyo— y cuenta con Mil cuatrocientos nueve, su propio lector limpio para celular.',
+        'No le arroja ventanitas en la cara. Limpia el sitio para dejar solo el texto y traduce palabras u oraciones ahí mismo, dentro del renglón; otro toque devuelve el original. Para llevar esa libertad en el bolsillo existe Mil cuatrocientos nueve.',
       forks: [
         { label: 'Abrir el lector Mil cuatrocientos nueve ↗', action: 'open1409' },
-        { label: 'Ver los escritos y colaboradores', next: 'escritos' },
-        { label: 'Volver al punto de partida ↺', action: 'reset' },
+        { label: 'Pasar a los escritos y colaboradores', next: 'escritos' },
+        { label: 'Empezar de nuevo ↺', action: 'reset' },
       ],
     },
     escritos: {
       reply:
-        'Es el cuaderno editorial donde germinan las ideas antes de convertirse en herramientas. Conviven allí los textos propios de Tecté con los enviados por colaboradores.',
+        'Es un espacio de tentativas breves —cercanas al jaiku o a Monterroso— de donde a veces salen las herramientas. Conviven textos de la casa con los enviados por colaboradores.',
       forks: [
-        { label: '¿Quién puede publicar como colaborador?', next: 'colaboradores' },
-        { label: 'Ver las herramientas (1409, papel y origami)', next: 'herramientas' },
+        { label: '¿Quién cuenta como colaborador?', next: 'colaboradores' },
+        { label: 'Asomarse a la bitácora literaria actual ↗', action: 'openBlog' },
+        { label: 'Ver la maleta de herramientas (1409)', next: 'herramientas' },
       ],
     },
     colaboradores: {
       reply:
-        'Cualquier lector: la autopublicación está abierta a todo aquel que envíe un escrito orientado a la misma búsqueda de brevedad, claridad y silencio.',
+        'Usted o cualquier peatón. La autopublicación está abierta a quien envíe un texto propio con una sola manía en común: rehuir la información mascada y decir mucho con poco.',
       forks: [
-        { label: 'Conocer la herramienta 1409', next: '1409' },
+        { label: 'Conocer el traductor 1409', next: '1409' },
         { label: 'Abrir el taller tipográfico de 25 movimientos ↗', action: 'lab' },
-        { label: 'Volver al punto de partida ↺', action: 'reset' },
+        { label: 'Empezar de nuevo ↺', action: 'reset' },
       ],
     },
   };
@@ -1197,6 +1211,10 @@ if (flightCanvas && heroTrack) {
           window.open(URL_LECTOR_1409, '_blank', 'noopener');
           return;
         }
+        if (fork.action === 'openBlog') {
+          window.open(URL_BITACORA, '_blank', 'noopener');
+          return;
+        }
         if (fork.action === 'lab') {
           window.location.href = 'index.html';
           return;
@@ -1223,34 +1241,33 @@ if (flightCanvas && heroTrack) {
   renderBorges();
 
   /* ==========================================================================
-     07 · FINALISTA R2: PRUEBA DE ERRATAS ‸ (sustitución limpia sin palabras dobles)
+     07 · FINALISTA R2: PRUEBA DE ERRATAS ‸ (tacha el molde y deja Tecté)
      ========================================================================== */
   const PROOF_REVISIONS = [
     {
       id: 'r1',
       code: '‸¹',
-      draft: 'decir solo lo necesario',
+      draft: 'presentamos una página llena de información útil',
       revised:
-        'comprimir lo meramente cuantitativo en piezas breves, cerca del libro blanco de Ulises Carrión',
+        'abreviamos la información mascada —al modo del latín tēctē y del libro sin tinta de Ulises Carrión—',
       noteHtml:
-        '<strong>‸¹ Etimología —</strong> <em>Tēctē</em> (latín): de modo velado, resguardado; tras la página blanca queda el lenguaje.',
+        '<strong>‸¹ Acepción —</strong> <em>Tēctē</em> (latín): a cubierto, con reserva. Cuando la lengua topa con su límite descriptivo, conviene callar a tiempo.',
     },
     {
       id: 'r2',
       code: '‸²',
-      draft: 'herramientas discretas',
+      draft: 'ofrecemos productos digitales',
       revised:
-        'medios y no fines —de un soporte en origami para fichas físicas a la traducción dentro del renglón de 1409—',
-      noteHtml: `<strong>‸² Herramientas —</strong> Incluye <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector móvil sin ventanas emergentes.`,
+        'guardamos medios y juguetes serios, desde un soporte en origami para fichas de cartulina hasta la traducción en el renglón de 1409',
+      noteHtml: `<strong>‸² Herramientas —</strong> <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a> limpia la página y traduce sin escupir ventanas emergentes.`,
     },
     {
       id: 'r3',
       code: '‸³',
-      draft: 'un espacio de escritos',
+      draft: 'mantenemos un boletín oficial',
       revised:
-        'un cuaderno editorial con textos propios de Tecté y textos autopublicados por cualquier colaborador afín',
-      noteHtml:
-        '<strong>‸³ Escritos —</strong> Lugar abierto donde germinan las ideas, escrito tanto por Tecté como por lectores colaboradores.',
+        'abrimos tentativas breves firmadas en casa o autopublicadas por cualquier peatón colaborador',
+      noteHtml: `<strong>‸³ Escritos —</strong> Ensayos cortos, jaikus y textos abiertos al público (vea mientras tanto <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">nuestro cuaderno ↗</a>).`,
     },
   ];
   const acceptedProofs = new Set(['r1', 'r2', 'r3']);
@@ -1260,11 +1277,11 @@ if (flightCanvas && heroTrack) {
     proofManuscript.innerHTML = '';
 
     const segments = [
-      'Tecté —del latín tēctē, hablar con mesura— busca ',
+      'En esta hoja casi vacía ',
       PROOF_REVISIONS[0],
-      ', reúne ',
+      ', ',
       PROOF_REVISIONS[1],
-      ' y abre ',
+      ' y ',
       PROOF_REVISIONS[2],
       '.',
     ];
@@ -1282,7 +1299,7 @@ if (flightCanvas && heroTrack) {
         const draftBtn = document.createElement('button');
         draftBtn.type = 'button';
         draftBtn.className = 'proof-draft-btn';
-        draftBtn.title = 'Desplegar nota del corrector';
+        draftBtn.title = 'Aplicar corrección en carmín';
         draftBtn.innerHTML = `${seg.draft}<span class="proof-draft-caret">${seg.code}</span>`;
         draftBtn.addEventListener('click', () => {
           acceptedProofs.add(seg.id);
@@ -1299,7 +1316,7 @@ if (flightCanvas && heroTrack) {
         caret.type = 'button';
         caret.className = 'proof-caret-btn';
         caret.textContent = '↺';
-        caret.title = `Volver al borrador breve («${seg.draft}»)`;
+        caret.title = `Ver el molde descartado («${seg.draft}»)`;
         caret.addEventListener('click', () => {
           acceptedProofs.delete(seg.id);
           renderProof();
@@ -1313,25 +1330,25 @@ if (flightCanvas && heroTrack) {
     const activeNotes = PROOF_REVISIONS.filter((r) => acceptedProofs.has(r.id))
       .map(
         (r) =>
-          `<div>${r.noteHtml} <span class="proof-cut-quote">(borrador: «${r.draft}»)</span></div>`
+          `<div>${r.noteHtml} <span class="proof-cut-quote">(${r.draft})</span></div>`
       )
       .join('');
 
     proofMargin.innerHTML = `
       ${activeNotes}
-      <div class="proof-margin-meta">prueba de galera en carmín · ${acceptedProofs.size}/3 lecturas desplegadas (pulsa ↺ para abreviar)</div>
+      <div class="proof-margin-meta">galera corregida en carmín · ${acceptedProofs.size}/3 enmiendas aplicadas (pulse ↺ para ver el molde tachado)</div>
     `;
   }
   renderProof();
 
   /* ==========================================================================
-     08 · R3: REGULADOR DE DENSIDAD (4 escalas de lectura en español claro)
+     08 · R3: REGULADOR DE DENSIDAD (4 escalas con filo literario)
      ========================================================================== */
   const DENSITY_LEVELS = [
-    { label: 'etimología', mode: 'etym' },
-    { label: 'una oración', mode: 'sentence' },
-    { label: 'dos espacios', mode: 'two' },
-    { label: 'lectura completa', mode: 'full' },
+    { label: 'acepción', mode: 'etym' },
+    { label: 'una línea', mode: 'sentence' },
+    { label: 'dos bolsillos', mode: 'two' },
+    { label: 'prólogo', mode: 'full' },
   ];
   let densityIdx = 2;
   let densityTimer = 0;
@@ -1373,7 +1390,7 @@ if (flightCanvas && heroTrack) {
     if (mode === 'etym') {
       const p = document.createElement('p');
       p.className = 'density-haiku';
-      p.textContent = 'Tēctē (latín): decir de modo velado, sin exceso.';
+      p.textContent = 'Tēctē (adv. lat.): a cubierto, sin decir de más.';
       densityBody.appendChild(p);
       return;
     }
@@ -1382,7 +1399,7 @@ if (flightCanvas && heroTrack) {
       const p = document.createElement('p');
       p.className = 'density-sentence';
       p.textContent =
-        'Tras la blancura de la página queda el lenguaje: Tecté comprime lo cuantitativo en escritos breves y en herramientas concebidas como medios, no como fines.';
+        'Como aún no alcanzamos aquel libro en blanco de Ulises Carrión, aquí comprimimos lo que «solo sirve» en tentativas breves y juguetes serios.';
       densityBody.appendChild(p);
       return;
     }
@@ -1392,14 +1409,14 @@ if (flightCanvas && heroTrack) {
 
     if (mode === 'two') {
       wrap.innerHTML = `
-        <p><strong>Herramientas —</strong> Medios físicos o digitales con los que llegar a una lectura limpia: desde cómo ordenar fichas de cartulina o plegar en origami un soporte de mesa, hasta <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector móvil que traduce palabras y oraciones dentro del propio renglón sin ventanas emergentes.</p>
-        <p><strong>Escritos —</strong> El cuaderno editorial donde germinan las ideas: textos oficiales <strong>de Tecté</strong> junto a escritos enviados y autopublicados libremente por <strong>colaboradores</strong> afines a esta búsqueda de brevedad.</p>
+        <p><strong>Herramientas —</strong> Medios, no mercancías: sirve igual un método para ordenar fichas de cartulina, una hoja doblada en origami para sostenerlas en la mesa, o <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, que limpia la página y traduce palabras u oraciones dentro del mismo renglón sin ventanas emergentes.</p>
+        <p><strong>Escritos —</strong> Tentativas breves cercanas al jaiku o a Monterroso donde suelen gestarse las herramientas: textos <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">de la casa ↗</a> junto a los que autopublique cualquier peatón colaborador con alergia al relleno.</p>
       `;
     } else {
       wrap.innerHTML = `
-        <p>Ulises Carrión escribió que todo libro del arte nuevo busca el libro de blancura absoluta, del mismo modo que todo poema busca el silencio. <strong>Tecté</strong> —del adverbio latino <em>tēctē</em>, hablar veladamente y con mesura— nace en esa frontera: después del blanco está el lenguaje, y en él intentamos reducir lo meramente cuantitativo (eso que solo sirve) a cosas breves.</p>
-        <p>En <strong>Escritos</strong> conviven los textos propios de Tecté con la autopublicación abierta de colaboradores: cualquier lector puede enviar un texto y aparecer allí si comparte esta misma orientación. De esas páginas suelen brotar después las herramientas.</p>
-        <p>En <strong>Herramientas</strong> vive todo aquello que es un medio y no un producto cerrado: igual una guía para llevar fichas físicas de papel o un pliegue de origami para sostenerlas, que <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 (Mil cuatrocientos nueve) ↗</a>, nuestra extensión y lector para celular que traduce palabras y frases directamente en el renglón sin cubrir la página con ventanas.</p>
+        <p>Por favor, considere que el resto de esta página quedó en blanco a propósito. Ulises Carrión sostenía que el libro más hermoso y perfecto del mundo es uno con solo páginas en blanco, igual que todo poema persigue el silencio. <strong>Tecté</strong> —hurtado del latín <em>tēctē</em>, hablar con reserva— se queda con lo único que sigue después del blanco: el lenguaje, antes de que la información mascada lo vuelva cartón mojado.</p>
+        <p>En <strong>Escritos</strong> se autopublican ideas breves: las firmadas desde Tecté y las que envíe cualquier lector o desconocido que comparta esa economía verbal. Casi siempre, de una nota escrita allí termina saliendo algún artefacto.</p>
+        <p>En <strong>Herramientas</strong> (a falta de palabra menos aparatosa) guardamos medios y no resultados finales: desde cómo llevar fichas físicas de lectura con un soporte plegado en origami, hasta <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector de bolsillo que traduce ahí mismo en el renglón sin taparle la lectura. Disculpe, ya me extendí.</p>
       `;
     }
     densityBody.appendChild(wrap);
@@ -1407,13 +1424,13 @@ if (flightCanvas && heroTrack) {
   initDensity();
 
   /* ==========================================================================
-     09 · R3: FICHERO ZETTELKASTEN (fichas enlazadas en prosa clara)
+     09 · R3: FICHERO ZETTELKASTEN (fichas de cartulina en prosa seca)
      ========================================================================== */
   const ZETTEL_SLIPS = {
     '1': {
-      code: 'Ficha 1 · Tecté (del latín tēctē)',
+      code: 'Ficha 1 · Tecté (adv. lat. tēctē)',
       parts: [
-        'Tēctē significa decir con reserva y mesura. Como el libro blanco de Ulises Carrión, apartamos el ruido cuantitativo para quedarnos con el lenguaje en dos espacios: ',
+        'Por favor, repare en que la hoja está casi vacía adrede: tras el libro en blanco de Ulises Carrión queda el lenguaje sin paja cuantitativa, repartido en ',
         { ref: '1a', label: '1a · herramientas' },
         ' y ',
         { ref: '1b', label: '1b · escritos' },
@@ -1421,21 +1438,21 @@ if (flightCanvas && heroTrack) {
       ],
     },
     '1a': {
-      code: 'Ficha 1a · Herramientas (medios, no resultados)',
+      code: 'Ficha 1a · Herramientas (medios, no mercancías)',
       parts: [
-        'Aquí cabe todo medio silencioso con el que se llega a una obra o a una lectura despejada: ',
-        { ref: '1a1', label: '1a1 · fichas físicas y origami' },
-        ' o el traductor en el renglón ',
+        'Juguetes serios que se toman como oficio para conseguir otra cosa: vea ',
+        { ref: '1a1', label: '1a1 · fichas y origami' },
+        ' o el traductor sin ventanitas ',
         { ref: '1a2', label: '1a2 · 1409' },
-        '. Volver a ',
+        '. Regresar a ',
         { ref: '1', label: '1 · inicio' },
         '.',
       ],
     },
     '1a1': {
-      code: 'Ficha 1a1 · Papel, fichas y origami',
+      code: 'Ficha 1a1 · Cartulina y origami de mesa',
       parts: [
-        'Una herramienta no tiene por qué ser código: puede ser una forma de organizar fichas físicas de lectura o una plantilla en origami para plegar el soporte que las sostiene en la mesa. Ver también ',
+        'Como esta misma ficha: una herramienta puede ser un criterio para gobernar tarjetas físicas de lectura o una plantilla en origami donde calzarlas sobre el escritorio. Vea también ',
         { ref: '1a2', label: '1a2 · 1409' },
         '.',
       ],
@@ -1443,35 +1460,37 @@ if (flightCanvas && heroTrack) {
     '1a2': {
       code: 'Ficha 1a2 · 1409 (Mil cuatrocientos nueve)',
       parts: [
-        'Extensión y ',
-        { extUrl: URL_LECTOR_1409, label: 'lector para móvil ↗' },
-        ' que traduce palabras y oraciones directamente dentro del párrafo, sin ventanas emergentes encima del texto. Ver ',
+        'Limpia la maleza del sitio para dejar solo lo concreto y traduce palabras u oraciones dentro del propio renglón. Incluye ',
+        { extUrl: URL_LECTOR_1409, label: 'lector de bolsillo ↗' },
+        '. Pasar a ',
         { ref: '1b', label: '1b · escritos' },
         '.',
       ],
     },
     '1b': {
-      code: 'Ficha 1b · Escritos (donde surgen las herramientas)',
+      code: 'Ficha 1b · Escritos (tentativas breves)',
       parts: [
-        'Espacio editorial de piezas breves donde germinan las ideas. Reúne los textos propios ',
-        { ref: '1b1', label: '1b1 · de Tecté' },
-        ' y la autopublicación abierta de ',
+        'Donde a veces, por accidente, nacen las herramientas. Conviven textos ',
+        { ref: '1b1', label: '1b1 · de la casa' },
+        ' con la autopublicación abierta de ',
         { ref: '1b2', label: '1b2 · colaboradores' },
         '.',
       ],
     },
     '1b1': {
-      code: 'Ficha 1b1 · Escritos de Tecté',
+      code: 'Ficha 1b1 · De Tecté',
       parts: [
-        'Ensayos breves y apuntes firmados desde el proyecto para comprimir lo meramente utilitario hasta dejar solo lo esencial. Ver ',
+        'Ensayos cortos, cuentos y apuntes cercanos al jaiku o a Augusto Monterroso (asómese a ',
+        { extUrl: URL_BITACORA, label: 'nuestro cuaderno ↗' },
+        '). Ver ',
         { ref: '1b2', label: '1b2 · colaboradores' },
         '.',
       ],
     },
     '1b2': {
-      code: 'Ficha 1b2 · Colaboradores',
+      code: 'Ficha 1b2 · Colaboradores (cualquier peatón)',
       parts: [
-        'Todo el público está invitado: cualquier persona puede enviar un escrito y autopublicarlo aquí si dialoga con la filosofía y la brevedad de Tecté. Volver a ',
+        'El público entero: cualquiera que envíe un texto con la misma alergia a la información mascada aparece publicado aquí. Volver a ',
         { ref: '1', label: '1 · inicio' },
         '.',
       ],
@@ -1543,24 +1562,24 @@ if (flightCanvas && heroTrack) {
   renderZettel();
 
   /* ==========================================================================
-     10 · R3: MARGEN DE LÁPIZ (párrafo continuo + glosa clara al margen)
+     10 · R3: MARGEN DE LÁPIZ (prosa cortés + escolio seco al margen)
      ========================================================================== */
   const PENCIL_NOTES = {
     tecte: {
-      head: 'Glosa · Del latín tēctē',
-      html: '“De modo velado, con reserva: acercarse al silencio del libro blanco de Ulises Carrión comprimiendo lo cuantitativo en cosas breves.”',
+      head: 'Escolio · Latín tēctē',
+      html: '“A cubierto, con cautela. Ulises Carrión decía que todo libro del arte nuevo busca aquel libro de páginas en blanco; cuando toca escribir, más vale no estorbar.”',
     },
     herramientas: {
-      head: 'Glosa · Herramientas (medios)',
-      html: '“No son productos finales, sino medios para obrar o leer: desde cómo ordenar fichas físicas de papel o plegarles un soporte en origami, hasta programas discretos.”',
+      head: 'Escolio · Medios y juguetes serios',
+      html: '“No son mercancías cerradas sino medios con los que llegar a otra cosa: desde fichas físicas de cartulina hasta una hoja doblada en origami para sostenerlas.”',
     },
     '1409': {
-      head: 'Glosa · 1409 (Mil cuatrocientos nueve)',
-      html: `“Extensión y <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector para celular ↗</a> que traduce palabras y oraciones dentro del propio renglón, sin ventanas emergentes.”`,
+      head: 'Escolio · 1409 (Mil cuatrocientos nueve)',
+      html: `“Limpia el sitio para dejar solo lenguaje y traduce palabras u oraciones dentro del mismo renglón, sin ventanas encima. Incluye <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">lector de bolsillo ↗</a>.”`,
     },
     escritos: {
-      head: 'Glosa · Escritos y colaboradores',
-      html: '“Donde nacen las ideas: conviven textos oficiales de Tecté con escritos autopublicados por cualquier lector afín a esta filosofía.”',
+      head: 'Escolio · Tentativas y peatones',
+      html: `“Textos breves cercanos al jaiku o a Monterroso: conviven <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">los de la casa ↗</a> con los que envíe cualquier colaborador desconocido.”`,
     },
   };
   let activePencilKey = '1409';
@@ -1570,13 +1589,13 @@ if (flightCanvas && heroTrack) {
     if (!pencilText) return;
     pencilText.innerHTML = '';
     const pieces = [
-      'Desde la discreción del latín ',
+      'Considere usted que, bajo el adverbio hurtado ',
       { key: 'tecte', text: 'tēctē' },
-      ', este espacio reúne ',
-      { key: 'herramientas', text: 'herramientas concebidas como medios' },
-      ' —entre fichas de papel, pliegues de origami y la traducción en el renglón de ',
+      ', esta hoja en blanco solo admite lo que no sobra: ',
+      { key: 'herramientas', text: 'medios de papel o de bolsillo' },
+      ' como el traductor en el renglón ',
       { key: '1409', text: '1409' },
-      '— junto a un cuaderno abierto de ',
+      ', y un rincón abierto de ',
       { key: 'escritos', text: 'escritos propios y de colaboradores' },
       '.',
     ];
@@ -1631,28 +1650,26 @@ if (flightCanvas && heroTrack) {
   initPencil();
 
   /* ==========================================================================
-     11 · R3: LIBRETO A DOS VOCES (conversación real LECTOR. / TECTÉ.)
+     11 · FINALISTA R3: LIBRETO A DOS VOCES (tono «Muestre todos los dedos»)
      ========================================================================== */
   const SCRIPT_SCENES = {
-    origen: {
-      ask: '¿Qué significa la palabra Tecté?',
-      answer:
-        'Viene del adverbio latino tēctē: de modo velado, resguardado, sin palabras de más. Después de la página en blanco queda el lenguaje, reducido a lo esencial.',
+    blanco: {
+      ask: '¿Se les olvidó terminar la página o por qué está todo vacío?',
+      answerHtml:
+        'Ulises Carrión decía que el libro más hermoso y perfecto del mundo es uno con solo páginas en blanco, del mismo modo que todo poema busca el silencio. Como todavía no alcanzamos semejante perfección, dejamos apenas lo que sigue después del blanco: lenguaje sin información mascada. <em>Tecté</em> es un adverbio hurtado del latín (<em>tēctē</em>): hablar a cubierto, ahorrándose lo que «solo sirve» antes de que la lengua tropiece con su límite descriptivo.',
     },
     herramientas: {
-      ask: '¿Qué guardan bajo el nombre de herramientas?',
-      answer:
-        'Medios, no resultados cerrados: desde cómo gestionar fichas físicas de cartulina o plegar en origami un soporte de mesa, hasta programas silenciosos.',
+      ask: '¿Y qué lleva usted en esa maleta de «herramientas»?',
+      answerHtml:
+        'Quizá «herramienta» sea una palabra demasiado aparatosa. Digamos medios —no resultados ni mercancías—, juguetes serios de esos que no se toman a juego sino como oficio: cabe igual una manera decente de ordenar fichas de cartulina, un pliegue de origami para sostenerlas sobre la mesa sin que se caigan, o <strong>1409</strong>.',
     },
     catorce: {
-      ask: '¿Qué hace distinto a 1409?',
-      answer:
-        'Es una extensión y lector para celular (Mil cuatrocientos nueve) que traduce palabras y oraciones directamente dentro del renglón, sin ventanas emergentes que interrumpan la lectura.',
+      ask: 'Traductores sobran. ¿Qué tiene ese 1409 que no sea humo?',
+      answerHtml: `Sobran los que le escupen una ventanita encima del párrafo cada vez que usted tropieza con otro idioma. <strong>1409</strong> limpia la maleza del sitio para dejar solo lo concreto —la lectura— y traduce la palabra o la oración ahí mismo, dentro del renglón; un toque más y regresa al original. Para llevar esa libertad en el bolsillo tiene su propio lector web y móvil: <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">Mil cuatrocientos nueve ↗</a>.`,
     },
     escritos: {
-      ask: '¿Quién escribe en los trabajos editoriales?',
-      answer:
-        'Hay textos propios de Tecté y también autopublicación abierta: cualquier lector puede enviar un escrito y aparecer como colaborador si comparte esta búsqueda de brevedad.',
+      ask: '¿Y en los escritos quién manda?',
+      answerHtml: `Nadie en particular. Hay tentativas breves de la casa —cercanas al jaiku o a Monterroso, primas de <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">este cuaderno ↗</a>, de donde a veces por accidente brota alguna herramienta— y también autopublicación abierta. Los colaboradores son usted o cualquier peatón que envíe un texto propio sin relleno cuantitativo. Disculpe, ya hablé de más.`,
     },
   };
 
@@ -1660,7 +1677,7 @@ if (flightCanvas && heroTrack) {
     {
       speaker: 'TECTÉ.',
       isTecte: true,
-      text: 'La página está en blanco. Pregunta solo lo que haga falta.',
+      html: 'Pase usted. No busque más abajo: el resto de la hoja se dejó en blanco a propósito.',
     },
   ];
   const scriptAsked = new Set();
@@ -1678,7 +1695,8 @@ if (flightCanvas && heroTrack) {
       sp.textContent = cue.speaker;
       const speech = document.createElement('p');
       speech.className = 'script-speech';
-      speech.textContent = cue.text;
+      if (cue.html) speech.innerHTML = cue.html;
+      else speech.textContent = cue.text;
       row.append(sp, speech);
       scriptLines.appendChild(row);
     }
@@ -1686,7 +1704,7 @@ if (flightCanvas && heroTrack) {
     scriptPrompt.innerHTML = '';
     const sp = document.createElement('span');
     sp.className = 'script-speaker';
-    sp.textContent = 'LECTOR.';
+    sp.textContent = 'USTED.';
 
     const choices = document.createElement('div');
     choices.className = 'script-choices';
@@ -1699,7 +1717,7 @@ if (flightCanvas && heroTrack) {
       const resetBtn = document.createElement('button');
       resetBtn.type = 'button';
       resetBtn.className = 'script-choice';
-      resetBtn.textContent = '(volver al silencio inicial ↺)';
+      resetBtn.textContent = '(pause la entrevista y empiece de nuevo ↺)';
       resetBtn.addEventListener('click', () => {
         scriptAsked.clear();
         scriptLog = [scriptLog[0]];
@@ -1715,13 +1733,21 @@ if (flightCanvas && heroTrack) {
         btn.textContent = sc.ask;
         btn.addEventListener('click', () => {
           scriptAsked.add(key);
-          scriptLog.push({ speaker: 'LECTOR.', isTecte: false, text: sc.ask });
+          scriptLog.push({ speaker: 'USTED.', isTecte: false, text: sc.ask });
           scriptLog.push({
             speaker: 'TECTÉ.',
             isTecte: true,
-            text: sc.answer,
+            html: sc.answerHtml,
           });
           renderScript();
+          if (scriptStage) {
+            requestAnimationFrame(() => {
+              scriptStage.scrollTo({
+                top: scriptStage.scrollHeight,
+                behavior: reducedMotion ? 'auto' : 'smooth',
+              });
+            });
+          }
         });
         choices.appendChild(btn);
       }
@@ -1732,40 +1758,47 @@ if (flightCanvas && heroTrack) {
   renderScript();
 
   /* ==========================================================================
-     12 · R3: APARATO CRÍTICO / NOTAS AL PIE VIVAS (prosa cristalina en español)
+     12 · FINALISTA R3: APARATO CRÍTICO (prólogo estilo «Tentativa» con [1]–[4])
      ========================================================================== */
   const FOOTNOTES_DATA = [
     {
       num: '1',
-      word: 'tēctē',
+      word: 'blanco',
       noteHtml:
-        'Adverbio latino (de <em>tegō</em>, cubrir o resguardar): hablar con mesura, diciendo lo justo. Como el libro blanco de Ulises Carrión, tras apartar el ruido queda el lenguaje.',
+        '<em>«El libro más hermoso y perfecto del mundo es un libro con solo páginas en blanco, del mismo modo que el lenguaje más completo es el que está más allá de todo lo que las palabras de un hombre pueden decir»</em> (Ulises Carrión). Como aún no llegamos al silencio entero, lo que queda sobre el papel es únicamente lenguaje.',
     },
     {
       num: '2',
-      word: 'herramientas',
-      noteHtml: `Medios y no fines: desde ordenar fichas físicas o plegarles un soporte en origami hasta <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector móvil que traduce dentro del propio renglón sin ventanas emergentes.`,
+      word: 'tēctē',
+      noteHtml:
+        'Adverbio hurtado del latín (de <em>tegō</em>, cubrir o resguardar): hablar veladamente, con cautela. Cuando una verdad no cabe en explicaciones utilitarias, más vale abreviar —cerca del jaiku o de Augusto Monterroso— antes de que la frase se vuelva cartón mojado.',
     },
     {
       num: '3',
-      word: 'escritos abiertos',
-      noteHtml:
-        'Trabajos editoriales donde germinan las herramientas: conviven textos propios de Tecté con la autopublicación abierta a cualquier colaborador cuyo texto busque esta misma brevedad.',
+      word: 'escritos',
+      noteHtml: `Lugar donde se autopublican ideas breves antes de que algunas se vuelvan artefactos. Conviven textos de Tecté (vea mientras tanto <a class="inline-ext-link" href="${URL_BITACORA}" target="_blank" rel="noopener">este cuaderno ↗</a>) con los que envíe cualquier peatón colaborador que rehúya el relleno.`,
+    },
+    {
+      num: '4',
+      word: 'herramientas',
+      noteHtml: `Medios —no productos finales—, juguetes serios con los que conseguir otra cosa: desde cómo gobernar unas fichas físicas de cartulina con un soporte plegado en origami, hasta <a class="inline-ext-link" href="${URL_LECTOR_1409}" target="_blank" rel="noopener">1409 · Mil cuatrocientos nueve ↗</a>, extensión y lector de bolsillo que limpia el sitio y traduce palabras u oraciones dentro del mismo renglón sin ventanas emergentes.`,
     },
   ];
-  const openFootnotes = new Set(['1', '2', '3']);
+  const openFootnotes = new Set(['1', '2', '3', '4']);
 
   function renderFootnotes() {
     if (!footnotesStem || !footnotesApparatus) return;
     footnotesStem.innerHTML = '';
 
     const parts = [
-      'Bajo el signo de ',
+      'Por favor, considere que esta página se detiene al borde del ',
       FOOTNOTES_DATA[0],
-      ', Tecté comprime lo cuantitativo en ',
+      ' a propósito: Tecté procede del latín ',
       FOOTNOTES_DATA[1],
-      ' y en ',
+      ' y prefiere comprimir aquello que solo sirve —lo cuantitativo, la información mascada— en dos tentativas breves: ',
       FOOTNOTES_DATA[2],
+      ' y ',
+      FOOTNOTES_DATA[3],
       '.',
     ];
 
@@ -1778,7 +1811,7 @@ if (flightCanvas && heroTrack) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'fn-call' + (isOpen ? ' is-open' : '');
-      btn.innerHTML = `${part.word}<sup>${part.num}</sup>`;
+      btn.innerHTML = `${part.word}<sup>[${part.num}]</sup>`;
       btn.addEventListener('click', () => {
         if (isOpen && openFootnotes.size > 1) openFootnotes.delete(part.num);
         else openFootnotes.add(part.num);
