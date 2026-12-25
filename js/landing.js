@@ -456,49 +456,55 @@ const NAV_STYLES = [
 ];
 
 const MATUSCHAK_NOTES = {
-  acerca: {
+  tools: {
     num: '1.',
     sec: '§ 01',
-    short: 'Acerca de',
-    title: 'Acerca de Tecté',
-    preview:
-      'Estudio y taller de software modular: interfaces que respiran sobre papel blanco con la curiosidad del juego.',
-    body: 'Construimos herramientas digitales con la calma táctil de la imprenta y geometría viva. Cada pieza evita el ruido visual para que pensar, leer y crear en pantalla vuelva a sentirse ligero.',
-    nextId: 'proyectos',
-    nextLabel: 'Ver nota relacionada: § 02 Proyectos →',
+    short: 'Tools',
+    title: 'Tools',
+    preview: 'Herramientas de Tecté: 1409.',
+    body: 'Tools reúne las herramientas de Tecté. Actualmente incluye 1409.',
+    links: [{ id: '1409', label: 'Abrir nota: Tools / 1409 →' }],
   },
-  proyectos: {
+  '1409': {
+    num: '1.1',
+    sec: '§ 01.1',
+    short: '1409',
+    title: '1409',
+    preview: 'Tools / 1409.',
+    body: '1409 — herramienta dentro de la rama Tools de Tecté.',
+    links: [{ id: 'works', label: 'Ver rama relacionada: § 02 Works →' }],
+  },
+  works: {
     num: '2.',
     sec: '§ 02',
-    short: 'Proyectos',
-    title: 'Proyectos & Obras',
-    preview:
-      'Sistemas tipográficos en tiempo real, herramientas de lectura enfocada y cuadernos interactivos en la web.',
-    body: 'Desde motores WebGL2 de semitono vivo hasta utilidades cotidianas para explorar idiomas y documentos sin fricción. Cada proyecto nace como un experimento jugable antes de volverse producto.',
-    nextId: 'servicios',
-    nextLabel: 'Ver nota relacionada: § 03 Servicios →',
+    short: 'Works',
+    title: 'Works',
+    preview: 'Obras y créditos de Tecté: Tecté y Contributors.',
+    body: 'Works agrupa la obra principal de Tecté y a sus Contributors.',
+    links: [
+      { id: 'tecte', label: 'Abrir nota: Works / Tecté →' },
+      { id: 'contributors', label: 'Abrir nota: Works / Contributors →' },
+    ],
   },
-  servicios: {
-    num: '3.',
-    sec: '§ 03',
-    short: 'Servicios',
-    title: 'Servicios de Diseño e Ingeniería',
-    preview:
-      'Dirección creativa, ingeniería de diseño (WebGL / UI) e identidades interactivas hechas a medida.',
-    body: 'Acompañamos a equipos y fundadores desde el concepto visual hasta el código de producción: sistemas de diseño propios, micro-interacciones físicas y páginas con voz propia.',
-    nextId: 'contacto',
-    nextLabel: 'Ver nota relacionada: § 04 Contacto →',
+  tecte: {
+    num: '2.1',
+    sec: '§ 02.1',
+    short: 'Tecté',
+    title: 'Tecté',
+    preview: 'Works / Tecté.',
+    body: 'Tecté — proyecto principal dentro de la rama Works.',
+    links: [
+      { id: 'contributors', label: 'Ver también: Works / Contributors →' },
+    ],
   },
-  contacto: {
-    num: '4.',
-    sec: '§ 04',
-    short: 'Contacto',
-    title: 'Contacto directo',
-    preview:
-      'Abiertos a colaboraciones, encargos selectos y conversaciones sobre herramientas digitales.',
-    body: 'Escríbenos a hola@tecte.example con una nota breve sobre lo que estás construyendo. Respondemos personalmente cada mensaje en menos de 48 horas.',
-    nextId: 'acerca',
-    nextLabel: 'Volver al origen: § 01 Acerca de →',
+  contributors: {
+    num: '2.2',
+    sec: '§ 02.2',
+    short: 'Contributors',
+    title: 'Contributors',
+    preview: 'Works / Contributors.',
+    body: 'Contributors — personas y colaboradores que forman parte de Works.',
+    links: [{ id: 'tools', label: 'Volver a: § 01 Tools →' }],
   },
 };
 
@@ -595,7 +601,7 @@ if (flightCanvas && heroTrack) {
 
   // Arranca en el primer contendiente de la Ronda 3 (08 · Regulador de Densidad, índice 7)
   let activeStyleIdx = 7;
-  let activeNavId = 'acerca';
+  let activeNavId = 'tools';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
   let raunoIsWarm = false;
@@ -609,7 +615,6 @@ if (flightCanvas && heroTrack) {
 
   let cmdOpen = false;
   let cmdFocusIdx = 0;
-  let emailCopiedFlag = false;
 
   const navJumpBtn = document.getElementById('nav-lab-jump');
   const navPrevBtn = document.getElementById('nav-prev');
@@ -810,16 +815,21 @@ if (flightCanvas && heroTrack) {
       const p = document.createElement('p');
       p.textContent = note.body;
 
-      const linkBtn = document.createElement('button');
-      linkBtn.type = 'button';
-      linkBtn.className = 'matuschak-note-link';
-      linkBtn.textContent = note.nextLabel;
-      linkBtn.addEventListener('click', () => {
-        stackMatuschakNote(note.nextId);
-        setActiveNav(note.nextId, false);
-      });
+      card.append(top, h3, p);
+      for (const lnk of note.links || []) {
+        const linkBtn = document.createElement('button');
+        linkBtn.type = 'button';
+        linkBtn.className = 'matuschak-note-link';
+        linkBtn.textContent = lnk.label;
+        linkBtn.addEventListener('click', () => {
+          stackMatuschakNote(lnk.id);
+          if (lnk.id === 'tools' || lnk.id === 'works') {
+            setActiveNav(lnk.id, false);
+          }
+        });
+        card.appendChild(linkBtn);
+      }
 
-      card.append(top, h3, p, linkBtn);
       matuschakDeck.appendChild(card);
     }
   }
@@ -838,71 +848,43 @@ if (flightCanvas && heroTrack) {
   }
 
   /* ==========================================================================
-     05 · FINALISTA R1: FRASE TELESCÓPICA (monocromo grafito)
+     05 · FINALISTA R1: FRASE TELESCÓPICA (árbol exacto de Tecté.mm)
      ========================================================================== */
   const teleOpenSet = new Set();
-  let teleMailCopied = false;
 
   const TELE_TREE = [
-    'Un ',
+    'Tecté reúne ',
     {
-      id: 'taller',
-      label: 'taller',
+      id: 'tools',
+      label: 'Tools',
       children: [
-        'taller independiente de diseño e ingeniería — nacido para devolverle ',
+        'Tools — ',
         {
-          id: 'calma',
-          label: 'calma de imprenta',
-          children: [
-            'calma de imprenta sobre papel blanco, sin cajas ruidosas ni fricción artificial',
-          ],
+          id: '1409',
+          label: '1409',
+          children: ['1409 (herramienta dentro de Tools)'],
         },
-        ' al software cotidiano —',
+        ' —',
       ],
     },
-    ' de ',
+    ' y ',
     {
-      id: 'objetos',
-      label: 'objetos vivos',
+      id: 'works',
+      label: 'Works',
       children: [
-        'objetos vivos — como nuestro ',
+        'Works — ',
         {
-          id: 'motor',
-          label: 'motor halftone WebGL2',
-          children: [
-            'motor halftone WebGL2 con 25 coreografías modulares y cruces ópticos de Karel Martens',
-          ],
+          id: 'tecte',
+          label: 'Tecté',
+          children: ['Tecté (obra principal dentro de Works)'],
         },
-        ' y cuadernos de lectura enfocada —',
-      ],
-    },
-    ' que diseña ',
-    {
-      id: 'herramientas',
-      label: 'herramientas',
-      children: [
-        'herramientas a medida — ',
+        ' y ',
         {
-          id: 'sistemas',
-          label: 'identidades y sistemas UI',
-          children: [
-            'identidades interactivas y sistemas UI llevados del boceto tipográfico directo a producción',
-          ],
+          id: 'contributors',
+          label: 'Contributors',
+          children: ['Contributors (colaboradores dentro de Works)'],
         },
-        ' con física táctil —',
-      ],
-    },
-    ' a ',
-    {
-      id: 'manos',
-      label: 'cuatro manos',
-      children: [
-        'cuatro manos contigo: escríbenos a ',
-        {
-          id: 'correo',
-          label: 'hola@tecte.example',
-          isCopyAction: true,
-        },
+        ' —',
       ],
     },
     '.',
@@ -912,27 +894,6 @@ if (flightCanvas && heroTrack) {
     for (const node of nodes) {
       if (typeof node === 'string') {
         container.appendChild(document.createTextNode(node));
-        continue;
-      }
-      if (node.isCopyAction) {
-        const btn = document.createElement('button');
-        btn.type = 'button';
-        btn.className = 'tele-trigger';
-        btn.textContent = teleMailCopied
-          ? 'hola@tecte.example ✓ copiado'
-          : node.label;
-        btn.addEventListener('click', () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
-          }
-          teleMailCopied = true;
-          renderTelescopicProse();
-          window.setTimeout(() => {
-            teleMailCopied = false;
-            renderTelescopicProse();
-          }, 1600);
-        });
-        container.appendChild(btn);
         continue;
       }
 
@@ -982,57 +943,59 @@ if (flightCanvas && heroTrack) {
   renderTelescopicProse();
 
   /* ==========================================================================
-     06 · FINALISTA R2: SENDEROS QUE SE BIFURCAN (monocromo tipográfico)
+     06 · FINALISTA R2: SENDEROS QUE SE BIFURCAN (árbol exacto de Tecté.mm)
      ========================================================================== */
   const BORGES_GRAPH = {
     root: {
-      opening: 'Estás frente al papel en blanco de Tecté.',
+      opening: 'Tecté · Landing Page.',
       forks: [
-        { label: '¿Quiénes están detrás de este taller?', next: 'quienes' },
-        { label: '¿Qué objetos han construido hasta ahora?', next: 'obras' },
-        {
-          label: 'Quiero proponerles un proyecto a cuatro manos.',
-          next: 'escribir',
-        },
+        { label: 'Tools', next: 'tools' },
+        { label: 'Works', next: 'works' },
       ],
     },
-    quienes: {
-      reply:
-        'Somos un estudio de diseño e ingeniería obsesionado con que el software conserve la serenidad táctil del papel impreso y la sonrisa de Bruno Munari.',
+    tools: {
+      reply: 'Rama Tools.',
       forks: [
-        { label: '¿Y cómo trabajan con otros equipos?', next: 'oficio' },
-        { label: 'Enséñame los objetos que han hecho.', next: 'obras' },
+        { label: '1409', next: '1409' },
+        { label: 'Explorar Works', next: 'works' },
+        { label: 'Volver a Tecté ↺', action: 'reset' },
       ],
     },
-    obras: {
-      reply:
-        'Construimos un motor WebGL2 de semitono en tiempo real con 25 estudios coreográficos, además de herramientas ligeras para leer y aprender idiomas sin distracciones.',
+    '1409': {
+      reply: 'Tools / 1409.',
       forks: [
-        { label: 'Abrir el Laboratorio de 25 movimientos ↗', action: 'lab' },
-        { label: '¿Hacen sistemas a medida para clientes?', next: 'oficio' },
+        { label: 'Ir a Works', next: 'works' },
+        { label: 'Volver a Tecté ↺', action: 'reset' },
       ],
     },
-    oficio: {
-      reply:
-        'Sí: tomamos encargos selectos de dirección creativa, identidades vivas en WebGL/CSS y diseño de producto llevado hasta el último detalle en código.',
+    works: {
+      reply: 'Rama Works.',
       forks: [
-        { label: 'Escribámosles una nota entonces.', next: 'escribir' },
-        { label: 'Volver al inicio de la conversación ↺', action: 'reset' },
+        { label: 'Tecté', next: 'tecte' },
+        { label: 'Contributors', next: 'contributors' },
+        { label: 'Explorar Tools', next: 'tools' },
       ],
     },
-    escribir: {
-      reply:
-        'Nuestra puerta está en hola@tecte.example — leemos y respondemos personalmente en menos de 48 horas.',
+    tecte: {
+      reply: 'Works / Tecté.',
       forks: [
-        { label: 'Copiar hola@tecte.example al portapapeles', action: 'copy' },
-        { label: 'Empezar por otro sendero ↺', action: 'reset' },
+        { label: 'Ver Contributors', next: 'contributors' },
+        { label: 'Abrir Laboratorio de 25 movimientos ↗', action: 'lab' },
+        { label: 'Volver a Tecté ↺', action: 'reset' },
+      ],
+    },
+    contributors: {
+      reply: 'Works / Contributors.',
+      forks: [
+        { label: 'Ver Works / Tecté', next: 'tecte' },
+        { label: 'Ver Tools / 1409', next: '1409' },
+        { label: 'Volver a Tecté ↺', action: 'reset' },
       ],
     },
   };
 
   let borgesHistory = [];
   let borgesCurrentNode = 'root';
-  let borgesCopied = false;
 
   function renderBorges() {
     if (!borgesThread || !borgesForks) return;
@@ -1071,10 +1034,7 @@ if (flightCanvas && heroTrack) {
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'borges-fork-btn';
-      btn.textContent =
-        fork.action === 'copy' && borgesCopied
-          ? 'hola@tecte.example copiado ✓'
-          : fork.label;
+      btn.textContent = fork.label;
 
       btn.addEventListener('click', () => {
         if (fork.action === 'lab') {
@@ -1085,18 +1045,6 @@ if (flightCanvas && heroTrack) {
           borgesHistory = [];
           borgesCurrentNode = 'root';
           renderBorges();
-          return;
-        }
-        if (fork.action === 'copy') {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
-          }
-          borgesCopied = true;
-          renderBorges();
-          window.setTimeout(() => {
-            borgesCopied = false;
-            renderBorges();
-          }, 1500);
           return;
         }
         const target = BORGES_GRAPH[fork.next];
@@ -1115,32 +1063,26 @@ if (flightCanvas && heroTrack) {
   renderBorges();
 
   /* ==========================================================================
-     07 · FINALISTA R2: PRUEBA DE ERRATAS ‸ (una sola pluma carmín de corrector)
+     07 · FINALISTA R2: PRUEBA DE ERRATAS ‸ (árbol exacto de Tecté.mm)
      ========================================================================== */
   const PROOF_REVISIONS = [
     {
       id: 'r1',
-      code: '‸¹ acerca',
-      draft: 'un sitio web',
-      revised: 'un taller de software con calma de imprenta',
+      code: '‸¹ 1409',
+      draft: 'Tools',
+      revised: 'Tools / 1409',
     },
     {
       id: 'r2',
-      code: '‸² obras',
-      draft: 'experimentos gráficos',
-      revised: 'motores WebGL2 de semitono y herramientas de lectura',
+      code: '‸² Tecté',
+      draft: 'Works',
+      revised: 'Works / Tecté',
     },
     {
       id: 'r3',
-      code: '‸³ oficio',
-      draft: 'encargos digitales',
-      revised: 'sistemas visuales e ingeniería UI a medida',
-    },
-    {
-      id: 'r4',
-      code: '‸⁴ carta',
-      draft: 'pronto',
-      revised: 'hoy mismo en hola@tecte.example',
+      code: '‸³ Contributors',
+      draft: 'créditos',
+      revised: 'Works / Contributors',
     },
   ];
   const acceptedProofs = new Set(['r1']);
@@ -1150,14 +1092,12 @@ if (flightCanvas && heroTrack) {
     proofManuscript.innerHTML = '';
 
     const segments = [
-      'Tecté es ',
+      'Tecté organiza su Landing Page en ',
       PROOF_REVISIONS[0],
-      ' dedicado a construir ',
+      ', ',
       PROOF_REVISIONS[1],
-      ' y acompañar ',
+      ' y ',
       PROOF_REVISIONS[2],
-      '; escríbenos ',
-      PROOF_REVISIONS[3],
       '.',
     ];
 
@@ -1199,22 +1139,21 @@ if (flightCanvas && heroTrack) {
       proofManuscript.appendChild(wrap);
     }
 
-    proofMargin.textContent = `galera corregida en carmín · ${acceptedProofs.size}/4 marcas aplicadas`;
+    proofMargin.textContent = `galera corregida en carmín · ${acceptedProofs.size}/3 marcas aplicadas`;
   }
   renderProof();
 
   /* ==========================================================================
-     08 · R3: REGULADOR DE DENSIDAD (De 4 palabras a carta completa · monocromo)
+     08 · R3: REGULADOR DE DENSIDAD (niveles del árbol Tecté.mm)
      ========================================================================== */
   const DENSITY_LEVELS = [
-    { label: '4 palabras', mode: 'haiku' },
-    { label: '1 oración', mode: 'sentence' },
-    { label: '3 notas', mode: 'notes' },
-    { label: 'carta completa', mode: 'letter' },
+    { label: 'raíz', mode: 'root' },
+    { label: 'ramas', mode: 'branches' },
+    { label: 'árbol', mode: 'tree' },
+    { label: 'índice', mode: 'index' },
   ];
-  let densityIdx = 1;
+  let densityIdx = 2;
   let densityTimer = 0;
-  let densityCopied = false;
 
   function initDensity() {
     if (!densityScale) return;
@@ -1250,19 +1189,18 @@ if (flightCanvas && heroTrack) {
     densityBody.innerHTML = '';
     const mode = DENSITY_LEVELS[densityIdx].mode;
 
-    if (mode === 'haiku') {
+    if (mode === 'root') {
       const p = document.createElement('p');
       p.className = 'density-haiku';
-      p.textContent = 'Imprenta tranquila, software vivo.';
+      p.textContent = 'Tecté.';
       densityBody.appendChild(p);
       return;
     }
 
-    if (mode === 'sentence') {
+    if (mode === 'branches') {
       const p = document.createElement('p');
       p.className = 'density-sentence';
-      p.textContent =
-        'Tecté es un taller independiente que diseña herramientas digitales, tipografía viva en WebGL2 y sistemas de interfaz con la serenidad del papel.';
+      p.textContent = 'Landing Page: Tools y Works.';
       densityBody.appendChild(p);
       return;
     }
@@ -1270,98 +1208,90 @@ if (flightCanvas && heroTrack) {
     const wrap = document.createElement('div');
     wrap.className = 'density-paragraphs';
 
-    if (mode === 'notes') {
+    if (mode === 'tree') {
       wrap.innerHTML = `
-        <p><strong>Acerca de —</strong> Cuidamos cada micro-interacción para que leer, pensar y crear en pantalla no tenga ruido innecesario.</p>
-        <p><strong>Proyectos & Oficio —</strong> Desde nuestro motor halftone de 25 movimientos hasta identidades interactivas e ingeniería UI a medida.</p>
-        <p><strong>Contacto —</strong> Escríbenos directamente a <button type="button" class="density-mail" id="density-mail-btn">${densityCopied ? 'hola@tecte.example ✓' : 'hola@tecte.example'}</button>.</p>
+        <p><strong>Tools —</strong> 1409.</p>
+        <p><strong>Works —</strong> Tecté · Contributors.</p>
       `;
     } else {
       wrap.innerHTML = `
-        <p>Hola:</p>
-        <p>Fundamos <strong>Tecté</strong> con una convicción sencilla: las mejores herramientas digitales se parecen más a un buen cuaderno impreso que a un panel lleno de cajas. Nos inspiran la geometría alegre de Bruno Munari, la imprenta de Karel Martens y el software artesanal hecho sin prisa.</p>
-        <p>Construimos productos propios — motores gráficos en tiempo real y utilidades de lectura y lenguaje — y colaboramos a cuatro manos con equipos que buscan dirección creativa y código de producción con carácter propio.</p>
-        <p>Si estás armando algo especial, escríbenos a <button type="button" class="density-mail" id="density-mail-btn">${densityCopied ? 'hola@tecte.example ✓ copiado' : 'hola@tecte.example'}</button>. Respondemos personalmente en menos de 48 horas.</p>
+        <p><strong>Tecté / Landing Page</strong></p>
+        <p><strong>Tools → 1409</strong> — Rama de herramientas.</p>
+        <p><strong>Works → Tecté</strong> — Obra principal.</p>
+        <p><strong>Works → Contributors</strong> — Colaboradores.</p>
       `;
     }
     densityBody.appendChild(wrap);
-
-    const mailBtn = document.getElementById('density-mail-btn');
-    if (mailBtn) {
-      mailBtn.addEventListener('click', () => {
-        if (navigator.clipboard && navigator.clipboard.writeText) {
-          navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
-        }
-        densityCopied = true;
-        renderDensityContent();
-        window.setTimeout(() => {
-          densityCopied = false;
-          renderDensityContent();
-        }, 1500);
-      });
-    }
   }
   initDensity();
 
   /* ==========================================================================
-     09 · R3: FICHERO ZETTELKASTEN (Niklas Luhmann [1 → 1a → 1a1] en tinta negra)
+     09 · R3: FICHERO ZETTELKASTEN (Luhmann sobre Tecté.mm: 1 → 1a/1b → hojas)
      ========================================================================== */
   const ZETTEL_SLIPS = {
     '1': {
-      code: 'Ficha 1 · Índice raíz',
+      code: 'Ficha 1 · Tecté / Landing Page',
       parts: [
-        'Tecté es un estudio de software modular y diseño tipográfico ',
-        { ref: '1a', label: '1a · filosofía' },
-        '. Construimos objetos propios en la web ',
-        { ref: '2', label: '2 · proyectos' },
-        ', acompañamos a otros equipos ',
-        { ref: '3', label: '3 · servicios' },
-        ' y mantenemos correspondencia abierta ',
-        { ref: '4', label: '4 · contacto' },
+        'Tecté se ramifica en ',
+        { ref: '1a', label: '1a · Tools' },
+        ' y ',
+        { ref: '1b', label: '1b · Works' },
         '.',
       ],
     },
     '1a': {
-      code: 'Ficha 1a · Calma de imprenta',
+      code: 'Ficha 1a · Tools',
       parts: [
-        'Preferimos el silencio del papel blanco a las interfaces saturadas. El color vive únicamente donde tiene sentido óptico ',
-        { ref: '1a1', label: '1a1 · semitono' },
-        ', mientras la lectura descansa en tinta negra. Volver a ',
-        { ref: '1', label: '1 · raíz' },
+        'Rama Tools. Contiene ',
+        { ref: '1a1', label: '1a1 · 1409' },
+        '. Volver a ',
+        { ref: '1', label: '1 · Tecté' },
         '.',
       ],
     },
     '1a1': {
-      code: 'Ficha 1a1 · Semitono y 1 % Molnár',
+      code: 'Ficha 1a1 · 1409',
       parts: [
-        'Arriba respira nuestra firma de 478 puntos con redundancia aleatoria inspirada en Vera Molnár. Puedes explorar los 25 estudios completos o pasar a ',
-        { ref: '2', label: '2 · proyectos' },
+        '1409 pertenece a ',
+        { ref: '1a', label: '1a · Tools' },
+        '. Ver también ',
+        { ref: '1b', label: '1b · Works' },
         '.',
       ],
     },
-    '2': {
-      code: 'Ficha 2 · Proyectos & Obras',
+    '1b': {
+      code: 'Ficha 1b · Works',
       parts: [
-        'Desarrollamos motores WebGL2 en tiempo real, herramientas ligeras de lectura e investigación de lenguaje en el navegador. Ver también ',
-        { ref: '3', label: '3 · servicios' },
+        'Rama Works. Contiene ',
+        { ref: '1b1', label: '1b1 · Tecté' },
+        ' y ',
+        { ref: '1b2', label: '1b2 · Contributors' },
+        '. Volver a ',
+        { ref: '1', label: '1 · Tecté' },
+        '.',
+      ],
+    },
+    '1b1': {
+      code: 'Ficha 1b1 · Tecté',
+      parts: [
+        'Tecté dentro de ',
+        { ref: '1b', label: '1b · Works' },
+        '. Ver también ',
+        { ref: '1b2', label: '1b2 · Contributors' },
+        ' o ',
+        { ref: '1a1', label: '1a1 · 1409' },
+        '.',
+      ],
+    },
+    '1b2': {
+      code: 'Ficha 1b2 · Contributors',
+      parts: [
+        'Contributors dentro de ',
+        { ref: '1b', label: '1b · Works' },
+        '. Ver ',
+        { ref: '1b1', label: '1b1 · Tecté' },
         ' o volver a ',
-        { ref: '1', label: '1 · raíz' },
-        '.',
-      ],
-    },
-    '3': {
-      code: 'Ficha 3 · Ingeniería de diseño',
-      parts: [
-        'Trabajamos del boceto directo al código final: identidades vivas, micro-física de interfaz y sitios con voz propia. Si quieres conversar, abre ',
-        { ref: '4', label: '4 · contacto' },
-        '.',
-      ],
-    },
-    '4': {
-      code: 'Ficha 4 · Correspondencia',
-      parts: [
-        'Escríbenos una nota breve a hola@tecte.example — leemos cada mensaje personalmente en menos de 48 horas. Regresar a ',
-        { ref: '1', label: '1 · raíz' },
+        { ref: '1', label: '1 · Tecté' },
         '.',
       ],
     },
@@ -1424,42 +1354,48 @@ if (flightCanvas && heroTrack) {
   renderZettel();
 
   /* ==========================================================================
-     10 · R3: MARGEN DE LÁPIZ (Un párrafo continuo + glosa marginal en grafito)
+     10 · R3: MARGEN DE LÁPIZ (nodos exactos de Tecté.mm)
      ========================================================================== */
   const PENCIL_NOTES = {
-    acerca: {
-      head: 'Nota al margen · Acerca de',
-      note: '“Sin cajas innecesarias ni plantillas genéricas: solo tipografía clara sobre papel #FFFFFF y movimiento donde aporta vida.”',
+    tools: {
+      head: 'Rama · Tools',
+      note: '“Landing Page → Tools → 1409.”',
     },
-    proyectos: {
-      head: 'Nota al margen · Proyectos',
-      note: '“478 puntos en WebGL2 con puentes líquidos smin, además de herramientas cotidianas para leer y aprender idiomas en calma.”',
+    '1409': {
+      head: 'Tools / 1409',
+      note: '“Herramienta perteneciente a Tools.”',
     },
-    servicios: {
-      head: 'Nota al margen · Servicios',
-      note: '“Nos integramos con fundadores y equipos pequeños para diseñar y programar identidades e interfaces de principio a fin.”',
+    works: {
+      head: 'Rama · Works',
+      note: '“Landing Page → Works → Tecté · Contributors.”',
     },
-    contacto: {
-      head: 'Nota al margen · Contacto',
-      note: '“hola@tecte.example — sin formularios largos. Cuéntanos en tres líneas qué estás construyendo.”',
+    tecte: {
+      head: 'Works / Tecté',
+      note: '“Obra principal dentro de Works.”',
+    },
+    contributors: {
+      head: 'Works / Contributors',
+      note: '“Colaboradores dentro de Works.”',
     },
   };
-  let activePencilKey = 'acerca';
+  let activePencilKey = 'tools';
   let pencilTimer = 0;
 
   function initPencil() {
     if (!pencilText) return;
     pencilText.innerHTML = '';
     const pieces = [
-      'En Tecté trabajamos como ',
-      { key: 'acerca', text: 'un taller silencioso de software' },
-      ', dando forma a ',
-      { key: 'proyectos', text: 'objetos tipográficos y cuadernos de lectura' },
-      ' mientras acompañamos a otros equipos con ',
-      { key: 'servicios', text: 'diseño e ingeniería a cuatro manos' },
-      '; nuestra correspondencia sigue abierta en ',
-      { key: 'contacto', text: 'hola@tecte.example' },
-      '.',
+      'Tecté reúne ',
+      { key: 'tools', text: 'Tools' },
+      ' (',
+      { key: '1409', text: '1409' },
+      ') y ',
+      { key: 'works', text: 'Works' },
+      ' (',
+      { key: 'tecte', text: 'Tecté' },
+      ' y ',
+      { key: 'contributors', text: 'Contributors' },
+      ').',
     ];
 
     const btns = [];
@@ -1512,28 +1448,24 @@ if (flightCanvas && heroTrack) {
   initPencil();
 
   /* ==========================================================================
-     11 · R3: LIBRETO A DOS VOCES (Guion LECTOR. / TECTÉ. en blanco y negro)
+     11 · R3: LIBRETO A DOS VOCES (árbol exacto de Tecté.mm)
      ========================================================================== */
   const SCRIPT_SCENES = {
-    acerca: {
-      ask: '¿Qué es exactamente este lugar?',
-      answer:
-        'Un estudio independiente donde el software se diseña con la calma de una imprenta y el rigor táctil de un buen instrumento.',
+    tools: {
+      ask: 'Tools',
+      answer: '1409.',
     },
-    proyectos: {
-      ask: '¿Qué han fabricado en el taller?',
-      answer:
-        'Un laboratorio WebGL2 de 25 coreografías modulares y herramientas ligeras de lectura y lenguaje pensadas para concentrarse.',
+    works: {
+      ask: 'Works',
+      answer: 'Tecté y Contributors.',
     },
-    servicios: {
-      ask: '¿Trabajan en encargos para otros?',
-      answer:
-        'Sí, en proyectos selectos: llevamos identidades dinámicas y sistemas de interfaz desde el primer trazo hasta el código de producción.',
+    '1409': {
+      ask: 'Tools / 1409',
+      answer: 'Herramienta dentro de Tools.',
     },
-    contacto: {
-      ask: '¿Dónde les dejo una carta?',
-      answer:
-        'En hola@tecte.example. Respondemos personalmente en menos de cuarenta y ocho horas.',
+    contributors: {
+      ask: 'Works / Contributors',
+      answer: 'Colaboradores dentro de Works.',
     },
   };
 
@@ -1541,7 +1473,7 @@ if (flightCanvas && heroTrack) {
     {
       speaker: 'TECTÉ.',
       isTecte: true,
-      text: 'Buen día. El papel está despejado.',
+      text: 'Landing Page: Tools y Works.',
     },
   ];
   const scriptAsked = new Set();
@@ -1613,45 +1545,31 @@ if (flightCanvas && heroTrack) {
   renderScript();
 
   /* ==========================================================================
-     12 · R3: APARATO CRÍTICO / NOTAS AL PIE VIVAS (tinta negra pura)
+     12 · R3: APARATO CRÍTICO / NOTAS AL PIE VIVAS (árbol exacto de Tecté.mm)
      ========================================================================== */
   const FOOTNOTES_DATA = [
     {
       num: '1',
-      word: 'software silencioso',
-      note: 'Interfaces pensadas sobre papel blanco #FFFFFF, donde ningún adorno compite con la lectura ni con la atención de quien las usa.',
+      word: 'Tools',
+      note: 'Tools → 1409.',
     },
     {
       num: '2',
-      word: 'objetos ópticos',
-      note: 'Nuestro motor WebGL2 de semitono vivo reúne 25 coreografías inspiradas en Karel Martens, Bruno Munari y Vera Molnár.',
-    },
-    {
-      num: '3',
-      word: 'sistemas a medida',
-      note: 'Dirección creativa e ingeniería de diseño para equipos que cuidan tanto la física de una transición como la arquitectura del código.',
-    },
-    {
-      num: '4',
-      word: 'correspondencia directa',
-      note: 'Escríbenos a hola@tecte.example con lo que tengas en mente; respondemos personalmente en menos de 48 horas.',
+      word: 'Works',
+      note: 'Works → Tecté · Contributors.',
     },
   ];
-  const openFootnotes = new Set(['1']);
+  const openFootnotes = new Set(['1', '2']);
 
   function renderFootnotes() {
     if (!footnotesStem || !footnotesApparatus) return;
     footnotesStem.innerHTML = '';
 
     const parts = [
-      'Tecté cultiva ',
+      'Tecté se divide en ',
       FOOTNOTES_DATA[0],
-      ', ',
-      FOOTNOTES_DATA[1],
-      ', ',
-      FOOTNOTES_DATA[2],
       ' y ',
-      FOOTNOTES_DATA[3],
+      FOOTNOTES_DATA[1],
       '.',
     ];
 
@@ -1691,57 +1609,48 @@ if (flightCanvas && heroTrack) {
     const q = ((cmdInput && cmdInput.value) || '').trim().toLowerCase();
     const all = [
       {
-        id: 'acerca',
-        label: 'Ir a Acerca de',
+        id: 'tools',
+        label: 'Tools',
         hint: '1',
         run: () => {
-          setActiveNav('acerca', true);
+          setActiveNav('tools', true);
           closeCommandPalette();
         },
       },
       {
-        id: 'proyectos',
-        label: 'Ir a Proyectos',
-        hint: '2',
-        run: () => {
-          setActiveNav('proyectos', true);
-          closeCommandPalette();
-        },
-      },
-      {
-        id: 'servicios',
-        label: 'Ir a Servicios',
-        hint: '3',
-        run: () => {
-          setActiveNav('servicios', true);
-          closeCommandPalette();
-        },
-      },
-      {
-        id: 'contacto',
-        label: 'Ir a Contacto',
-        hint: '4',
-        run: () => {
-          setActiveNav('contacto', true);
-          closeCommandPalette();
-        },
-      },
-      {
-        id: 'copy-mail',
-        label: emailCopiedFlag
-          ? 'Correo copiado al portapapeles ✓'
-          : 'Copiar correo hola@tecte.example',
+        id: 'tools-1409',
+        label: 'Tools / 1409',
         hint: '↵',
         run: () => {
-          if (navigator.clipboard && navigator.clipboard.writeText) {
-            navigator.clipboard.writeText('hola@tecte.example').catch(() => {});
-          }
-          emailCopiedFlag = true;
-          renderCommandList();
-          window.setTimeout(() => {
-            emailCopiedFlag = false;
-            closeCommandPalette();
-          }, 420);
+          setActiveNav('tools', true);
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'works',
+        label: 'Works',
+        hint: '2',
+        run: () => {
+          setActiveNav('works', true);
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'works-tecte',
+        label: 'Works / Tecté',
+        hint: '↵',
+        run: () => {
+          setActiveNav('works', true);
+          closeCommandPalette();
+        },
+      },
+      {
+        id: 'works-contributors',
+        label: 'Works / Contributors',
+        hint: '↵',
+        run: () => {
+          setActiveNav('works', true);
+          closeCommandPalette();
         },
       },
       {
@@ -2031,7 +1940,7 @@ if (flightCanvas && heroTrack) {
       applyNavStyle(activeStyleIdx + 1, true);
     } else if (
       e.key >= '1' &&
-      e.key <= '4' &&
+      e.key <= '2' &&
       navVisible &&
       NAV_STYLES[activeStyleIdx].id === 'command'
     ) {
