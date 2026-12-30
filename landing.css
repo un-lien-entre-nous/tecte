@@ -255,10 +255,15 @@ button:focus-visible {
   white-space: nowrap;
   opacity: 0;
   pointer-events: none;
+  transition: color 180ms ease;
   will-change: transform, opacity, filter;
 }
 
-/* 14 · Epígrafe de Ulises Carrión sobre blanco puro */
+.sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase {
+  color: var(--v14-ink, #0a4d9c);
+}
+
+/* 14 · Epígrafe de Ulises Carrión sobre blanco puro (en redonda, tinta viva) */
 .v14-epigraph {
   position: fixed;
   top: clamp(196px, 30vh, 270px);
@@ -289,22 +294,22 @@ button:focus-visible {
 
 .v14-quote {
   font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
-  font-style: italic;
-  font-size: clamp(16.5px, 1.55vw, 19px);
+  font-style: normal;
+  font-size: clamp(17px, 1.55vw, 19.5px);
   line-height: 1.68;
   letter-spacing: -0.004em;
   font-feature-settings: 'liga' 1, 'kern' 1;
-  color: #4a4f59;
+  color: var(--v14-ink-soft, rgba(10, 77, 156, 0.82));
   cursor: pointer;
   display: flex;
   flex-direction: column;
   gap: 12px;
-  transition: opacity 130ms ease, filter 130ms ease, color 140ms var(--ease-out);
+  transition: opacity 130ms ease, filter 130ms ease, color 180ms ease;
 }
 
 @media (hover: hover) and (pointer: fine) {
   .v14-quote:hover {
-    color: var(--ink);
+    color: var(--v14-ink, #0a4d9c);
   }
 }
 
@@ -315,6 +320,48 @@ button:focus-visible {
   font-style: normal;
   font-size: 13.5px;
   letter-spacing: 0.02em;
+  color: var(--v14-ink-mute, rgba(10, 77, 156, 0.56));
+  transition: color 180ms ease;
+}
+
+.v14-ink-bar {
+  margin-top: 26px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+}
+
+.v14-ink-dot {
+  appearance: none;
+  border: 0;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--sw, #0a4d9c);
+  cursor: pointer;
+  opacity: 0.72;
+  transition: transform 140ms var(--ease-out), opacity 140ms ease,
+    box-shadow 140ms var(--ease-out);
+}
+
+.v14-ink-dot.is-active {
+  opacity: 1;
+  transform: scale(1.15);
+  box-shadow: 0 0 0 2px #ffffff, 0 0 0 3.5px var(--sw, #0a4d9c);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v14-ink-dot:hover {
+    opacity: 1;
+    transform: scale(1.15);
+  }
+}
+
+.v14-ink-label {
+  margin-left: 6px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 10.5px;
   color: var(--subtle);
 }
 

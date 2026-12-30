@@ -651,6 +651,7 @@ const garamondSubLinks = hasDOM
   : [];
 const v14Epigraph = hasDOM ? document.getElementById('v14-epigraph') : null;
 const v14Quote = hasDOM ? document.getElementById('v14-quote') : null;
+const v14InkBar = hasDOM ? document.getElementById('v14-ink-bar') : null;
 const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
 const cmdBackdrop = hasDOM ? document.getElementById('cmd-backdrop') : null;
 const cmdInput = hasDOM ? document.getElementById('cmd-input') : null;
@@ -764,6 +765,91 @@ if (flightCanvas && heroTrack) {
     raunoWarmTimer = window.setTimeout(() => {
       raunoIsWarm = false;
     }, 260);
+  }
+
+  const V14_INKS = [
+    {
+      id: 'cobalto',
+      label: 'Azul imprenta',
+      ink: '#0A4D9C',
+      soft: 'rgba(10, 77, 156, 0.82)',
+      mute: 'rgba(10, 77, 156, 0.56)',
+    },
+    {
+      id: 'piscina',
+      label: 'Azul piscina',
+      ink: '#0077CC',
+      soft: 'rgba(0, 119, 204, 0.84)',
+      mute: 'rgba(0, 119, 204, 0.56)',
+    },
+    {
+      id: 'verde',
+      label: 'Verde Martens',
+      ink: '#007A43',
+      soft: 'rgba(0, 122, 67, 0.84)',
+      mute: 'rgba(0, 122, 67, 0.56)',
+    },
+    {
+      id: 'rosa',
+      label: 'Rosa serigráfico',
+      ink: '#C91865',
+      soft: 'rgba(201, 24, 101, 0.84)',
+      mute: 'rgba(201, 24, 101, 0.56)',
+    },
+    {
+      id: 'ocre',
+      label: 'Ámbar sol',
+      ink: '#9A6B00',
+      soft: 'rgba(154, 107, 0, 0.84)',
+      mute: 'rgba(154, 107, 0, 0.56)',
+    },
+    {
+      id: 'grafito',
+      label: 'Grafito',
+      ink: '#3C414A',
+      soft: 'rgba(60, 65, 74, 0.82)',
+      mute: 'rgba(60, 65, 74, 0.54)',
+    },
+  ];
+  let v14InkIdx = 0;
+
+  function applyV14Ink(idx) {
+    v14InkIdx = idx;
+    const item = V14_INKS[idx];
+    if (!item) return;
+    document.documentElement.style.setProperty('--v14-ink', item.ink);
+    document.documentElement.style.setProperty('--v14-ink-soft', item.soft);
+    document.documentElement.style.setProperty('--v14-ink-mute', item.mute);
+    if (v14InkBar) {
+      const dots = v14InkBar.querySelectorAll('.v14-ink-dot');
+      dots.forEach((d, i) => {
+        d.classList.toggle('is-active', i === idx);
+        d.setAttribute('aria-checked', i === idx ? 'true' : 'false');
+      });
+      const lbl = v14InkBar.querySelector('.v14-ink-label');
+      if (lbl) lbl.textContent = item.label;
+    }
+  }
+
+  if (v14InkBar) {
+    v14InkBar.innerHTML = '';
+    V14_INKS.forEach((item, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.role = 'radio';
+      btn.className = 'v14-ink-dot' + (idx === v14InkIdx ? ' is-active' : '');
+      btn.style.setProperty('--sw', item.ink);
+      btn.title = item.label;
+      btn.setAttribute('aria-label', item.label);
+      btn.setAttribute('aria-checked', idx === v14InkIdx ? 'true' : 'false');
+      btn.addEventListener('click', () => applyV14Ink(idx));
+      v14InkBar.appendChild(btn);
+    });
+    const lbl = document.createElement('span');
+    lbl.className = 'v14-ink-label';
+    lbl.textContent = V14_INKS[v14InkIdx].label;
+    v14InkBar.appendChild(lbl);
+    applyV14Ink(v14InkIdx);
   }
 
   const CARRION_QUOTES = {
