@@ -459,6 +459,17 @@ const HERO_BACKGROUNDS = [
   { code: '68', title: 'Merz 1 + 11 · Typoreklame', cat: 'Kurt Schwitters · 1923–24', src: 'assets/hero-curated/68-merz-1-11-schwitters.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '69', title: 'Foto-Auge · Dada', cat: 'Jan Tschichold · 1929', src: 'assets/hero-curated/69-fotoauge-tschichold-dada.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '70', title: 'El Corno Emplumado nº 24', cat: 'Ciudad de México · 1967', src: 'assets/hero-curated/70-corno-emplumado-24.jpg', pos: 'center center', isRawNewspaper: true },
+  // Tanda 6 · Neue Grafik (1959), Emil Ruder (Typographie) e IDEA Magazine (Japón)
+  { code: '71', title: 'Neue Grafik nº 2 · Portada', cat: 'Diseño suizo · 1959', src: 'assets/hero-curated/71-neue-grafik-portada.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '72', title: 'Neue Grafik · Puntos y Jazz', cat: 'Max Huber / Italia · 1959', src: 'assets/hero-curated/72-neue-grafik-puntos.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '73', title: 'Neue Grafik · Retícula', cat: 'Diseño suizo-italiano · 1959', src: 'assets/hero-curated/73-neue-grafik-reticula.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '74', title: 'Emil Ruder · Dada y columnas', cat: 'Typographie · Basilea', src: 'assets/hero-curated/74-ruder-dada-columnas.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '75', title: 'Emil Ruder · Líneas y ritmos', cat: 'Typographie · Basilea', src: 'assets/hero-curated/75-ruder-lineas-ritmos.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '76', title: 'Emil Ruder · O / Tolstói', cat: 'Typographie · Basilea', src: 'assets/hero-curated/76-ruder-o-tolstoi.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '77', title: 'Emil Ruder · Portadas y texto', cat: 'Typographie · Basilea', src: 'assets/hero-curated/77-ruder-portadas-texto.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '78', title: 'Emil Ruder · Tipos y columnas', cat: 'Typographie · Basilea', src: 'assets/hero-curated/78-ruder-tipos-freude.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '79', title: 'IDEA Magazine · Morisawa / News', cat: 'Tokio · diseño gráfico', src: 'assets/hero-curated/79-idea-japon-news.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '80', title: 'IDEA · Renaissance + Suiza', cat: 'Tokio / Zúrich', src: 'assets/hero-curated/80-idea-renaissance-suiza.jpg', pos: 'center center', isRawNewspaper: true },
 ];
 
 /* ============================================================================
@@ -815,8 +826,8 @@ if (flightCanvas && heroTrack) {
   const bgBwBtn = document.getElementById('bg-bw-toggle');
   let activeBgIdx = Math.max(
     0,
-    HERO_BACKGROUNDS.findIndex((b) => b.code === '62')
-  ); // Arranca en 62 · De Stijl nº 9 (1924)
+    HERO_BACKGROUNDS.findIndex((b) => b.code === '72')
+  ); // Arranca en 72 · Neue Grafik · Puntos (1959)
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
