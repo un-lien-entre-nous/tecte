@@ -421,10 +421,7 @@ const HERO_BACKGROUNDS = [
   { code: '28', title: 'Exposición Nueva Poesía', cat: 'Galería U · OVUM 10 (1969)', src: 'assets/hero-curated/28-nueva-poesia-1969.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '29', title: 'Other Books and So · Cat. 1', cat: 'Carrión · Otoño 1975', src: 'assets/hero-curated/29-obas-cat1-1975.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '30', title: 'Other Books and So · 4 Perf.', cat: 'Carrión · Ámsterdam 1977', src: 'assets/hero-curated/30-obas-performances.jpg', pos: 'center center', isRawNewspaper: true },
-  // Tanda 3 · Mercato del Sale, Bentivoglio (OBAS), OVUM 10 (nº 1, 2, 3, 5, 7, 8, 10) y Centro Tool
-  { code: '31', title: 'Ugo Carrega · La pagina', cat: 'Mercato del Sale · 1974', src: 'assets/hero-curated/31-mercato-carrega-scrittura.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '32', title: 'Pratica della lettura', cat: 'Mercato del Sale · 1976', src: 'assets/hero-curated/32-mercato-pratica-lettura.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '33', title: 'Maurizio Osti · 1010', cat: 'Mercato del Sale · 1979', src: 'assets/hero-curated/33-mercato-osti-1010.jpg', pos: 'center center', isRawNewspaper: true },
+  // Tanda 3 · Bentivoglio (OBAS), OVUM 10 (nº 1, 2, 3, 5, 7, 8, 10) y Centro Tool
   { code: '34', title: 'Bentivoglio · OBAS 1978', cat: 'Other Books and So · Ámsterdam', src: 'assets/hero-curated/34-bentivoglio-obas-78.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '35', title: 'Bentivoglio · Tarjetas', cat: 'Poegraphy · 1978', src: 'assets/hero-curated/35-bentivoglio-tarjetas.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '36', title: 'OVUM 10 · Diarios 1972', cat: 'Padín · Poesía Concreta', src: 'assets/hero-curated/36-ovum10-diarios-72.jpg', pos: 'center center', isRawNewspaper: true },
@@ -448,12 +445,20 @@ const HERO_BACKGROUNDS = [
   { code: '53', title: 'Brain Cell nº 128 · Índice', cat: 'Ryosuke Cohen · Japón 1989', src: 'assets/hero-curated/53-braincell-128-indice.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '54', title: 'Brain Cell nº 232 · Índice', cat: 'Ryosuke Cohen · Japón 1991', src: 'assets/hero-curated/54-braincell-232-indice.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '55', title: 'Brain Cell nº 155 · Sellos', cat: 'Ryosuke Cohen · Japón 1989', src: 'assets/hero-curated/55-braincell-155-sellos.jpg', pos: 'center center', isRawNewspaper: true },
+  // Ugo Carrega y Kaldron
   { code: '56', title: 'Ugo Carrega · Segni in uso', cat: 'Esercizi del verbale · 1973', src: 'assets/hero-curated/56-carrega-segni-in-uso.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '57', title: 'Mercato del Sale · Libri', cat: 'Giancarlo Pavanello · 1979', src: 'assets/hero-curated/57-mercato-libri-79.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '58', title: 'Mercato del Sale · Corsivo', cat: 'Concetto Pozzati · 1978', src: 'assets/hero-curated/58-mercato-corsivo-78.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '59', title: 'Mercato del Sale · Forme', cat: 'Maurizio Osti · 1976', src: 'assets/hero-curated/59-mercato-forme-76.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '60', title: 'Kaldron · Espirales', cat: 'Poesía visual · diagramas', src: 'assets/hero-curated/60-kaldron-espirales.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '61', title: 'Kaldron · Kanji visual', cat: 'Poesía visual · caligrafía', src: 'assets/hero-curated/61-kaldron-kanji-visual.jpg', pos: 'center center', isRawNewspaper: true },
+  // Tanda 5 · De Stijl nº 9 (1924), Merz (Schwitters), Foto-Auge (Tschichold) y El Corno Emplumado
+  { code: '62', title: 'De Stijl nº 9 · Portada', cat: 'Theo van Doesburg · 1924', src: 'assets/hero-curated/62-destijl-9-portada.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '63', title: 'De Stijl nº 9 · Modernismen', cat: 'Theo van Doesburg · 1924', src: 'assets/hero-curated/63-destijl-9-modernismen.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '64', title: 'De Stijl nº 9 · Man Ray', cat: 'Construcción 1920 · 1924', src: 'assets/hero-curated/64-destijl-9-man-ray.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '65', title: 'De Stijl nº 9 · Rondblik', cat: 'Peter Röhl · 1924', src: 'assets/hero-curated/65-destijl-9-rondblik.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '66', title: 'De Stijl nº 9 · Vitral modular', cat: 'Glas-in-lood · 1924', src: 'assets/hero-curated/66-destijl-9-vitral.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '67', title: 'De Stijl nº 9 · Merz Verlag', cat: 'Anuncios tipográficos · 1924', src: 'assets/hero-curated/67-destijl-9-merz-anuncios.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '68', title: 'Merz 1 + 11 · Typoreklame', cat: 'Kurt Schwitters · 1923–24', src: 'assets/hero-curated/68-merz-1-11-schwitters.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '69', title: 'Foto-Auge · Dada', cat: 'Jan Tschichold · 1929', src: 'assets/hero-curated/69-fotoauge-tschichold-dada.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '70', title: 'El Corno Emplumado nº 24', cat: 'Ciudad de México · 1967', src: 'assets/hero-curated/70-corno-emplumado-24.jpg', pos: 'center center', isRawNewspaper: true },
 ];
 
 /* ============================================================================
@@ -808,7 +813,10 @@ if (flightCanvas && heroTrack) {
   const bgCodeEl = document.getElementById('bg-active-code');
   const bgTitleEl = document.getElementById('bg-active-title');
   const bgBwBtn = document.getElementById('bg-bw-toggle');
-  let activeBgIdx = 46; // Arranca en 46 · De Stijl nº 75/76 (1926)
+  let activeBgIdx = Math.max(
+    0,
+    HERO_BACKGROUNDS.findIndex((b) => b.code === '62')
+  ); // Arranca en 62 · De Stijl nº 9 (1924)
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
@@ -853,7 +861,7 @@ if (flightCanvas && heroTrack) {
     bgDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = 'Fondos curados (62 · teclas , / .)';
+    heading.textContent = `Fondos curados (${HERO_BACKGROUNDS.length} · teclas , / .)`;
     bgDrawer.appendChild(heading);
 
     HERO_BACKGROUNDS.forEach((bg, idx) => {
