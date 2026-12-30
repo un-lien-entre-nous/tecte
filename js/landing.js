@@ -667,7 +667,7 @@ if (flightCanvas && heroTrack) {
   const baseInks = sampleInks('munari-cielo');
   const liveInks = {
     ...baseInks,
-    dot: [...baseInks.dot],
+    dot: [1.0, 1.0, 1.0],
   };
 
   const firma = compileCursiveWordDots('firma');
@@ -2351,11 +2351,6 @@ if (flightCanvas && heroTrack) {
         : scrollT >= 0.9995
           ? offYNav
           : midScreenY - gridRows * 0.5 * cellCss;
-
-    const dotFade = smoothstep(0.28, 0.78, scrollT);
-    liveInks.dot[0] = baseInks.dot[0] + (1.0 - baseInks.dot[0]) * dotFade;
-    liveInks.dot[1] = baseInks.dot[1] + (1.0 - baseInks.dot[1]) * dotFade;
-    liveInks.dot[2] = baseInks.dot[2] + (1.0 - baseInks.dot[2]) * dotFade;
 
     if (heroNewspaper) {
       const paperOpacity = 1.0 - smoothstep(0.1, 0.74, scrollT);
