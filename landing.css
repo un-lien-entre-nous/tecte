@@ -140,7 +140,7 @@ button:focus-visible {
   padding: 0 16px;
   border-radius: 10px;
   background: transparent;
-  font-family: 'Commissioner', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  font-family: 'Rethink Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
   font-size: 17px;
   font-weight: 500;
@@ -274,7 +274,7 @@ button:focus-visible {
   gap: 2px;
   min-height: 40px;
   padding: 0 6px;
-  font-family: 'Commissioner', -apple-system, BlinkMacSystemFont, 'Segoe UI',
+  font-family: 'Rethink Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI',
     sans-serif;
   font-size: 17px;
   font-weight: 500;
@@ -597,7 +597,7 @@ button:focus-visible {
 }
 
 .sidenote-text {
-  font-family: 'Commissioner', -apple-system, sans-serif;
+  font-family: 'Rethink Sans', -apple-system, sans-serif;
   font-size: 15px;
   line-height: 1.62;
   letter-spacing: -0.01em;
@@ -609,7 +609,7 @@ button:focus-visible {
   flex-wrap: wrap;
   align-items: center;
   gap: 6px 14px;
-  font-family: 'Commissioner', -apple-system, sans-serif;
+  font-family: 'Rethink Sans', -apple-system, sans-serif;
   font-size: 13.5px;
   color: var(--subtle);
 }
@@ -675,7 +675,7 @@ button:focus-visible {
 }
 
 .editorial-epigraph {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 13.5px;
   line-height: 1.55;
   color: var(--subtle);
@@ -690,7 +690,7 @@ button:focus-visible {
 }
 
 .editorial-lead {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: clamp(18px, 1.9vw, 21.5px);
   line-height: 1.58;
   letter-spacing: -0.014em;
@@ -717,7 +717,7 @@ button:focus-visible {
 }
 
 .editorial-entry-title {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 15.5px;
   font-weight: 600;
   color: var(--ink);
@@ -731,7 +731,7 @@ button:focus-visible {
 }
 
 .editorial-entry p {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 14.5px;
   line-height: 1.58;
   color: var(--graphite);
@@ -780,7 +780,7 @@ button:focus-visible {
 }
 
 .telescopic-prose {
-  font-family: 'Commissioner', -apple-system, sans-serif;
+  font-family: 'Rethink Sans', -apple-system, sans-serif;
   font-size: clamp(21px, 2.35vw, 28px);
   font-weight: 400;
   line-height: 1.58;
@@ -874,7 +874,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 14px;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: clamp(18px, 1.95vw, 22px);
   line-height: 1.56;
   letter-spacing: -0.014em;
@@ -919,7 +919,7 @@ button:focus-visible {
   background: transparent;
   padding: 5px 8px;
   border-radius: 5px;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 16.5px;
   font-weight: 500;
   color: #545963;
@@ -964,7 +964,7 @@ button:focus-visible {
 }
 
 .proof-manuscript {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: clamp(20px, 2.2vw, 26px);
   line-height: 1.75;
   letter-spacing: -0.015em;
@@ -1043,7 +1043,7 @@ button:focus-visible {
   display: flex;
   flex-direction: column;
   gap: 6px;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 13px;
   line-height: 1.5;
   color: var(--muted);
@@ -1114,7 +1114,7 @@ button:focus-visible {
 }
 
 .density-body {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   color: var(--ink);
   transition: filter 140ms ease, opacity 140ms ease;
 }
@@ -1225,7 +1225,7 @@ button:focus-visible {
 }
 
 .zettel-prose {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: clamp(19px, 2.1vw, 24px);
   line-height: 1.58;
   letter-spacing: -0.015em;
@@ -1281,7 +1281,7 @@ button:focus-visible {
 }
 
 .pencil-text {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: clamp(19px, 2.05vw, 24px);
   line-height: 1.66;
   letter-spacing: -0.015em;
@@ -1310,7 +1310,7 @@ button:focus-visible {
 .pencil-note {
   padding-left: 18px;
   border-left: 1px solid rgba(20, 21, 24, 0.28);
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-style: italic;
   font-size: 15.5px;
   line-height: 1.6;
@@ -1380,7 +1380,7 @@ button:focus-visible {
 }
 
 .script-speech {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 17.5px;
   line-height: 1.56;
   color: #20232a;
@@ -1413,7 +1413,7 @@ button:focus-visible {
   background: transparent;
   padding: 2px 0;
   text-align: left;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 16px;
   line-height: 1.45;
   color: var(--muted);
@@ -1451,7 +1451,7 @@ button:focus-visible {
 }
 
 .footnotes-stem {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: clamp(21px, 2.3vw, 27px);
   line-height: 1.56;
   letter-spacing: -0.017em;
@@ -1551,7 +1551,7 @@ button:focus-visible {
   align-items: baseline;
   gap: 8px;
   margin-bottom: 7px;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
 }
 
 .matuschak-preview-sec {
@@ -1652,7 +1652,7 @@ button:focus-visible {
 }
 
 .matuschak-note h3 {
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 17.5px;
   font-weight: 600;
   letter-spacing: -0.015em;
@@ -1672,7 +1672,7 @@ button:focus-visible {
   border: 0;
   background: transparent;
   padding: 0;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 13px;
   font-weight: 600;
   color: var(--ink);
@@ -1737,7 +1737,7 @@ button:focus-visible {
   border: 0;
   outline: 0;
   background: transparent;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 16px;
   color: var(--ink);
 }
@@ -1769,7 +1769,7 @@ button:focus-visible {
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  font-family: 'Commissioner', sans-serif;
+  font-family: 'Rethink Sans', sans-serif;
   font-size: 14.5px;
   color: var(--ink);
   cursor: pointer;
