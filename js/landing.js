@@ -769,25 +769,11 @@ if (flightCanvas && heroTrack) {
 
   const V14_INKS = [
     {
-      id: 'piscina',
-      label: 'Azul piscina',
-      ink: '#008CFF',
-      soft: '#008CFF',
-      mute: 'rgba(0, 140, 255, 0.72)',
-    },
-    {
-      id: 'rosa',
-      label: 'Rosa frambuesa',
-      ink: '#FF1F7D',
-      soft: '#FF1F7D',
-      mute: 'rgba(255, 31, 125, 0.72)',
-    },
-    {
-      id: 'verde',
-      label: 'Verde hoja',
-      ink: '#00B85C',
-      soft: '#00B85C',
-      mute: 'rgba(0, 184, 92, 0.72)',
+      id: 'negro',
+      label: 'Negro',
+      ink: '#141518',
+      soft: '#141518',
+      mute: 'rgba(20, 21, 24, 0.56)',
     },
     {
       id: 'bermellon',
@@ -795,20 +781,6 @@ if (flightCanvas && heroTrack) {
       ink: '#FF3B1D',
       soft: '#FF3B1D',
       mute: 'rgba(255, 59, 29, 0.72)',
-    },
-    {
-      id: 'iris',
-      label: 'Violeta iris',
-      ink: '#5C33FF',
-      soft: '#5C33FF',
-      mute: 'rgba(92, 51, 255, 0.72)',
-    },
-    {
-      id: 'sol',
-      label: 'Amarillo sol',
-      ink: '#F5A800',
-      soft: '#F5A800',
-      mute: 'rgba(245, 168, 0, 0.76)',
     },
   ];
   let v14InkIdx = 0;
