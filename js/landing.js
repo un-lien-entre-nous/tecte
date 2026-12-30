@@ -650,6 +650,8 @@ const garamondSubLinks = hasDOM
   ? Array.from(document.querySelectorAll('[data-gnav]'))
   : [];
 const v14Stage = hasDOM ? document.getElementById('v14-stage') : null;
+const v14Epigraph = hasDOM ? document.getElementById('v14-epigraph') : null;
+const v14Quote = hasDOM ? document.getElementById('v14-quote') : null;
 const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
 const cmdBackdrop = hasDOM ? document.getElementById('cmd-backdrop') : null;
 const cmdInput = hasDOM ? document.getElementById('cmd-input') : null;
@@ -765,6 +767,64 @@ if (flightCanvas && heroTrack) {
     }, 260);
   }
 
+  const CARRION_QUOTES = {
+    en: [
+      '“The most beautiful and perfect book in the world is a book with only blank pages, in the same way that the most complete language is that which lies beyond all that the words of a man can say.',
+      'Every book of the new art is searching after that book of absolute whiteness, in the same way that every poem searches for silence.”',
+    ],
+    es: [
+      '«El libro más hermoso y perfecto del mundo es un libro con solo páginas en blanco, del mismo modo que el lenguaje más completo es el que está más allá de todo lo que las palabras de un hombre pueden decir.',
+      'Todo libro del arte nuevo busca ese libro de blancura absoluta, del mismo modo que todo poema busca el silencio.»',
+    ],
+  };
+  let v14QuoteLang = 'en';
+  let v14QuoteTimer = 0;
+
+  function renderV14Quote() {
+    if (!v14Quote) return;
+    const pars = CARRION_QUOTES[v14QuoteLang];
+    v14Quote.innerHTML = `<p>${pars[0]}</p><p>${pars[1]}</p>`;
+  }
+  renderV14Quote();
+
+  if (v14Quote) {
+    const flipQuoteLang = () => {
+      v14QuoteLang = v14QuoteLang === 'en' ? 'es' : 'en';
+      clearTimeout(v14QuoteTimer);
+      if (v14Epigraph) v14Epigraph.classList.add('is-swapping');
+      v14QuoteTimer = window.setTimeout(() => {
+        renderV14Quote();
+        if (v14Epigraph) v14Epigraph.classList.remove('is-swapping');
+      }, 75);
+    };
+    v14Quote.addEventListener('click', flipQuoteLang);
+    v14Quote.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        flipQuoteLang();
+      }
+    });
+  }
+
+  function syncV14Epigraph() {
+    if (!v14Epigraph) return;
+    const isV14 = NAV_STYLES[activeStyleIdx].id === 'garamond-dither';
+    if (!isV14) {
+      v14Epigraph.hidden = true;
+      v14Epigraph.dataset.open = 'false';
+      return;
+    }
+    v14Epigraph.hidden = false;
+    if (garamondSubnav) {
+      const subR = garamondSubnav.getBoundingClientRect();
+      if (subR.bottom > 20) {
+        v14Epigraph.style.top = `${Math.round(subR.bottom + 24)}px`;
+      }
+    }
+    const shouldShow = navVisible && !sidenotePinnedId;
+    v14Epigraph.dataset.open = shouldShow ? 'true' : 'false';
+  }
+
   function syncGaramondSubPills() {
     for (const gl of garamondSubLinks) {
       gl.classList.toggle('is-active', gl.dataset.gnav === sidenotePinnedId);
@@ -772,9 +832,15 @@ if (flightCanvas && heroTrack) {
   }
 
   function syncSidenoteGloss() {
+    syncV14Epigraph();
     if (!sidenoteGloss || !sidenoteContent) return;
     const modeId = NAV_STYLES[activeStyleIdx].id;
-    if ((modeId !== 'sidenote' && modeId !== 'garamond') || !navVisible) {
+    if (
+      (modeId !== 'sidenote' &&
+        modeId !== 'garamond' &&
+        modeId !== 'garamond-dither') ||
+      !navVisible
+    ) {
       sidenoteGloss.dataset.open = 'false';
       return;
     }
@@ -786,7 +852,10 @@ if (flightCanvas && heroTrack) {
     const note = MATUSCHAK_NOTES[targetId];
     if (!note) return;
 
-    if (modeId === 'garamond' && garamondSubnav) {
+    if (
+      (modeId === 'garamond' || modeId === 'garamond-dither') &&
+      garamondSubnav
+    ) {
       const subR = garamondSubnav.getBoundingClientRect();
       if (subR.bottom > 20) {
         sidenoteGloss.style.top = `${Math.round(subR.bottom + 26)}px`;
@@ -1952,7 +2021,11 @@ if (flightCanvas && heroTrack) {
     hideRaunoGhost();
     hideMatuschakPreview();
     closeCommandPalette();
-    if (item.id === 'sidenote' || item.id === 'garamond') {
+    if (
+      item.id === 'sidenote' ||
+      item.id === 'garamond' ||
+      item.id === 'garamond-dither'
+    ) {
       sidenotePinnedId = '';
       for (const link of navLinks) link.classList.remove('is-active');
     } else {
@@ -2110,7 +2183,11 @@ if (flightCanvas && heroTrack) {
       setDrawerOpen(false);
       hideMatuschakPreview();
       const modeId = NAV_STYLES[activeStyleIdx].id;
-      if (modeId === 'sidenote' || modeId === 'garamond') {
+      if (
+        modeId === 'sidenote' ||
+        modeId === 'garamond' ||
+        modeId === 'garamond-dither'
+      ) {
         sidenotePinnedId = '';
         for (const link of navLinks) link.classList.remove('is-active');
         syncGaramondSubPills();

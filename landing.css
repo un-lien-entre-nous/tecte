@@ -215,7 +215,7 @@ button:focus-visible {
 }
 
 .sticky-nav[data-nav-style='garamond-dither'] {
-  padding-top: calc(clamp(38px, 8.5vh, 84px) + env(safe-area-inset-top, 0px));
+  padding-top: calc(clamp(32px, 6.8vh, 68px) + env(safe-area-inset-top, 0px));
 }
 
 .sticky-nav[data-nav-style='garamond'] .sticky-nav-inner,
@@ -277,8 +277,8 @@ button:focus-visible {
   left: 50%;
   bottom: 0;
   transform: translateX(-50%);
-  width: min(640px, 88vw);
-  height: min(39vh, 316px);
+  width: min(620px, 88vw);
+  height: min(35vh, 290px);
   overflow: hidden;
   -webkit-mask-image: linear-gradient(
       to bottom,
@@ -353,19 +353,82 @@ button:focus-visible {
   );
 }
 
-.sticky-nav[data-nav-style='garamond'] .garamond-subnav {
+/* 14 · Epígrafe de Ulises Carrión en el blanco entre el saludo y los libros */
+.v14-epigraph {
+  position: fixed;
+  top: clamp(190px, 27vh, 248px);
+  left: 50%;
+  width: min(470px, calc(100vw - 44px));
+  z-index: 47;
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(-50%, 6px, 0);
+  transition: opacity 180ms var(--ease-out), transform 200ms var(--ease-out),
+    filter 140ms ease;
+}
+
+.v14-epigraph[hidden] {
+  display: none;
+}
+
+.v14-epigraph[data-open='true'] {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(-50%, 0, 0);
+}
+
+.v14-epigraph.is-swapping .v14-quote {
+  opacity: 0.45;
+  filter: blur(1.4px);
+}
+
+.v14-quote {
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-style: italic;
+  font-size: clamp(16.5px, 1.55vw, 19px);
+  line-height: 1.68;
+  letter-spacing: -0.004em;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  color: #4a4f59;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  transition: opacity 130ms ease, filter 130ms ease, color 140ms var(--ease-out);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v14-quote:hover {
+    color: var(--ink);
+  }
+}
+
+.v14-cite {
+  margin-top: 12px;
+  text-align: right;
+  font-family: 'EB Garamond', Georgia, serif;
+  font-style: normal;
+  font-size: 13.5px;
+  letter-spacing: 0.02em;
+  color: var(--subtle);
+}
+
+.sticky-nav[data-nav-style='garamond'] .garamond-subnav,
+.sticky-nav[data-nav-style='garamond-dither'] .garamond-subnav {
   display: flex;
   justify-content: center;
   align-items: center;
   gap: clamp(28px, 4vw, 46px);
-  margin-top: clamp(16px, 2.6vh, 26px);
+  margin-top: clamp(12px, 2vh, 22px);
   opacity: 0;
   pointer-events: none;
   transform: translate3d(0, 6px, 0);
   transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
-.sticky-nav[data-nav-style='garamond'][data-visible='true'] .garamond-subnav {
+.sticky-nav[data-nav-style='garamond'][data-visible='true'] .garamond-subnav,
+.sticky-nav[data-nav-style='garamond-dither'][data-visible='true']
+  .garamond-subnav {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0);
