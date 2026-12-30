@@ -386,34 +386,30 @@ const HERO_BACKGROUNDS = [
     pos: 'center 22%',
     isRawNewspaper: true,
   },
-  // Ulises Carrión · ART IS (postales, sellos e índices en blanco puro)
-  { code: '01', title: 'ART IS · Postales 1', cat: 'Carrión · Arte Correo (encuadre ceñido)', src: 'assets/hero-01-artis.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '02', title: 'ART IS · Postales 2', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p15.jpg' },
-  { code: '03', title: 'ART IS · Postales 3', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p16.jpg' },
-  { code: '04', title: 'ART IS · Postales 4', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p17.jpg' },
-  { code: '05', title: 'ART IS · Índice (Padín)', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p18.jpg' },
-  // Ulises Carrión · Ephemera #1 al #12 (OBAS, Ámsterdam 1977–1978)
-  { code: '06', title: 'Ephemera Nº 1 (1977)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p20.jpg' },
-  { code: '07', title: 'Ephemera Nº 2 y 3', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p21.jpg' },
-  { code: '08', title: 'Ephemera Nº 4 y 5 (Padín)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p22.jpg' },
-  { code: '09', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera (blanco puro)', src: 'assets/ephemera-6-7-blanco.jpg?v=2', pos: 'center center', isRawNewspaper: true },
-  { code: '10', title: 'Ephemera Nº 8 y 9', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p24.jpg' },
-  { code: '11', title: 'Ephemera Nº 10 y 11', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p25.jpg' },
-  { code: '12', title: 'Ephemera Nº 12 + Índice', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p26.jpg' },
-  // Ulises Carrión · E.A.M.I.S. (sobres y sellos postales)
-  { code: '13', title: 'E.A.M.I.S. · Sobres 1', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p39.jpg' },
-  { code: '14', title: 'E.A.M.I.S. · Sobres 2', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p40.jpg' },
-  { code: '15', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S. (encuadre ceñido)', src: 'assets/hero-15-eamis.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '16', title: 'E.A.M.I.S. · Sobres 4', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p42.jpg' },
-  { code: '17', title: 'E.A.M.I.S. · Sobres 5', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p43.jpg' },
-  // Clemente Padín · Los Huevos del Plata y OVUM 10
-  { code: '18', title: 'Huevos nº 4 (pliego)', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n4-p0.jpg' },
-  { code: '19', title: 'Huevos nº 1', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n1-p0.jpg' },
-  { code: '20', title: 'Huevos nº 5', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n5-p0.jpg' },
-  { code: '21', title: 'OVUM 10 nº 8 · círculos', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p10.jpg' },
-  // Bruno Munari
-  { code: '22', title: 'Campo Grafico · Non Programma', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p12.jpg' },
-  { code: '23', title: 'Munari · Mercato del Sale', cat: 'Bruno Munari', src: 'assets/archive-samples/munari-1976-p0.jpg' },
+  // Ulises Carrión · Finalistas previas (encuadre ceñido, blanco puro)
+  { code: '01', title: 'ART IS · Postales 1', cat: 'Carrión · Arte Correo', src: 'assets/hero-01-artis.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '02', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera', src: 'assets/ephemera-6-7-blanco.jpg?v=2', pos: 'center center', isRawNewspaper: true },
+  { code: '03', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S.', src: 'assets/hero-15-eamis.jpg', pos: 'center center', isRawNewspaper: true },
+  // Clemente Padín · Los Huevos del Plata (pliegos horizontales tipo periódico)
+  { code: '04', title: 'Huevos nº 4 · Collage', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/04-huevos4-collage.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '05', title: 'Huevos nº 4 · Portada', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/05-huevos4-portada.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '06', title: 'Huevos nº 2–3 · Huidobro', cat: 'Padín · Creacionismo', src: 'assets/hero-curated/06-huevos23-huidobro.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '07', title: 'Huevos nº 2–3 · Columnas', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/07-huevos23-columnas.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '08', title: 'Huevos nº 2–3 · Librería', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/08-huevos23-libreria.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '09', title: 'Huevos nº 0 · Pliego A', cat: 'Padín · Pliego desplegado', src: 'assets/hero-curated/09-huevos0-pliego-a.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '10', title: 'Huevos nº 0 · Pliego B', cat: 'Padín · Pliego desplegado', src: 'assets/hero-curated/10-huevos0-pliego-b.jpg', pos: 'center center', isRawNewspaper: true },
+  // Ulises Carrión · Other Books and So + Arte Correo
+  { code: '11', title: 'Other Books and So · Cat. 3', cat: 'Carrión · Ámsterdam 1976', src: 'assets/hero-curated/11-obas-cat3-postal.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '12', title: 'Other Books and So · Archivo', cat: 'Carrión · Ámsterdam 1976', src: 'assets/hero-curated/12-obas-cat3-archivo.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '13', title: 'ART IS · Postales 2', cat: 'Carrión · Arte Correo', src: 'assets/hero-curated/13-artis-postales2.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '14', title: 'Ephemera Nº 4 y 5 (Padín)', cat: 'Carrión + Padín', src: 'assets/hero-curated/14-ephemera-4-5-padin.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '15', title: 'Ephemera Nº 12 + Índice', cat: 'Carrión · Ephemera', src: 'assets/hero-curated/15-ephemera-12-indice.jpg', pos: 'center center', isRawNewspaper: true },
+  // Poesía Visual, Imprenta y Vanguardia · Kaldron, Campo Grafico (Munari), OVUM 10
+  { code: '16', title: 'Kaldron nº 15 · Diagramas', cat: 'Poesía visual · 1982', src: 'assets/hero-curated/16-kaldron15-diagramas.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '17', title: 'Kaldron nº 15 · Periódico', cat: 'Poesía visual · 1982', src: 'assets/hero-curated/17-kaldron15-periodico.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '18', title: 'Campo Grafico · Diario', cat: 'Milán · 1935–38 (Munari)', src: 'assets/hero-curated/18-campo-grafico-diario.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '19', title: 'Campo Grafico · Imprenta', cat: 'Milán · 1935 (Munari)', src: 'assets/hero-curated/19-campo-grafico-imprenta.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '20', title: 'OVUM 10 · Poema/Proceso', cat: 'Padín · Montevideo 1969', src: 'assets/hero-curated/20-ovum1-poema-proceso.jpg', pos: 'center center', isRawNewspaper: true },
 ];
 
 /* ============================================================================
@@ -768,7 +764,7 @@ if (flightCanvas && heroTrack) {
   const bgCodeEl = document.getElementById('bg-active-code');
   const bgTitleEl = document.getElementById('bg-active-title');
   const bgBwBtn = document.getElementById('bg-bw-toggle');
-  let activeBgIdx = 9; // Arranca en 09 · Ephemera Nº 6 y 7 (blanco puro)
+  let activeBgIdx = 4; // Arranca en 04 · Los Huevos del Plata nº 4 · Collage tipográfico
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
@@ -813,7 +809,7 @@ if (flightCanvas && heroTrack) {
     bgDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = 'Fondos luminosos (24)';
+    heading.textContent = 'Fondos curados (21 · teclas , / .)';
     bgDrawer.appendChild(heading);
 
     HERO_BACKGROUNDS.forEach((bg, idx) => {
