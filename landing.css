@@ -2230,6 +2230,11 @@ button:focus-visible {
 /* ==========================================================================
    Selector discreto de fondos de archivo (esquina inferior izquierda)
    ========================================================================== */
+.bg-lab[hidden],
+.nav-lab[hidden] {
+  display: none;
+}
+
 .bg-lab {
   position: fixed;
   left: max(18px, env(safe-area-inset-left, 0px));

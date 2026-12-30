@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Rethink+Sans:ital,wght@0,400..700;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=45" />
+    <link rel="stylesheet" href="landing.css?v=47" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -315,8 +315,13 @@
       </div>
     </div>
 
-    <!-- Selector discreto de fondos de archivo para el Hero (esquina inferior izquierda) -->
-    <aside class="bg-lab" id="bg-lab" aria-label="Selector de fondo del Hero">
+    <!-- Selector discreto de fondos de archivo para el Hero (oculto; tecla H para mostrar) -->
+    <aside
+      class="bg-lab"
+      id="bg-lab"
+      aria-label="Selector de fondo del Hero"
+      hidden
+    >
       <div
         class="bg-lab-drawer"
         id="bg-lab-drawer"
@@ -371,8 +376,13 @@
       </div>
     </aside>
 
-    <!-- Selector discreto en esquina inferior derecha -->
-    <aside class="nav-lab" id="nav-lab" aria-label="Selector de navegación">
+    <!-- Selector discreto en esquina inferior derecha (oculto; tecla H para mostrar) -->
+    <aside
+      class="nav-lab"
+      id="nav-lab"
+      aria-label="Selector de navegación"
+      hidden
+    >
       <div
         class="nav-lab-drawer"
         id="nav-lab-drawer"
@@ -440,6 +450,6 @@
       </div>
     </main>
 
-    <script type="module" src="js/landing.js?v=46"></script>
+    <script type="module" src="js/landing.js?v=47"></script>
   </body>
 </html>

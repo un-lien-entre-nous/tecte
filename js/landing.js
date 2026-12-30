@@ -387,7 +387,7 @@ const HERO_BACKGROUNDS = [
     isRawNewspaper: true,
   },
   // Ulises Carrión · ART IS (postales, sellos e índices en blanco puro)
-  { code: '01', title: 'ART IS · Postales 1', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p14.jpg' },
+  { code: '01', title: 'ART IS · Postales 1', cat: 'Carrión · Arte Correo (encuadre ceñido)', src: 'assets/hero-01-artis.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '02', title: 'ART IS · Postales 2', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p15.jpg' },
   { code: '03', title: 'ART IS · Postales 3', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p16.jpg' },
   { code: '04', title: 'ART IS · Postales 4', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p17.jpg' },
@@ -396,14 +396,14 @@ const HERO_BACKGROUNDS = [
   { code: '06', title: 'Ephemera Nº 1 (1977)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p20.jpg' },
   { code: '07', title: 'Ephemera Nº 2 y 3', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p21.jpg' },
   { code: '08', title: 'Ephemera Nº 4 y 5 (Padín)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p22.jpg' },
-  { code: '09', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera (blanco puro)', src: 'assets/ephemera-6-7-blanco.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '09', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera (blanco puro)', src: 'assets/ephemera-6-7-blanco.jpg?v=2', pos: 'center center', isRawNewspaper: true },
   { code: '10', title: 'Ephemera Nº 8 y 9', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p24.jpg' },
   { code: '11', title: 'Ephemera Nº 10 y 11', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p25.jpg' },
   { code: '12', title: 'Ephemera Nº 12 + Índice', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p26.jpg' },
   // Ulises Carrión · E.A.M.I.S. (sobres y sellos postales)
   { code: '13', title: 'E.A.M.I.S. · Sobres 1', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p39.jpg' },
   { code: '14', title: 'E.A.M.I.S. · Sobres 2', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p40.jpg' },
-  { code: '15', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p41.jpg' },
+  { code: '15', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S. (encuadre ceñido)', src: 'assets/hero-15-eamis.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '16', title: 'E.A.M.I.S. · Sobres 4', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p42.jpg' },
   { code: '17', title: 'E.A.M.I.S. · Sobres 5', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p43.jpg' },
   // Clemente Padín · Los Huevos del Plata y OVUM 10
@@ -2422,6 +2422,20 @@ if (flightCanvas && heroTrack) {
       applyNavStyle(activeStyleIdx - 1, true);
     } else if (e.key === ']') {
       applyNavStyle(activeStyleIdx + 1, true);
+    } else if (e.key === ',') {
+      applyHeroBackground(activeBgIdx - 1, true);
+    } else if (e.key === '.') {
+      applyHeroBackground(activeBgIdx + 1, true);
+    } else if (e.key.toLowerCase() === 'h') {
+      const bgLabEl = document.getElementById('bg-lab');
+      const navLabEl = document.getElementById('nav-lab');
+      const nextHidden = !(bgLabEl ? bgLabEl.hidden : true);
+      if (bgLabEl) bgLabEl.hidden = nextHidden;
+      if (navLabEl) navLabEl.hidden = nextHidden;
+      if (nextHidden) {
+        setDrawerOpen(false);
+        setBgDrawerOpen(false);
+      }
     } else if (
       e.key >= '1' &&
       e.key <= '2' &&
