@@ -468,6 +468,12 @@ const NAV_STYLES = [
     title: 'Je m’appelle + Carrión ★',
     ref: 'EB Garamond + epígrafe sobre blanco puro',
   },
+  {
+    id: 'v15',
+    code: '15',
+    title: 'Prototipo Tecté ★',
+    ref: 'EB Garamond redonda · negro + bermellón',
+  },
 ];
 
 const EDITORIAL_SECTIONS = {
@@ -690,8 +696,8 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca en 14 · Je m’appelle + Tramado ★
-  let activeStyleIdx = 13;
+  // Arranca en 15 · Prototipo Tecté ★
+  let activeStyleIdx = 14;
   let activeNavId = 'herramientas';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
@@ -865,20 +871,27 @@ if (flightCanvas && heroTrack) {
 
   function syncV14Epigraph() {
     if (!v14Epigraph) return;
-    const isV14 = NAV_STYLES[activeStyleIdx].id === 'garamond-dither';
-    if (!isV14) {
+    const modeId = NAV_STYLES[activeStyleIdx].id;
+    const isV14 = modeId === 'garamond-dither';
+    const isV15 = modeId === 'v15';
+    if (!isV14 && !isV15) {
       v14Epigraph.hidden = true;
       v14Epigraph.dataset.open = 'false';
+      v14Epigraph.dataset.mode = '';
       return;
     }
     v14Epigraph.hidden = false;
-    if (navInner) {
-      const innerR = navInner.getBoundingClientRect();
-      if (innerR.bottom > 20) {
-        v14Epigraph.style.top = `${Math.round(innerR.bottom + 42)}px`;
+    v14Epigraph.dataset.mode = isV15 ? 'v15' : 'v14';
+
+    const anchorEl = isV15 ? garamondSubnav : navInner;
+    if (anchorEl) {
+      const r = anchorEl.getBoundingClientRect();
+      if (r.bottom > 20) {
+        v14Epigraph.style.top = `${Math.round(r.bottom + (isV15 ? 30 : 42))}px`;
       }
     }
-    v14Epigraph.dataset.open = navVisible ? 'true' : 'false';
+    const shouldShow = navVisible && (!isV15 || !sidenotePinnedId);
+    v14Epigraph.dataset.open = shouldShow ? 'true' : 'false';
   }
 
   function syncGaramondSubPills() {
@@ -891,7 +904,10 @@ if (flightCanvas && heroTrack) {
     syncV14Epigraph();
     if (!sidenoteGloss || !sidenoteContent) return;
     const modeId = NAV_STYLES[activeStyleIdx].id;
-    if ((modeId !== 'sidenote' && modeId !== 'garamond') || !navVisible) {
+    if (
+      (modeId !== 'sidenote' && modeId !== 'garamond' && modeId !== 'v15') ||
+      !navVisible
+    ) {
       sidenoteGloss.dataset.open = 'false';
       return;
     }
@@ -903,10 +919,10 @@ if (flightCanvas && heroTrack) {
     const note = MATUSCHAK_NOTES[targetId];
     if (!note) return;
 
-    if (modeId === 'garamond' && garamondSubnav) {
+    if ((modeId === 'garamond' || modeId === 'v15') && garamondSubnav) {
       const subR = garamondSubnav.getBoundingClientRect();
       if (subR.bottom > 20) {
-        sidenoteGloss.style.top = `${Math.round(subR.bottom + 26)}px`;
+        sidenoteGloss.style.top = `${Math.round(subR.bottom + (modeId === 'v15' ? 30 : 26))}px`;
       }
     } else {
       sidenoteGloss.style.top = '';
@@ -2071,7 +2087,8 @@ if (flightCanvas && heroTrack) {
     if (
       item.id === 'sidenote' ||
       item.id === 'garamond' ||
-      item.id === 'garamond-dither'
+      item.id === 'garamond-dither' ||
+      item.id === 'v15'
     ) {
       sidenotePinnedId = '';
       for (const link of navLinks) link.classList.remove('is-active');
@@ -2233,7 +2250,8 @@ if (flightCanvas && heroTrack) {
       if (
         modeId === 'sidenote' ||
         modeId === 'garamond' ||
-        modeId === 'garamond-dither'
+        modeId === 'garamond-dither' ||
+        modeId === 'v15'
       ) {
         sidenotePinnedId = '';
         for (const link of navLinks) link.classList.remove('is-active');
@@ -2419,7 +2437,11 @@ if (flightCanvas && heroTrack) {
 
     if (garamondLeft && garamondRight) {
       const modeId = NAV_STYLES[activeStyleIdx].id;
-      if (modeId === 'garamond' || modeId === 'garamond-dither') {
+      if (
+        modeId === 'garamond' ||
+        modeId === 'garamond-dither' ||
+        modeId === 'v15'
+      ) {
         const leftU = smoothstep(0.56, 0.88, scrollT);
         const rightU = smoothstep(0.68, 0.985, scrollT);
 

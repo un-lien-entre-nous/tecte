@@ -9,6 +9,8 @@
 
   /* Una sola tinta carmín de corrector reservada para marcas de prueba */
   --carmine: #e01e68;
+  /* Acento bermellón guardado (15 · Prototipo Tecté) */
+  --vermilion: #ff3b1d;
 
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
 }
@@ -208,10 +210,11 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   13 & 14 · “Je m’appelle [Tecté] et toi comment t’appelles-tu?” (EB Garamond)
+   13, 14 & 15 · “Je m’appelle [Tecté] et toi comment t’appelles-tu?” (EB Garamond)
    ========================================================================== */
-.sticky-nav[data-nav-style='garamond'] {
-  padding-top: calc(clamp(44px, 10.5vh, 104px) + env(safe-area-inset-top, 0px));
+.sticky-nav[data-nav-style='garamond'],
+.sticky-nav[data-nav-style='v15'] {
+  padding-top: calc(clamp(48px, 11.5vh, 112px) + env(safe-area-inset-top, 0px));
 }
 
 .sticky-nav[data-nav-style='garamond-dither'] {
@@ -219,7 +222,8 @@ button:focus-visible {
 }
 
 .sticky-nav[data-nav-style='garamond'] .sticky-nav-inner,
-.sticky-nav[data-nav-style='garamond-dither'] .sticky-nav-inner {
+.sticky-nav[data-nav-style='garamond-dither'] .sticky-nav-inner,
+.sticky-nav[data-nav-style='v15'] .sticky-nav-inner {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -229,12 +233,15 @@ button:focus-visible {
 .sticky-nav[data-nav-style='garamond'] .nav-pill,
 .sticky-nav[data-nav-style='garamond'] .cmd-trigger,
 .sticky-nav[data-nav-style='garamond-dither'] .nav-pill,
-.sticky-nav[data-nav-style='garamond-dither'] .cmd-trigger {
+.sticky-nav[data-nav-style='garamond-dither'] .cmd-trigger,
+.sticky-nav[data-nav-style='v15'] .nav-pill,
+.sticky-nav[data-nav-style='v15'] .cmd-trigger {
   display: none;
 }
 
 .sticky-nav[data-nav-style='garamond'] .nav-brand-slot,
-.sticky-nav[data-nav-style='garamond-dither'] .nav-brand-slot {
+.sticky-nav[data-nav-style='garamond-dither'] .nav-brand-slot,
+.sticky-nav[data-nav-style='v15'] .nav-brand-slot {
   position: relative;
   top: -8px;
   width: clamp(162px, 15.8vw, 224px);
@@ -242,7 +249,8 @@ button:focus-visible {
 }
 
 .sticky-nav[data-nav-style='garamond'] .garamond-phrase,
-.sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase {
+.sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase,
+.sticky-nav[data-nav-style='v15'] .garamond-phrase {
   display: inline-block;
   padding: 0;
   font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
@@ -260,7 +268,125 @@ button:focus-visible {
 }
 
 .sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase {
-  color: var(--v14-ink, #0a4d9c);
+  color: var(--v14-ink, #141518);
+}
+
+/* 15 · Prototipo Tecté: todo unificado en EB Garamond redonda + acento bermellón */
+.sticky-nav[data-nav-style='v15'] .garamond-subnav {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: clamp(32px, 4.4vw, 54px);
+  margin-top: clamp(18px, 3vh, 28px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translate3d(0, 6px, 0);
+  transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
+}
+
+.sticky-nav[data-nav-style='v15'][data-visible='true'] .garamond-subnav {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translate3d(0, 0, 0);
+}
+
+.sticky-nav[data-nav-style='v15'] .garamond-subpill {
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(19px, 1.7vw, 21.5px);
+  font-weight: 400;
+  letter-spacing: -0.004em;
+  font-feature-settings: 'liga' 1, 'kern' 1;
+  color: #50555f;
+  position: relative;
+}
+
+.sticky-nav[data-nav-style='v15'] .garamond-subpill .nav-sup {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 12px;
+  font-weight: 500;
+  color: var(--subtle);
+  margin-left: 2px;
+  transition: color 140ms var(--ease-out);
+}
+
+.sticky-nav[data-nav-style='v15'] .garamond-subpill::after {
+  content: '';
+  position: absolute;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  height: 1.5px;
+  background: var(--vermilion);
+  transform: scaleX(0);
+  transform-origin: center;
+  transition: transform 180ms var(--ease-out);
+}
+
+.sticky-nav[data-nav-style='v15'] .garamond-subpill.is-active {
+  color: var(--ink);
+  font-weight: 500;
+}
+
+.sticky-nav[data-nav-style='v15'] .garamond-subpill.is-active .nav-sup {
+  color: var(--vermilion);
+}
+
+.sticky-nav[data-nav-style='v15'] .garamond-subpill.is-active::after {
+  transform: scaleX(1);
+}
+
+.sticky-nav[data-nav-style='v15'] .sidenote-gloss {
+  width: min(468px, calc(100vw - 44px));
+}
+
+.sticky-nav[data-nav-style='v15'] .sidenote-num {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 15px;
+  font-weight: 500;
+  color: var(--vermilion);
+}
+
+.sticky-nav[data-nav-style='v15'] .sidenote-text {
+  font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
+  font-size: clamp(18px, 1.65vw, 20.5px);
+  line-height: 1.64;
+  letter-spacing: -0.004em;
+  color: var(--ink);
+}
+
+.sticky-nav[data-nav-style='v15'] .sidenote-doors {
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: clamp(16px, 1.4vw, 17.5px);
+  gap: 6px 14px;
+}
+
+.sticky-nav[data-nav-style='v15'] .sidenote-door-link {
+  border-bottom-color: rgba(255, 59, 29, 0.48);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .sticky-nav[data-nav-style='v15'] .sidenote-door-link:hover {
+    color: var(--vermilion);
+    border-bottom-color: var(--vermilion);
+  }
+}
+
+.v14-epigraph[data-mode='v15'] .v14-quote {
+  color: #3f444d;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .v14-epigraph[data-mode='v15'] .v14-quote:hover {
+    color: var(--ink);
+  }
+}
+
+.v14-epigraph[data-mode='v15'] .v14-cite {
+  color: var(--subtle);
+}
+
+.v14-epigraph[data-mode='v15'] .v14-ink-bar {
+  display: none;
 }
 
 /* 14 · Epígrafe de Ulises Carrión sobre blanco puro (en redonda, tinta viva) */
@@ -2179,26 +2305,30 @@ button:focus-visible {
   }
 
   .sticky-nav[data-nav-style='garamond'],
-  .sticky-nav[data-nav-style='garamond-dither'] {
+  .sticky-nav[data-nav-style='garamond-dither'],
+  .sticky-nav[data-nav-style='v15'] {
     padding-top: calc(36px + env(safe-area-inset-top, 0px));
   }
 
   .sticky-nav[data-nav-style='garamond'] .sticky-nav-inner,
-  .sticky-nav[data-nav-style='garamond-dither'] .sticky-nav-inner {
+  .sticky-nav[data-nav-style='garamond-dither'] .sticky-nav-inner,
+  .sticky-nav[data-nav-style='v15'] .sticky-nav-inner {
     flex-wrap: wrap;
     row-gap: 2px;
     column-gap: 8px;
   }
 
   .sticky-nav[data-nav-style='garamond'] .nav-brand-slot,
-  .sticky-nav[data-nav-style='garamond-dither'] .nav-brand-slot {
+  .sticky-nav[data-nav-style='garamond-dither'] .nav-brand-slot,
+  .sticky-nav[data-nav-style='v15'] .nav-brand-slot {
     top: -4px;
     width: 132px;
     height: 52px;
   }
 
   .sticky-nav[data-nav-style='garamond'] .garamond-phrase,
-  .sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase {
+  .sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase,
+  .sticky-nav[data-nav-style='v15'] .garamond-phrase {
     font-size: clamp(21px, 5.4vw, 25px);
   }
 
