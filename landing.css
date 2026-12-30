@@ -208,13 +208,15 @@ button:focus-visible {
 }
 
 /* ==========================================================================
-   13 · Fusión: “Je m’appelle [Tecté] et toi comment t’appelles-tu?” + 04 Glosa
+   13 & 14 · “Je m’appelle [Tecté] et toi comment t’appelles-tu?” (EB Garamond)
    ========================================================================== */
-.sticky-nav[data-nav-style='garamond'] {
+.sticky-nav[data-nav-style='garamond'],
+.sticky-nav[data-nav-style='garamond-dither'] {
   padding-top: calc(clamp(44px, 10.5vh, 104px) + env(safe-area-inset-top, 0px));
 }
 
-.sticky-nav[data-nav-style='garamond'] .sticky-nav-inner {
+.sticky-nav[data-nav-style='garamond'] .sticky-nav-inner,
+.sticky-nav[data-nav-style='garamond-dither'] .sticky-nav-inner {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -222,18 +224,22 @@ button:focus-visible {
 }
 
 .sticky-nav[data-nav-style='garamond'] .nav-pill,
-.sticky-nav[data-nav-style='garamond'] .cmd-trigger {
+.sticky-nav[data-nav-style='garamond'] .cmd-trigger,
+.sticky-nav[data-nav-style='garamond-dither'] .nav-pill,
+.sticky-nav[data-nav-style='garamond-dither'] .cmd-trigger {
   display: none;
 }
 
-.sticky-nav[data-nav-style='garamond'] .nav-brand-slot {
+.sticky-nav[data-nav-style='garamond'] .nav-brand-slot,
+.sticky-nav[data-nav-style='garamond-dither'] .nav-brand-slot {
   position: relative;
   top: -8px;
   width: clamp(162px, 15.8vw, 224px);
   height: clamp(64px, 6.2vw, 88px);
 }
 
-.sticky-nav[data-nav-style='garamond'] .garamond-phrase {
+.sticky-nav[data-nav-style='garamond'] .garamond-phrase,
+.sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase {
   display: inline-block;
   padding: 0;
   font-family: 'EB Garamond', Georgia, 'Times New Roman', serif;
@@ -247,6 +253,84 @@ button:focus-visible {
   opacity: 0;
   pointer-events: none;
   will-change: transform, opacity, filter;
+}
+
+/* 14 · Escena Bayer tramada + velos luminosos amarillo sol en bordes */
+.v14-stage {
+  position: fixed;
+  inset: 0;
+  z-index: 42;
+  pointer-events: none;
+  opacity: 0;
+  will-change: opacity;
+}
+
+.v14-stage[hidden] {
+  display: none;
+}
+
+.v14-dither-wrap {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 67vh;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 16%,
+    rgba(0, 0, 0, 0.62) 48%,
+    rgba(0, 0, 0, 1) 86%,
+    rgba(0, 0, 0, 1) 100%
+  );
+  mask-image: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(0, 0, 0, 0.08) 16%,
+    rgba(0, 0, 0, 0.62) 48%,
+    rgba(0, 0, 0, 1) 86%,
+    rgba(0, 0, 0, 1) 100%
+  );
+}
+
+.v14-dither-img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 84%;
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+  opacity: 0.44;
+}
+
+.v14-glow {
+  position: absolute;
+  left: 0;
+  right: 0;
+  height: clamp(18px, 3vh, 30px);
+  z-index: 2;
+}
+
+.v14-glow--top {
+  top: 0;
+  background: linear-gradient(
+    to bottom,
+    #ffe033 0%,
+    rgba(255, 214, 24, 0.58) 38%,
+    rgba(255, 196, 0, 0) 100%
+  );
+}
+
+.v14-glow--bottom {
+  bottom: 0;
+  background: linear-gradient(
+    to top,
+    #ffe033 0%,
+    rgba(255, 214, 24, 0.58) 38%,
+    rgba(255, 196, 0, 0) 100%
+  );
 }
 
 .sticky-nav[data-nav-style='garamond'] .garamond-subnav {
@@ -2062,23 +2146,27 @@ button:focus-visible {
     height: 68px;
   }
 
-  .sticky-nav[data-nav-style='garamond'] {
+  .sticky-nav[data-nav-style='garamond'],
+  .sticky-nav[data-nav-style='garamond-dither'] {
     padding-top: calc(36px + env(safe-area-inset-top, 0px));
   }
 
-  .sticky-nav[data-nav-style='garamond'] .sticky-nav-inner {
+  .sticky-nav[data-nav-style='garamond'] .sticky-nav-inner,
+  .sticky-nav[data-nav-style='garamond-dither'] .sticky-nav-inner {
     flex-wrap: wrap;
     row-gap: 2px;
     column-gap: 8px;
   }
 
-  .sticky-nav[data-nav-style='garamond'] .nav-brand-slot {
+  .sticky-nav[data-nav-style='garamond'] .nav-brand-slot,
+  .sticky-nav[data-nav-style='garamond-dither'] .nav-brand-slot {
     top: -4px;
     width: 132px;
     height: 52px;
   }
 
-  .sticky-nav[data-nav-style='garamond'] .garamond-phrase {
+  .sticky-nav[data-nav-style='garamond'] .garamond-phrase,
+  .sticky-nav[data-nav-style='garamond-dither'] .garamond-phrase {
     font-size: clamp(21px, 5.4vw, 25px);
   }
 

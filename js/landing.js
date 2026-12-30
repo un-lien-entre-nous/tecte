@@ -462,6 +462,12 @@ const NAV_STYLES = [
     title: 'Je m’appelle + 04 ★',
     ref: 'EB Garamond arriba + Glosa 04 debajo',
   },
+  {
+    id: 'garamond-dither',
+    code: '14',
+    title: 'Je m’appelle + Tramado ★',
+    ref: 'EB Garamond + foto Bayer y luz amarilla',
+  },
 ];
 
 const EDITORIAL_SECTIONS = {
@@ -643,6 +649,7 @@ const garamondSubnav = hasDOM
 const garamondSubLinks = hasDOM
   ? Array.from(document.querySelectorAll('[data-gnav]'))
   : [];
+const v14Stage = hasDOM ? document.getElementById('v14-stage') : null;
 const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
 const cmdBackdrop = hasDOM ? document.getElementById('cmd-backdrop') : null;
 const cmdInput = hasDOM ? document.getElementById('cmd-input') : null;
@@ -681,8 +688,8 @@ if (flightCanvas && heroTrack) {
   let smoothScrollT = 0;
   let navVisible = false;
 
-  // Arranca en 13 · Experimento EB Garamond (“Je m’appelle [Tecté] et toi comment t’appelles-tu?”)
-  let activeStyleIdx = 12;
+  // Arranca en 14 · Je m’appelle + Tramado ★
+  let activeStyleIdx = 13;
   let activeNavId = 'herramientas';
   let hoveredNavPill = null;
   let raunoWarmTimer = 0;
@@ -1908,6 +1915,7 @@ if (flightCanvas && heroTrack) {
     if (scriptStage) scriptStage.hidden = !(navVisible && modeId === 'script');
     if (footnotesStage)
       footnotesStage.hidden = !(navVisible && modeId === 'footnotes');
+    if (v14Stage) v14Stage.hidden = modeId !== 'garamond-dither';
     syncGaramondSubPills();
     renderMatuschakDeck();
     syncSidenoteGloss();
@@ -2291,7 +2299,8 @@ if (flightCanvas && heroTrack) {
     }
 
     if (garamondLeft && garamondRight) {
-      if (NAV_STYLES[activeStyleIdx].id === 'garamond') {
+      const modeId = NAV_STYLES[activeStyleIdx].id;
+      if (modeId === 'garamond' || modeId === 'garamond-dither') {
         const leftU = smoothstep(0.56, 0.88, scrollT);
         const rightU = smoothstep(0.68, 0.985, scrollT);
 
@@ -2313,6 +2322,17 @@ if (flightCanvas && heroTrack) {
         garamondRight.style.opacity = '';
         garamondRight.style.transform = '';
         garamondRight.style.filter = '';
+      }
+    }
+
+    if (v14Stage) {
+      if (NAV_STYLES[activeStyleIdx].id === 'garamond-dither') {
+        const v14U = smoothstep(0.58, 0.96, scrollT);
+        v14Stage.hidden = v14U <= 0.002;
+        v14Stage.style.opacity = v14U.toFixed(4);
+      } else {
+        v14Stage.hidden = true;
+        v14Stage.style.opacity = '0';
       }
     }
 
