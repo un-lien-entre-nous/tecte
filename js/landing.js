@@ -389,7 +389,7 @@ const HERO_BACKGROUNDS = [
   // Ulises Carrión · Finalistas previas (encuadre ceñido, blanco puro)
   { code: '01', title: 'ART IS · Postales 1', cat: 'Carrión · Arte Correo', src: 'assets/hero-01-artis.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '02', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera', src: 'assets/ephemera-6-7-blanco.jpg?v=2', pos: 'center center', isRawNewspaper: true },
-  { code: '03', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S.', src: 'assets/hero-15-eamis.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '03', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S.', src: 'assets/hero-15-eamis.jpg?v=2', pos: 'center center', isRawNewspaper: true },
   // Clemente Padín · Los Huevos del Plata (pliegos horizontales tipo periódico)
   { code: '04', title: 'Huevos nº 4 · Collage', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/04-huevos4-collage.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '05', title: 'Huevos nº 4 · Portada', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/05-huevos4-portada.jpg', pos: 'center center', isRawNewspaper: true },
@@ -410,6 +410,17 @@ const HERO_BACKGROUNDS = [
   { code: '18', title: 'Campo Grafico · Diario', cat: 'Milán · 1935–38 (Munari)', src: 'assets/hero-curated/18-campo-grafico-diario.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '19', title: 'Campo Grafico · Imprenta', cat: 'Milán · 1935 (Munari)', src: 'assets/hero-curated/19-campo-grafico-imprenta.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '20', title: 'OVUM 10 · Poema/Proceso', cat: 'Padín · Montevideo 1969', src: 'assets/hero-curated/20-ovum1-poema-proceso.jpg', pos: 'center center', isRawNewspaper: true },
+  // Tanda 2 · Más OVUM 10, Other Books and So y Poegraphy (en la línea de 20, 03 y 11)
+  { code: '21', title: 'OVUM 10 nº 10 · Exposición', cat: 'Padín · Nueva Poesía 1972', src: 'assets/hero-curated/21-ovum10-exposicion.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '22', title: 'OVUM 10 nº 2 · Diagramas', cat: 'Padín · J-C. Moineau 1970', src: 'assets/hero-curated/22-ovum2-diagramas.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '23', title: 'OVUM 10 nº 4 · ¿Arte?', cat: 'Padín · Poesía concreta 1970', src: 'assets/hero-curated/23-ovum4-arte-concreto.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '24', title: 'OVUM 10 nº 8 · Círculos', cat: 'Padín · Hans Clavin 1971', src: 'assets/hero-curated/24-ovum8-circulos-mapa.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '25', title: 'OVUM 10 nº 7 · Circular', cat: 'Padín · Montevideo 1971', src: 'assets/hero-curated/25-ovum7-poema-circular.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '26', title: 'OVUM 10 nº 6 · Asamblea', cat: 'Padín · Julien Blaine 1971', src: 'assets/hero-curated/26-ovum6-asamblea.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '27', title: 'Bentivoglio · Stamp-poems', cat: 'Poegraphy · 1978', src: 'assets/hero-curated/27-bentivoglio-stamps.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '28', title: 'Exposición Nueva Poesía', cat: 'Galería U · OVUM 10 (1969)', src: 'assets/hero-curated/28-nueva-poesia-1969.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '29', title: 'Other Books and So · Cat. 1', cat: 'Carrión · Otoño 1975', src: 'assets/hero-curated/29-obas-cat1-1975.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '30', title: 'Other Books and So · 4 Perf.', cat: 'Carrión · Ámsterdam 1977', src: 'assets/hero-curated/30-obas-performances.jpg', pos: 'center center', isRawNewspaper: true },
 ];
 
 /* ============================================================================
@@ -764,7 +775,7 @@ if (flightCanvas && heroTrack) {
   const bgCodeEl = document.getElementById('bg-active-code');
   const bgTitleEl = document.getElementById('bg-active-title');
   const bgBwBtn = document.getElementById('bg-bw-toggle');
-  let activeBgIdx = 4; // Arranca en 04 · Los Huevos del Plata nº 4 · Collage tipográfico
+  let activeBgIdx = 21; // Arranca en 21 · OVUM 10 nº 10 · Exposición Exhaustiva
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
@@ -809,7 +820,7 @@ if (flightCanvas && heroTrack) {
     bgDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = 'Fondos curados (21 · teclas , / .)';
+    heading.textContent = 'Fondos curados (31 · teclas , / .)';
     bgDrawer.appendChild(heading);
 
     HERO_BACKGROUNDS.forEach((bg, idx) => {
