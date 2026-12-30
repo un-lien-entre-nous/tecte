@@ -396,7 +396,7 @@ const HERO_BACKGROUNDS = [
   { code: '06', title: 'Ephemera Nº 1 (1977)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p20.jpg' },
   { code: '07', title: 'Ephemera Nº 2 y 3', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p21.jpg' },
   { code: '08', title: 'Ephemera Nº 4 y 5 (Padín)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p22.jpg' },
-  { code: '09', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p23.jpg' },
+  { code: '09', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera (blanco puro)', src: 'assets/ephemera-6-7-blanco.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '10', title: 'Ephemera Nº 8 y 9', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p24.jpg' },
   { code: '11', title: 'Ephemera Nº 10 y 11', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p25.jpg' },
   { code: '12', title: 'Ephemera Nº 12 + Índice', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p26.jpg' },
@@ -768,7 +768,7 @@ if (flightCanvas && heroTrack) {
   const bgCodeEl = document.getElementById('bg-active-code');
   const bgTitleEl = document.getElementById('bg-active-title');
   const bgBwBtn = document.getElementById('bg-bw-toggle');
-  let activeBgIdx = 1; // Arranca en 01 · Huevos nº 4 (pliego)
+  let activeBgIdx = 9; // Arranca en 09 · Ephemera Nº 6 y 7 (blanco puro)
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
