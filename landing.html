@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Rethink+Sans:ital,wght@0,400..700;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=43" />
+    <link rel="stylesheet" href="landing.css?v=44" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -315,6 +315,62 @@
       </div>
     </div>
 
+    <!-- Selector discreto de fondos de archivo para el Hero (esquina inferior izquierda) -->
+    <aside class="bg-lab" id="bg-lab" aria-label="Selector de fondo del Hero">
+      <div
+        class="bg-lab-drawer"
+        id="bg-lab-drawer"
+        role="region"
+        aria-label="Archivos de fondo (36)"
+        hidden
+      ></div>
+
+      <div class="bg-lab-bar">
+        <div class="nav-lab-stepper">
+          <button
+            type="button"
+            class="nav-lab-step"
+            id="bg-prev"
+            aria-label="Fondo anterior"
+            title="Fondo anterior"
+          >
+            ←
+          </button>
+          <button
+            type="button"
+            class="nav-lab-toggle"
+            id="bg-lab-toggle"
+            aria-expanded="false"
+            aria-controls="bg-lab-drawer"
+          >
+            <span class="nav-lab-code" id="bg-active-code">01</span>
+            <span class="nav-lab-title" id="bg-active-title"
+              >Huevos nº 4</span
+            >
+            <span class="nav-lab-chev" aria-hidden="true">▴</span>
+          </button>
+          <button
+            type="button"
+            class="nav-lab-step"
+            id="bg-next"
+            aria-label="Siguiente fondo"
+            title="Siguiente fondo"
+          >
+            →
+          </button>
+        </div>
+
+        <button
+          type="button"
+          class="bg-bw-toggle is-active"
+          id="bg-bw-toggle"
+          title="Alternar papel blanqueado B&N / original"
+        >
+          B&amp;N
+        </button>
+      </div>
+    </aside>
+
     <!-- Selector discreto en esquina inferior derecha -->
     <aside class="nav-lab" id="nav-lab" aria-label="Selector de navegación">
       <div
@@ -384,6 +440,6 @@
       </div>
     </main>
 
-    <script type="module" src="js/landing.js?v=43"></script>
+    <script type="module" src="js/landing.js?v=44"></script>
   </body>
 </html>

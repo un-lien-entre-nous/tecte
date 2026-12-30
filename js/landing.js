@@ -377,6 +377,57 @@ export class LandingExactChoreographer extends WordChoreographer {
   }
 }
 
+const HERO_BACKGROUNDS = [
+  {
+    code: '00',
+    title: 'Periódico 1922',
+    cat: 'Original actual',
+    src: 'assets/newspaper-1922.jpg?v=2',
+    pos: 'center 22%',
+    isRawNewspaper: true,
+  },
+  // Clemente Padín · Los Huevos del Plata
+  { code: '01', title: 'Huevos nº 4 (pliego)', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n4-p0.jpg' },
+  { code: '02', title: 'Huevos nº 0 · p0', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n0-p0.jpg' },
+  { code: '03', title: 'Huevos nº 0 · p1', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n0-p1.jpg' },
+  { code: '04', title: 'Huevos nº 1 · p0', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n1-p0.jpg' },
+  { code: '05', title: 'Huevos nº 1 · p1', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n1-p1.jpg' },
+  { code: '06', title: 'Huevos nº 2–3', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n2_3-p0.jpg' },
+  { code: '07', title: 'Huevos nº 5', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n5-p0.jpg' },
+  // Ulises Carrión
+  { code: '08', title: 'Carrión · pp. 38–39', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p20.jpg' },
+  { code: '09', title: 'Carrión · pp. 22–23', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p12.jpg' },
+  { code: '10', title: 'Carrión · p22', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p22.jpg' },
+  { code: '11', title: 'Carrión · p26', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p26.jpg' },
+  { code: '12', title: 'Arte Correo · p8', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-correo-p8.jpg' },
+  { code: '13', title: 'Arte Correo · p14', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-correo-p14.jpg' },
+  // Clemente Padín · OVUM 10
+  { code: '14', title: 'OVUM 10 nº 8 · círculos', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p10.jpg' },
+  { code: '15', title: 'OVUM 10 nº 8 · portada', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p0.jpg' },
+  { code: '16', title: 'OVUM 10 nº 8 · UNWORD', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p4.jpg' },
+  { code: '17', title: 'OVUM 10 nº 1 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n1-p0.jpg' },
+  { code: '18', title: 'OVUM 10 nº 1 · p6', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n1-p6.jpg' },
+  { code: '19', title: 'OVUM 10 nº 3 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n3-p0.jpg' },
+  { code: '20', title: 'OVUM 10 nº 3 · p6', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n3-p6.jpg' },
+  { code: '21', title: 'OVUM 10 nº 5 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n5-p0.jpg' },
+  { code: '22', title: 'OVUM 10 nº 7 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n7-p0.jpg' },
+  { code: '23', title: 'OVUM 10 nº 10 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n10-p0.jpg' },
+  { code: '24', title: 'OVUM 10 nº 10 · p6', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n10-p6.jpg' },
+  // Bruno Munari · Campo Grafico
+  { code: '25', title: 'Campo Grafico · Non Programma', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p12.jpg' },
+  { code: '26', title: 'Campo Grafico · 1935 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p0.jpg' },
+  { code: '27', title: 'Campo Grafico · 1935 p6', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p6.jpg' },
+  { code: '28', title: 'Campo Grafico · 1934 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1934-p0.jpg' },
+  { code: '29', title: 'Campo Grafico · 1934 p8', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1934-p8.jpg' },
+  { code: '30', title: 'Campo Grafico · 1935 mayo', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1935m-p0.jpg' },
+  { code: '31', title: 'Campo Grafico · 1936 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1936-p0.jpg' },
+  { code: '32', title: 'Campo Grafico · 1938 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1938-p0.jpg' },
+  { code: '33', title: 'Campo Grafico · 1938 p10', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1938-p10.jpg' },
+  { code: '34', title: 'Munari · Mercato del Sale 1976', cat: 'Bruno Munari', src: 'assets/archive-samples/munari-1976-p0.jpg' },
+  // Centro Tool 1972
+  { code: '35', title: 'Opus Demercificandi · 1972', cat: 'Centro Tool', src: 'assets/archive-samples/opus-1972-p4.jpg' },
+];
+
 /* ============================================================================
    Catálogo: 01–07 Finalistas + 08–12 Ronda 3 (voz literaria propia, en español)
    ============================================================================ */
@@ -721,6 +772,112 @@ if (flightCanvas && heroTrack) {
   const navDrawer = document.getElementById('nav-lab-drawer');
   const navCodeEl = document.getElementById('nav-active-code');
   const navTitleEl = document.getElementById('nav-active-title');
+
+  const bgPrevBtn = document.getElementById('bg-prev');
+  const bgNextBtn = document.getElementById('bg-next');
+  const bgToggleBtn = document.getElementById('bg-lab-toggle');
+  const bgDrawer = document.getElementById('bg-lab-drawer');
+  const bgCodeEl = document.getElementById('bg-active-code');
+  const bgTitleEl = document.getElementById('bg-active-title');
+  const bgBwBtn = document.getElementById('bg-bw-toggle');
+  let activeBgIdx = 1; // Arranca en 01 · Huevos nº 4 (pliego)
+  let bgBwEnabled = true;
+
+  function applyHeroBackground(index, scrollTopIfDown = false) {
+    activeBgIdx =
+      ((index % HERO_BACKGROUNDS.length) + HERO_BACKGROUNDS.length) %
+      HERO_BACKGROUNDS.length;
+    const bg = HERO_BACKGROUNDS[activeBgIdx];
+    if (heroNewspaper && bg) {
+      heroNewspaper.style.backgroundImage = `url('${bg.src}')`;
+      heroNewspaper.style.backgroundPosition = bg.pos || 'center center';
+      heroNewspaper.classList.toggle(
+        'is-bw',
+        bgBwEnabled && !bg.isRawNewspaper
+      );
+    }
+    if (bgCodeEl && bg) bgCodeEl.textContent = bg.code;
+    if (bgTitleEl && bg) bgTitleEl.textContent = bg.title;
+    if (bgDrawer) {
+      const opts = bgDrawer.querySelectorAll('[data-bg-idx]');
+      for (const opt of opts) {
+        opt.classList.toggle(
+          'is-selected',
+          Number(opt.dataset.bgIdx) === activeBgIdx
+        );
+      }
+    }
+    if (scrollTopIfDown && (window.scrollY || window.pageYOffset || 0) > 40) {
+      window.scrollTo({
+        top: 0,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    }
+  }
+
+  function setBgDrawerOpen(open) {
+    if (!bgDrawer || !bgToggleBtn) return;
+    bgDrawer.hidden = !open;
+    bgToggleBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+
+  if (bgDrawer) {
+    bgDrawer.innerHTML = '';
+    const heading = document.createElement('div');
+    heading.className = 'nav-lab-heading';
+    heading.textContent = 'Fondos de archivo (36)';
+    bgDrawer.appendChild(heading);
+
+    HERO_BACKGROUNDS.forEach((bg, idx) => {
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      btn.className =
+        'nav-lab-option' + (idx === activeBgIdx ? ' is-selected' : '');
+      btn.dataset.bgIdx = String(idx);
+
+      const code = document.createElement('span');
+      code.className = 'nav-lab-opt-code';
+      code.textContent = bg.code;
+      const name = document.createElement('span');
+      name.className = 'nav-lab-opt-name';
+      name.textContent = bg.title;
+      const ref = document.createElement('span');
+      ref.className = 'nav-lab-opt-ref';
+      ref.textContent = bg.cat;
+
+      btn.append(code, name, ref);
+      btn.addEventListener('click', () => {
+        applyHeroBackground(idx, true);
+        setBgDrawerOpen(false);
+      });
+      bgDrawer.appendChild(btn);
+    });
+  }
+
+  if (bgPrevBtn) {
+    bgPrevBtn.addEventListener('click', () =>
+      applyHeroBackground(activeBgIdx - 1, true)
+    );
+  }
+  if (bgNextBtn) {
+    bgNextBtn.addEventListener('click', () =>
+      applyHeroBackground(activeBgIdx + 1, true)
+    );
+  }
+  if (bgToggleBtn) {
+    bgToggleBtn.addEventListener('click', () => {
+      const isOpen = bgToggleBtn.getAttribute('aria-expanded') === 'true';
+      setBgDrawerOpen(!isOpen);
+    });
+  }
+  if (bgBwBtn) {
+    bgBwBtn.addEventListener('click', () => {
+      bgBwEnabled = !bgBwEnabled;
+      bgBwBtn.classList.toggle('is-active', bgBwEnabled);
+      applyHeroBackground(activeBgIdx, false);
+    });
+  }
+  applyHeroBackground(activeBgIdx, false);
 
   let time = reducedMotion ? 23.4 : 17.82;
   let lastFrame = performance.now();
@@ -2202,6 +2359,10 @@ if (flightCanvas && heroTrack) {
     const lab = document.getElementById('nav-lab');
     if (lab && !lab.contains(e.target)) {
       setDrawerOpen(false);
+    }
+    const bgLab = document.getElementById('bg-lab');
+    if (bgLab && !bgLab.contains(e.target)) {
+      setBgDrawerOpen(false);
     }
   });
 

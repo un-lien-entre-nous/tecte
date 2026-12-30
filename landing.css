@@ -2228,6 +2228,73 @@ button:focus-visible {
 }
 
 /* ==========================================================================
+   Selector discreto de fondos de archivo (esquina inferior izquierda)
+   ========================================================================== */
+.bg-lab {
+  position: fixed;
+  left: max(18px, env(safe-area-inset-left, 0px));
+  bottom: max(18px, env(safe-area-inset-bottom, 0px));
+  z-index: 60;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 8px;
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+}
+
+.bg-lab-bar {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.bg-lab-drawer {
+  width: min(320px, calc(100vw - 36px));
+  max-height: min(420px, 56vh);
+  overflow-y: auto;
+  padding: 8px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid rgba(20, 21, 24, 0.14);
+  box-shadow: 0 14px 36px rgba(20, 21, 24, 0.12);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  animation: teleUnfold 150ms var(--ease-out) both;
+}
+
+.bg-lab-drawer[hidden] {
+  display: none;
+}
+
+.bg-bw-toggle {
+  appearance: none;
+  height: 36px;
+  padding: 0 11px;
+  border-radius: 999px;
+  border: 1px solid rgba(20, 21, 24, 0.16);
+  background: rgba(255, 255, 255, 0.94);
+  color: var(--muted);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+  box-shadow: 0 6px 20px rgba(20, 21, 24, 0.08);
+  transition: background-color 140ms var(--ease-out),
+    color 140ms var(--ease-out), border-color 140ms var(--ease-out);
+}
+
+.bg-bw-toggle.is-active {
+  background: var(--ink);
+  color: #ffffff;
+  border-color: var(--ink);
+}
+
+.hero-newspaper.is-bw {
+  filter: grayscale(1) contrast(1.24) brightness(1.1);
+}
+
+/* ==========================================================================
    Escenario Hero fijado: el periódico se disuelve a blanco puro al hacer scroll
    ========================================================================== */
 .hero-track {
