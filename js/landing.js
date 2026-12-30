@@ -421,6 +421,22 @@ const HERO_BACKGROUNDS = [
   { code: '28', title: 'Exposición Nueva Poesía', cat: 'Galería U · OVUM 10 (1969)', src: 'assets/hero-curated/28-nueva-poesia-1969.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '29', title: 'Other Books and So · Cat. 1', cat: 'Carrión · Otoño 1975', src: 'assets/hero-curated/29-obas-cat1-1975.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '30', title: 'Other Books and So · 4 Perf.', cat: 'Carrión · Ámsterdam 1977', src: 'assets/hero-curated/30-obas-performances.jpg', pos: 'center center', isRawNewspaper: true },
+  // Tanda 3 · Mercato del Sale, Bentivoglio (OBAS), OVUM 10 (nº 1, 2, 3, 5, 7, 8, 10) y Centro Tool
+  { code: '31', title: 'Ugo Carrega · La pagina', cat: 'Mercato del Sale · 1974', src: 'assets/hero-curated/31-mercato-carrega-scrittura.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '32', title: 'Pratica della lettura', cat: 'Mercato del Sale · 1976', src: 'assets/hero-curated/32-mercato-pratica-lettura.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '33', title: 'Maurizio Osti · 1010', cat: 'Mercato del Sale · 1979', src: 'assets/hero-curated/33-mercato-osti-1010.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '34', title: 'Bentivoglio · OBAS 1978', cat: 'Other Books and So · Ámsterdam', src: 'assets/hero-curated/34-bentivoglio-obas-78.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '35', title: 'Bentivoglio · Tarjetas', cat: 'Poegraphy · 1978', src: 'assets/hero-curated/35-bentivoglio-tarjetas.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '36', title: 'OVUM 10 · Diarios 1972', cat: 'Padín · Poesía Concreta', src: 'assets/hero-curated/36-ovum10-diarios-72.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '37', title: 'OVUM 10 · Al pie de la letra', cat: 'Padín · El País 1972', src: 'assets/hero-curated/37-ovum10-pie-de-letra.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '38', title: 'OVUM 10 nº 1 · Permutación', cat: 'Padín · Sitta / Arcelli 1969', src: 'assets/hero-curated/38-ovum1-permutacion-libros.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '39', title: 'OVUM 10 · Un volant', cat: 'Padín · Caligrama y diagrama', src: 'assets/hero-curated/39-ovum-volant-diagrama.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '40', title: 'OVUM 10 nº 5 · Padín / Perfetti', cat: 'Padín · Texto 69 / Spring-Time', src: 'assets/hero-curated/40-ovum5-padin-perfetti.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '41', title: 'OVUM 10 nº 5 · Wittgenstein', cat: 'Padín · Editorial 1970', src: 'assets/hero-curated/41-ovum5-wittgenstein.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '42', title: 'OVUM 10 nº 7 · Caligrama', cat: 'Padín · Recortes y disco IPM', src: 'assets/hero-curated/42-ovum7-caligrama-disco.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '43', title: 'OVUM 10 · Geometría y letra a', cat: 'Padín · A. Arimathéa', src: 'assets/hero-curated/43-ovum-geometria-letra-a.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '44', title: 'Opus Demercificandi · Fichas', cat: 'Centro Tool · Milán 1972', src: 'assets/hero-curated/44-opus72-fichas-firmadas.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '45', title: 'Other Books and So · Écart', cat: 'Carrión · Catálogo nº 3', src: 'assets/hero-curated/45-obas-cat3-ecart.jpg', pos: 'center center', isRawNewspaper: true },
 ];
 
 /* ============================================================================
@@ -775,7 +791,7 @@ if (flightCanvas && heroTrack) {
   const bgCodeEl = document.getElementById('bg-active-code');
   const bgTitleEl = document.getElementById('bg-active-title');
   const bgBwBtn = document.getElementById('bg-bw-toggle');
-  let activeBgIdx = 21; // Arranca en 21 · OVUM 10 nº 10 · Exposición Exhaustiva
+  let activeBgIdx = 31; // Arranca en 31 · Mercato del Sale · Ugo Carrega (la pagina come scrittura)
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
@@ -820,7 +836,7 @@ if (flightCanvas && heroTrack) {
     bgDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = 'Fondos curados (31 · teclas , / .)';
+    heading.textContent = 'Fondos curados (46 · teclas , / .)';
     bgDrawer.appendChild(heading);
 
     HERO_BACKGROUNDS.forEach((bg, idx) => {
