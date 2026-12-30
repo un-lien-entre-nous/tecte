@@ -2291,7 +2291,7 @@ button:focus-visible {
 }
 
 .hero-newspaper.is-bw {
-  filter: grayscale(1) contrast(1.24) brightness(1.1);
+  filter: grayscale(1) contrast(0.86) brightness(1.2);
 }
 
 /* ==========================================================================

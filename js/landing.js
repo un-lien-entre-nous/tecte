@@ -381,51 +381,39 @@ const HERO_BACKGROUNDS = [
   {
     code: '00',
     title: 'Periódico 1922',
-    cat: 'Original actual',
+    cat: 'Referencia original',
     src: 'assets/newspaper-1922.jpg?v=2',
     pos: 'center 22%',
     isRawNewspaper: true,
   },
-  // Clemente Padín · Los Huevos del Plata
-  { code: '01', title: 'Huevos nº 4 (pliego)', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n4-p0.jpg' },
-  { code: '02', title: 'Huevos nº 0 · p0', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n0-p0.jpg' },
-  { code: '03', title: 'Huevos nº 0 · p1', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n0-p1.jpg' },
-  { code: '04', title: 'Huevos nº 1 · p0', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n1-p0.jpg' },
-  { code: '05', title: 'Huevos nº 1 · p1', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n1-p1.jpg' },
-  { code: '06', title: 'Huevos nº 2–3', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n2_3-p0.jpg' },
-  { code: '07', title: 'Huevos nº 5', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n5-p0.jpg' },
-  // Ulises Carrión
-  { code: '08', title: 'Carrión · pp. 38–39', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p20.jpg' },
-  { code: '09', title: 'Carrión · pp. 22–23', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p12.jpg' },
-  { code: '10', title: 'Carrión · p22', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p22.jpg' },
-  { code: '11', title: 'Carrión · p26', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-libros-p26.jpg' },
-  { code: '12', title: 'Arte Correo · p8', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-correo-p8.jpg' },
-  { code: '13', title: 'Arte Correo · p14', cat: 'Ulises Carrión', src: 'assets/archive-samples/carrion-correo-p14.jpg' },
-  // Clemente Padín · OVUM 10
-  { code: '14', title: 'OVUM 10 nº 8 · círculos', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p10.jpg' },
-  { code: '15', title: 'OVUM 10 nº 8 · portada', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p0.jpg' },
-  { code: '16', title: 'OVUM 10 nº 8 · UNWORD', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p4.jpg' },
-  { code: '17', title: 'OVUM 10 nº 1 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n1-p0.jpg' },
-  { code: '18', title: 'OVUM 10 nº 1 · p6', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n1-p6.jpg' },
-  { code: '19', title: 'OVUM 10 nº 3 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n3-p0.jpg' },
-  { code: '20', title: 'OVUM 10 nº 3 · p6', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n3-p6.jpg' },
-  { code: '21', title: 'OVUM 10 nº 5 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n5-p0.jpg' },
-  { code: '22', title: 'OVUM 10 nº 7 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n7-p0.jpg' },
-  { code: '23', title: 'OVUM 10 nº 10 · p0', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n10-p0.jpg' },
-  { code: '24', title: 'OVUM 10 nº 10 · p6', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n10-p6.jpg' },
-  // Bruno Munari · Campo Grafico
-  { code: '25', title: 'Campo Grafico · Non Programma', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p12.jpg' },
-  { code: '26', title: 'Campo Grafico · 1935 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p0.jpg' },
-  { code: '27', title: 'Campo Grafico · 1935 p6', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p6.jpg' },
-  { code: '28', title: 'Campo Grafico · 1934 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1934-p0.jpg' },
-  { code: '29', title: 'Campo Grafico · 1934 p8', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1934-p8.jpg' },
-  { code: '30', title: 'Campo Grafico · 1935 mayo', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1935m-p0.jpg' },
-  { code: '31', title: 'Campo Grafico · 1936 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1936-p0.jpg' },
-  { code: '32', title: 'Campo Grafico · 1938 p0', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1938-p0.jpg' },
-  { code: '33', title: 'Campo Grafico · 1938 p10', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-1938-p10.jpg' },
-  { code: '34', title: 'Munari · Mercato del Sale 1976', cat: 'Bruno Munari', src: 'assets/archive-samples/munari-1976-p0.jpg' },
-  // Centro Tool 1972
-  { code: '35', title: 'Opus Demercificandi · 1972', cat: 'Centro Tool', src: 'assets/archive-samples/opus-1972-p4.jpg' },
+  // Ulises Carrión · ART IS (postales, sellos e índices en blanco puro)
+  { code: '01', title: 'ART IS · Postales 1', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p14.jpg' },
+  { code: '02', title: 'ART IS · Postales 2', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p15.jpg' },
+  { code: '03', title: 'ART IS · Postales 3', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p16.jpg' },
+  { code: '04', title: 'ART IS · Postales 4', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p17.jpg' },
+  { code: '05', title: 'ART IS · Índice (Padín)', cat: 'Carrión · Arte Correo', src: 'assets/archive-samples/carrion-correo-p18.jpg' },
+  // Ulises Carrión · Ephemera #1 al #12 (OBAS, Ámsterdam 1977–1978)
+  { code: '06', title: 'Ephemera Nº 1 (1977)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p20.jpg' },
+  { code: '07', title: 'Ephemera Nº 2 y 3', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p21.jpg' },
+  { code: '08', title: 'Ephemera Nº 4 y 5 (Padín)', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p22.jpg' },
+  { code: '09', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p23.jpg' },
+  { code: '10', title: 'Ephemera Nº 8 y 9', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p24.jpg' },
+  { code: '11', title: 'Ephemera Nº 10 y 11', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p25.jpg' },
+  { code: '12', title: 'Ephemera Nº 12 + Índice', cat: 'Carrión · Ephemera', src: 'assets/archive-samples/carrion-correo-p26.jpg' },
+  // Ulises Carrión · E.A.M.I.S. (sobres y sellos postales)
+  { code: '13', title: 'E.A.M.I.S. · Sobres 1', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p39.jpg' },
+  { code: '14', title: 'E.A.M.I.S. · Sobres 2', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p40.jpg' },
+  { code: '15', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p41.jpg' },
+  { code: '16', title: 'E.A.M.I.S. · Sobres 4', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p42.jpg' },
+  { code: '17', title: 'E.A.M.I.S. · Sobres 5', cat: 'Carrión · E.A.M.I.S.', src: 'assets/archive-samples/carrion-correo-p43.jpg' },
+  // Clemente Padín · Los Huevos del Plata y OVUM 10
+  { code: '18', title: 'Huevos nº 4 (pliego)', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n4-p0.jpg' },
+  { code: '19', title: 'Huevos nº 1', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n1-p0.jpg' },
+  { code: '20', title: 'Huevos nº 5', cat: 'Padín · Huevos', src: 'assets/archive-samples/huevos-n5-p0.jpg' },
+  { code: '21', title: 'OVUM 10 nº 8 · círculos', cat: 'Padín · OVUM 10', src: 'assets/archive-samples/ovum10-n8-p10.jpg' },
+  // Bruno Munari
+  { code: '22', title: 'Campo Grafico · Non Programma', cat: 'Munari · Campo', src: 'assets/archive-samples/campo-grafico-p12.jpg' },
+  { code: '23', title: 'Munari · Mercato del Sale', cat: 'Bruno Munari', src: 'assets/archive-samples/munari-1976-p0.jpg' },
 ];
 
 /* ============================================================================
@@ -825,7 +813,7 @@ if (flightCanvas && heroTrack) {
     bgDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = 'Fondos de archivo (36)';
+    heading.textContent = 'Fondos luminosos (24)';
     bgDrawer.appendChild(heading);
 
     HERO_BACKGROUNDS.forEach((bg, idx) => {
