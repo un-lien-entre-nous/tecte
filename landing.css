@@ -215,7 +215,7 @@ button:focus-visible {
 }
 
 .sticky-nav[data-nav-style='garamond-dither'] {
-  padding-top: calc(clamp(32px, 6.8vh, 68px) + env(safe-area-inset-top, 0px));
+  padding-top: calc(clamp(54px, 14vh, 136px) + env(safe-area-inset-top, 0px));
 }
 
 .sticky-nav[data-nav-style='garamond'] .sticky-nav-inner,
@@ -258,105 +258,10 @@ button:focus-visible {
   will-change: transform, opacity, filter;
 }
 
-/* 14 · Escena Bayer tramada + velos luminosos amarillo sol en bordes */
-.v14-stage {
-  position: fixed;
-  inset: 0;
-  z-index: 42;
-  pointer-events: none;
-  opacity: 0;
-  will-change: opacity;
-}
-
-.v14-stage[hidden] {
-  display: none;
-}
-
-.v14-dither-wrap {
-  position: absolute;
-  left: 50%;
-  bottom: 0;
-  transform: translateX(-50%);
-  width: min(620px, 88vw);
-  height: min(35vh, 290px);
-  overflow: hidden;
-  -webkit-mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.08) 18%,
-      rgba(0, 0, 0, 0.8) 48%,
-      rgba(0, 0, 0, 1) 78%,
-      rgba(0, 0, 0, 1) 100%
-    ),
-    linear-gradient(
-      to right,
-      transparent 0%,
-      rgba(0, 0, 0, 1) 16%,
-      rgba(0, 0, 0, 1) 84%,
-      transparent 100%
-    );
-  -webkit-mask-composite: source-in;
-  mask-image: linear-gradient(
-      to bottom,
-      transparent 0%,
-      rgba(0, 0, 0, 0.08) 18%,
-      rgba(0, 0, 0, 0.8) 48%,
-      rgba(0, 0, 0, 1) 78%,
-      rgba(0, 0, 0, 1) 100%
-    ),
-    linear-gradient(
-      to right,
-      transparent 0%,
-      rgba(0, 0, 0, 1) 16%,
-      rgba(0, 0, 0, 1) 84%,
-      transparent 100%
-    );
-  mask-composite: intersect;
-}
-
-.v14-dither-img {
-  display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: center 100%;
-  image-rendering: pixelated;
-  image-rendering: crisp-edges;
-  opacity: 0.38;
-}
-
-.v14-glow {
-  position: absolute;
-  left: 0;
-  right: 0;
-  height: clamp(16px, 2.4vh, 26px);
-  z-index: 2;
-}
-
-.v14-glow--top {
-  top: 0;
-  background: linear-gradient(
-    to bottom,
-    #ffe033 0%,
-    rgba(255, 214, 24, 0.58) 38%,
-    rgba(255, 196, 0, 0) 100%
-  );
-}
-
-.v14-glow--bottom {
-  bottom: 0;
-  background: linear-gradient(
-    to top,
-    #ffe033 0%,
-    rgba(255, 214, 24, 0.58) 38%,
-    rgba(255, 196, 0, 0) 100%
-  );
-}
-
-/* 14 · Epígrafe de Ulises Carrión en el blanco entre el saludo y los libros */
+/* 14 · Epígrafe de Ulises Carrión sobre blanco puro */
 .v14-epigraph {
   position: fixed;
-  top: clamp(190px, 27vh, 248px);
+  top: clamp(196px, 30vh, 270px);
   left: 50%;
   width: min(470px, calc(100vw - 44px));
   z-index: 47;
@@ -413,8 +318,7 @@ button:focus-visible {
   color: var(--subtle);
 }
 
-.sticky-nav[data-nav-style='garamond'] .garamond-subnav,
-.sticky-nav[data-nav-style='garamond-dither'] .garamond-subnav {
+.sticky-nav[data-nav-style='garamond'] .garamond-subnav {
   display: flex;
   justify-content: center;
   align-items: center;
@@ -426,9 +330,7 @@ button:focus-visible {
   transition: opacity 200ms var(--ease-out), transform 220ms var(--ease-out);
 }
 
-.sticky-nav[data-nav-style='garamond'][data-visible='true'] .garamond-subnav,
-.sticky-nav[data-nav-style='garamond-dither'][data-visible='true']
-  .garamond-subnav {
+.sticky-nav[data-nav-style='garamond'][data-visible='true'] .garamond-subnav {
   opacity: 1;
   pointer-events: auto;
   transform: translate3d(0, 0, 0);

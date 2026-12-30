@@ -465,8 +465,8 @@ const NAV_STYLES = [
   {
     id: 'garamond-dither',
     code: '14',
-    title: 'Je m’appelle + Tramado ★',
-    ref: 'EB Garamond + foto Bayer y luz amarilla',
+    title: 'Je m’appelle + Carrión ★',
+    ref: 'EB Garamond + epígrafe sobre blanco puro',
   },
 ];
 
@@ -649,7 +649,6 @@ const garamondSubnav = hasDOM
 const garamondSubLinks = hasDOM
   ? Array.from(document.querySelectorAll('[data-gnav]'))
   : [];
-const v14Stage = hasDOM ? document.getElementById('v14-stage') : null;
 const v14Epigraph = hasDOM ? document.getElementById('v14-epigraph') : null;
 const v14Quote = hasDOM ? document.getElementById('v14-quote') : null;
 const cmdTrigger = hasDOM ? document.getElementById('cmd-trigger') : null;
@@ -815,14 +814,13 @@ if (flightCanvas && heroTrack) {
       return;
     }
     v14Epigraph.hidden = false;
-    if (garamondSubnav) {
-      const subR = garamondSubnav.getBoundingClientRect();
-      if (subR.bottom > 20) {
-        v14Epigraph.style.top = `${Math.round(subR.bottom + 24)}px`;
+    if (navInner) {
+      const innerR = navInner.getBoundingClientRect();
+      if (innerR.bottom > 20) {
+        v14Epigraph.style.top = `${Math.round(innerR.bottom + 42)}px`;
       }
     }
-    const shouldShow = navVisible && !sidenotePinnedId;
-    v14Epigraph.dataset.open = shouldShow ? 'true' : 'false';
+    v14Epigraph.dataset.open = navVisible ? 'true' : 'false';
   }
 
   function syncGaramondSubPills() {
@@ -835,12 +833,7 @@ if (flightCanvas && heroTrack) {
     syncV14Epigraph();
     if (!sidenoteGloss || !sidenoteContent) return;
     const modeId = NAV_STYLES[activeStyleIdx].id;
-    if (
-      (modeId !== 'sidenote' &&
-        modeId !== 'garamond' &&
-        modeId !== 'garamond-dither') ||
-      !navVisible
-    ) {
+    if ((modeId !== 'sidenote' && modeId !== 'garamond') || !navVisible) {
       sidenoteGloss.dataset.open = 'false';
       return;
     }
@@ -852,10 +845,7 @@ if (flightCanvas && heroTrack) {
     const note = MATUSCHAK_NOTES[targetId];
     if (!note) return;
 
-    if (
-      (modeId === 'garamond' || modeId === 'garamond-dither') &&
-      garamondSubnav
-    ) {
+    if (modeId === 'garamond' && garamondSubnav) {
       const subR = garamondSubnav.getBoundingClientRect();
       if (subR.bottom > 20) {
         sidenoteGloss.style.top = `${Math.round(subR.bottom + 26)}px`;
@@ -1984,7 +1974,6 @@ if (flightCanvas && heroTrack) {
     if (scriptStage) scriptStage.hidden = !(navVisible && modeId === 'script');
     if (footnotesStage)
       footnotesStage.hidden = !(navVisible && modeId === 'footnotes');
-    if (v14Stage) v14Stage.hidden = modeId !== 'garamond-dither';
     syncGaramondSubPills();
     renderMatuschakDeck();
     syncSidenoteGloss();
@@ -2399,17 +2388,6 @@ if (flightCanvas && heroTrack) {
         garamondRight.style.opacity = '';
         garamondRight.style.transform = '';
         garamondRight.style.filter = '';
-      }
-    }
-
-    if (v14Stage) {
-      if (NAV_STYLES[activeStyleIdx].id === 'garamond-dither') {
-        const v14U = smoothstep(0.58, 0.96, scrollT);
-        v14Stage.hidden = v14U <= 0.002;
-        v14Stage.style.opacity = v14U.toFixed(4);
-      } else {
-        v14Stage.hidden = true;
-        v14Stage.style.opacity = '0';
       }
     }
 
