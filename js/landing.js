@@ -437,6 +437,23 @@ const HERO_BACKGROUNDS = [
   { code: '43', title: 'OVUM 10 · Geometría y letra a', cat: 'Padín · A. Arimathéa', src: 'assets/hero-curated/43-ovum-geometria-letra-a.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '44', title: 'Opus Demercificandi · Fichas', cat: 'Centro Tool · Milán 1972', src: 'assets/hero-curated/44-opus72-fichas-firmadas.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '45', title: 'Other Books and So · Écart', cat: 'Carrión · Catálogo nº 3', src: 'assets/hero-curated/45-obas-cat3-ecart.jpg', pos: 'center center', isRawNewspaper: true },
+  // Tanda 4 · De Stijl, Karl Gerstner, Brain Cell (Ryosuke Cohen), Ugo Carrega, Mercato del Sale y Kaldron
+  { code: '46', title: 'De Stijl nº 75/76 · Portada', cat: 'Theo van Doesburg · 1926', src: 'assets/hero-curated/46-destijl-75-portada.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '47', title: 'De Stijl · G. Rietveld', cat: 'Neoplasticismo · 1926', src: 'assets/hero-curated/47-destijl-75-rietveld.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '48', title: 'De Stijl · Poema y planta', cat: 'Pietro Saga · 1926', src: 'assets/hero-curated/48-destijl-75-poema-planta.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '49', title: 'De Stijl · Composición', cat: 'Theo van Doesburg · 1926', src: 'assets/hero-curated/49-destijl-75-composicion.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '50', title: 'Karl Gerstner · Mondrian', cat: 'kalte Kunst? · Suiza 1957', src: 'assets/hero-curated/50-gerstner-mondrian.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '51', title: 'Karl Gerstner · Max Bill', cat: 'kalte Kunst? · Suiza 1957', src: 'assets/hero-curated/51-gerstner-max-bill.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '52', title: 'Karl Gerstner · Retícula', cat: 'kalte Kunst? · Suiza 1957', src: 'assets/hero-curated/52-gerstner-reticula.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '53', title: 'Brain Cell nº 128 · Índice', cat: 'Ryosuke Cohen · Japón 1989', src: 'assets/hero-curated/53-braincell-128-indice.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '54', title: 'Brain Cell nº 232 · Índice', cat: 'Ryosuke Cohen · Japón 1991', src: 'assets/hero-curated/54-braincell-232-indice.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '55', title: 'Brain Cell nº 155 · Sellos', cat: 'Ryosuke Cohen · Japón 1989', src: 'assets/hero-curated/55-braincell-155-sellos.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '56', title: 'Ugo Carrega · Segni in uso', cat: 'Esercizi del verbale · 1973', src: 'assets/hero-curated/56-carrega-segni-in-uso.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '57', title: 'Mercato del Sale · Libri', cat: 'Giancarlo Pavanello · 1979', src: 'assets/hero-curated/57-mercato-libri-79.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '58', title: 'Mercato del Sale · Corsivo', cat: 'Concetto Pozzati · 1978', src: 'assets/hero-curated/58-mercato-corsivo-78.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '59', title: 'Mercato del Sale · Forme', cat: 'Maurizio Osti · 1976', src: 'assets/hero-curated/59-mercato-forme-76.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '60', title: 'Kaldron · Espirales', cat: 'Poesía visual · diagramas', src: 'assets/hero-curated/60-kaldron-espirales.jpg', pos: 'center center', isRawNewspaper: true },
+  { code: '61', title: 'Kaldron · Kanji visual', cat: 'Poesía visual · caligrafía', src: 'assets/hero-curated/61-kaldron-kanji-visual.jpg', pos: 'center center', isRawNewspaper: true },
 ];
 
 /* ============================================================================
@@ -791,7 +808,7 @@ if (flightCanvas && heroTrack) {
   const bgCodeEl = document.getElementById('bg-active-code');
   const bgTitleEl = document.getElementById('bg-active-title');
   const bgBwBtn = document.getElementById('bg-bw-toggle');
-  let activeBgIdx = 31; // Arranca en 31 · Mercato del Sale · Ugo Carrega (la pagina come scrittura)
+  let activeBgIdx = 46; // Arranca en 46 · De Stijl nº 75/76 (1926)
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
@@ -836,7 +853,7 @@ if (flightCanvas && heroTrack) {
     bgDrawer.innerHTML = '';
     const heading = document.createElement('div');
     heading.className = 'nav-lab-heading';
-    heading.textContent = 'Fondos curados (46 · teclas , / .)';
+    heading.textContent = 'Fondos curados (62 · teclas , / .)';
     bgDrawer.appendChild(heading);
 
     HERO_BACKGROUNDS.forEach((bg, idx) => {
