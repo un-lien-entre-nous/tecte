@@ -393,7 +393,6 @@ const HERO_BACKGROUNDS = [
   { code: '29', title: 'Other Books and So · Cat. 1', cat: 'Carrión · Otoño 1975', src: 'assets/hero-curated/29-obas-cat1-1975.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '34', title: 'Bentivoglio · OBAS 1978', cat: 'Other Books and So · Ámsterdam', src: 'assets/hero-curated/34-bentivoglio-obas-78.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '35', title: 'Bentivoglio · Tarjetas', cat: 'Poegraphy · 1978', src: 'assets/hero-curated/35-bentivoglio-tarjetas.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '37', title: 'OVUM 10 · Al pie de la letra', cat: 'Padín · El País 1972', src: 'assets/hero-curated/37-ovum10-pie-de-letra.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '39', title: 'OVUM 10 · Un volant', cat: 'Padín · Caligrama y diagrama', src: 'assets/hero-curated/39-ovum-volant-diagrama.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '41', title: 'OVUM 10 nº 5 · Wittgenstein', cat: 'Padín · Editorial 1970', src: 'assets/hero-curated/41-ovum5-wittgenstein.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '44', title: 'Opus Demercificandi · Fichas', cat: 'Centro Tool · Milán 1972', src: 'assets/hero-curated/44-opus72-fichas-firmadas.jpg', pos: 'center center', isRawNewspaper: true },
