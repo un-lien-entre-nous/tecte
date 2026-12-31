@@ -2606,10 +2606,75 @@ if (flightCanvas && heroTrack) {
     syncScrollTarget();
   }
 
+  let lastScrollY = window.scrollY || window.pageYOffset || 0;
+  let lastScrollDir = 0;
+  let isTouching = false;
+  let snapSettleTimer = 0;
+
+  function scheduleBinarySnap() {
+    clearTimeout(snapSettleTimer);
+    if (isTouching) return;
+    snapSettleTimer = window.setTimeout(() => {
+      if (isTouching) return;
+      const maxY = Math.max(
+        0,
+        (heroTrack.offsetHeight || vh * 2.4) - vh
+      );
+      if (maxY <= 10) return;
+      const y = window.scrollY || window.pageYOffset || 0;
+      const frac = y / maxY;
+      // Si ya está anclado arriba o abajo, no tocar
+      if (frac <= 0.008 || frac >= 0.992) return;
+
+      let goBottom;
+      if (lastScrollDir > 0) {
+        goBottom = frac > 0.12;
+      } else if (lastScrollDir < 0) {
+        goBottom = frac > 0.88;
+      } else {
+        goBottom = frac >= 0.5;
+      }
+      const targetY = goBottom ? maxY : 0;
+      window.scrollTo({
+        top: targetY,
+        behavior: reducedMotion ? 'auto' : 'smooth',
+      });
+    }, 150);
+  }
+
   function syncScrollTarget() {
     const y = window.scrollY || window.pageYOffset || 0;
+    const dy = y - lastScrollY;
+    if (Math.abs(dy) > 1) lastScrollDir = dy > 0 ? 1 : -1;
+    lastScrollY = y;
     targetScrollT = clamp(y / (pinDistance * 0.86), 0, 1);
+    scheduleBinarySnap();
   }
+
+  window.addEventListener(
+    'touchstart',
+    () => {
+      isTouching = true;
+      clearTimeout(snapSettleTimer);
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    'touchend',
+    () => {
+      isTouching = false;
+      scheduleBinarySnap();
+    },
+    { passive: true }
+  );
+  window.addEventListener(
+    'touchcancel',
+    () => {
+      isTouching = false;
+      scheduleBinarySnap();
+    },
+    { passive: true }
+  );
 
   function renderAtScroll(t, scrollT) {
     const zoomRaw = clamp((scrollT - 0.28) / 0.6, 0, 1);
