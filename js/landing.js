@@ -624,12 +624,6 @@ const heroTrack = hasDOM ? document.getElementById('hero') : null;
 const heroNewspaper = hasDOM
   ? document.getElementById('hero-newspaper')
   : null;
-const heroDitherCanvas = hasDOM
-  ? document.getElementById('hero-dither')
-  : null;
-const ditherToggleBtn = hasDOM
-  ? document.getElementById('dither-toggle')
-  : null;
 const stickyNav = hasDOM ? document.getElementById('sticky-nav') : null;
 const navInner = hasDOM ? document.getElementById('sticky-nav-inner') : null;
 const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
@@ -784,97 +778,6 @@ if (flightCanvas && heroTrack) {
 
   let activeBgIdx = pickRandomHeroIdx();
   let bgBwEnabled = true;
-  let ditherEnabled = true;
-  const ditherCache = new Map();
-  let ditherRenderToken = 0;
-
-  // Matriz Bayer 4x4 (Low-Tech Magazine / hitherdither, 4 niveles sobre blanco puro)
-  const BAYER_4X4 = [
-    0, 8, 2, 10,
-    12, 4, 14, 6,
-    3, 11, 1, 9,
-    15, 7, 13, 5,
-  ];
-  const DITHER_PALETTE = [84, 148, 206, 255];
-
-  function renderBayerDither(src) {
-    if (!heroDitherCanvas || !src) return;
-    const token = ++ditherRenderToken;
-
-    const paintImageData = (cached) => {
-      if (token !== ditherRenderToken) return;
-      heroDitherCanvas.width = cached.width;
-      heroDitherCanvas.height = cached.height;
-      const ctx = heroDitherCanvas.getContext('2d');
-      if (ctx) ctx.putImageData(cached, 0, 0);
-    };
-
-    if (ditherCache.has(src)) {
-      paintImageData(ditherCache.get(src));
-      return;
-    }
-
-    const img = new Image();
-    img.decoding = 'async';
-    img.onload = () => {
-      if (token !== ditherRenderToken) return;
-      const targetW = Math.min(760, img.naturalWidth || 760);
-      const targetH = Math.max(
-        1,
-        Math.round(targetW * ((img.naturalHeight || 500) / (img.naturalWidth || 760)))
-      );
-      const off = document.createElement('canvas');
-      off.width = targetW;
-      off.height = targetH;
-      const octx = off.getContext('2d', { willReadFrequently: true });
-      if (!octx) return;
-      octx.drawImage(img, 0, 0, targetW, targetH);
-      const id = octx.getImageData(0, 0, targetW, targetH);
-      const data = id.data;
-      const levels = DITHER_PALETTE.length - 1;
-
-      for (let y = 0; y < targetH; y++) {
-        const rowOff = (y & 3) << 2;
-        for (let x = 0; x < targetW; x++) {
-          const i = (y * targetW + x) << 2;
-          const lum =
-            (0.299 * data[i] + 0.587 * data[i + 1] + 0.114 * data[i + 2]) / 255;
-          // Normalizar rango archival [0.28..0.98] -> [0..1] para que el tramado sea nítido
-          const norm = clamp((lum - 0.28) / 0.7, 0, 1);
-          const bayer = (BAYER_4X4[rowOff + (x & 3)] + 0.5) / 16 - 0.5;
-          const q = clamp(Math.round(norm * levels + bayer * 0.92), 0, levels);
-          const v = DITHER_PALETTE[q];
-          data[i] = v;
-          data[i + 1] = v;
-          data[i + 2] = v;
-          data[i + 3] = 255;
-        }
-      }
-      ditherCache.set(src, id);
-      paintImageData(id);
-    };
-    img.src = src;
-  }
-
-  function syncDitherUI() {
-    if (heroDitherCanvas) heroDitherCanvas.hidden = !ditherEnabled;
-    if (ditherToggleBtn) {
-      ditherToggleBtn.classList.toggle('is-active', ditherEnabled);
-      ditherToggleBtn.setAttribute('aria-pressed', ditherEnabled ? 'true' : 'false');
-      ditherToggleBtn.textContent = ditherEnabled ? 'Tramado: ON' : 'Tramado: OFF';
-    }
-    if (ditherEnabled) {
-      const bg = HERO_BACKGROUNDS[activeBgIdx];
-      if (bg) renderBayerDither(bg.src);
-    }
-  }
-
-  if (ditherToggleBtn) {
-    ditherToggleBtn.addEventListener('click', () => {
-      ditherEnabled = !ditherEnabled;
-      syncDitherUI();
-    });
-  }
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
     activeBgIdx =
@@ -888,9 +791,6 @@ if (flightCanvas && heroTrack) {
         'is-bw',
         bgBwEnabled && !bg.isRawNewspaper
       );
-    }
-    if (ditherEnabled && bg) {
-      renderBayerDither(bg.src);
     }
     if (bgCodeEl && bg) bgCodeEl.textContent = bg.code;
     if (bgTitleEl && bg) bgTitleEl.textContent = bg.title;
@@ -971,11 +871,9 @@ if (flightCanvas && heroTrack) {
       bgBwEnabled = !bgBwEnabled;
       bgBwBtn.classList.toggle('is-active', bgBwEnabled);
       applyHeroBackground(activeBgIdx, false);
-  syncDitherUI();
     });
   }
   applyHeroBackground(activeBgIdx, false);
-  syncDitherUI();
 
   let time = reducedMotion ? 23.4 : 17.82;
   let lastFrame = performance.now();
@@ -2536,9 +2434,6 @@ if (flightCanvas && heroTrack) {
       applyHeroBackground(activeBgIdx - 1, true);
     } else if (e.key === '.') {
       applyHeroBackground(activeBgIdx + 1, true);
-    } else if (e.key.toLowerCase() === 'd') {
-      ditherEnabled = !ditherEnabled;
-      syncDitherUI();
     } else if (e.key.toLowerCase() === 'h') {
       const bgLabEl = document.getElementById('bg-lab');
       const navLabEl = document.getElementById('nav-lab');
@@ -2769,18 +2664,11 @@ if (flightCanvas && heroTrack) {
           ? offYNav
           : midScreenY - gridRows * 0.5 * cellCss;
 
-    if (heroNewspaper || heroDitherCanvas) {
+    if (heroNewspaper) {
       const paperOpacity = 1.0 - smoothstep(0.1, 0.74, scrollT);
-      const opStr = paperOpacity.toFixed(4);
-      const visStr = paperOpacity <= 0.002 ? 'hidden' : 'visible';
-      if (heroNewspaper) {
-        heroNewspaper.style.opacity = opStr;
-        heroNewspaper.style.visibility = visStr;
-      }
-      if (heroDitherCanvas) {
-        heroDitherCanvas.style.opacity = opStr;
-        heroDitherCanvas.style.visibility = visStr;
-      }
+      heroNewspaper.style.opacity = paperOpacity.toFixed(4);
+      heroNewspaper.style.visibility =
+        paperOpacity <= 0.002 ? 'hidden' : 'visible';
     }
 
     if (garamondLeft && garamondRight) {
