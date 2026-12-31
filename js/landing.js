@@ -779,7 +779,31 @@ if (flightCanvas && heroTrack) {
   let activeBgIdx = pickRandomHeroIdx();
   let bgBwEnabled = true;
 
+  let heroStampTimer = 0;
+
+  function renderHeroStamp(bg, animate = false) {
+    if (!heroStamp || !bg) return;
+    const html = `<span class="hero-stamp-inner"><span class="hero-stamp-num">${bg.code}</span><span class="hero-stamp-title">${bg.title}</span><span class="hero-stamp-sep" aria-hidden="true"></span><span class="hero-stamp-cat">${bg.cat}</span></span>`;
+    if (!animate || reducedMotion) {
+      heroStamp.innerHTML = html;
+      return;
+    }
+    clearTimeout(heroStampTimer);
+    heroStamp.classList.add('is-swapping');
+    heroStampTimer = window.setTimeout(() => {
+      heroStamp.innerHTML = html;
+      heroStamp.classList.remove('is-swapping');
+    }, 85);
+  }
+
+  if (heroStamp) {
+    heroStamp.addEventListener('click', () => {
+      applyHeroBackground(activeBgIdx + 1, false);
+    });
+  }
+
   function applyHeroBackground(index, scrollTopIfDown = false) {
+    const isInitial = !heroStamp || !heroStamp.innerHTML;
     activeBgIdx =
       ((index % HERO_BACKGROUNDS.length) + HERO_BACKGROUNDS.length) %
       HERO_BACKGROUNDS.length;
@@ -792,9 +816,7 @@ if (flightCanvas && heroTrack) {
         bgBwEnabled && !bg.isRawNewspaper
       );
     }
-    if (heroStamp && bg) {
-      heroStamp.innerHTML = `<span class="hero-stamp-num">№ ${bg.code}</span>${bg.title} — ${bg.cat}`;
-    }
+    if (bg) renderHeroStamp(bg, !isInitial);
     if (bgCodeEl && bg) bgCodeEl.textContent = bg.code;
     if (bgTitleEl && bg) bgTitleEl.textContent = bg.title;
     if (bgDrawer) {
