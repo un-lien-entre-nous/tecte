@@ -18,7 +18,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,700;1,9..40,400&family=EB+Garamond:ital,wght@0,400..600;1,400..500&family=Rethink+Sans:ital,wght@0,400..700;1,400&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="landing.css?v=55" />
+    <link rel="stylesheet" href="landing.css?v=56" />
   </head>
   <body>
     <!-- Lienzo unificado fijo: las 478 bolas de Firma Tecté vuelan del Hero gigante al centro superior -->
@@ -437,6 +437,17 @@
       </div>
     </aside>
 
+    <!-- Botón discreto temporal para probar el tramado Bayer tipo Low-Tech Magazine (tecla D) -->
+    <button
+      type="button"
+      class="dither-toggle is-active"
+      id="dither-toggle"
+      aria-pressed="true"
+      title="Activar o desactivar tramado Bayer tipo Low-Tech Magazine (tecla D)"
+    >
+      Tramado: ON
+    </button>
+
     <main>
       <div class="hero-track" id="hero">
         <div class="snap-anchor snap-anchor--top" aria-hidden="true"></div>
@@ -446,12 +457,18 @@
             id="hero-newspaper"
             aria-hidden="true"
           ></div>
+          <canvas
+            class="hero-dither"
+            id="hero-dither"
+            aria-hidden="true"
+            hidden
+          ></canvas>
           <h1 class="sr-only">Tecté</h1>
         </section>
         <div class="snap-anchor snap-anchor--bottom" aria-hidden="true"></div>
       </div>
     </main>
 
-    <script type="module" src="js/landing.js?v=55"></script>
+    <script type="module" src="js/landing.js?v=56"></script>
   </body>
 </html>
