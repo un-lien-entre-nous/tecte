@@ -2350,6 +2350,37 @@ button:focus-visible {
   will-change: opacity;
 }
 
+.hero-stamp {
+  position: absolute;
+  right: max(18px, env(safe-area-inset-right, 0px));
+  bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  z-index: 46;
+  max-width: min(360px, calc(100vw - 36px));
+  padding: 5px 10px;
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(20, 21, 24, 0.16);
+  color: rgba(20, 21, 24, 0.68);
+  font-family: 'EB Garamond', Georgia, serif;
+  font-size: 13px;
+  line-height: 1.25;
+  letter-spacing: 0.015em;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  pointer-events: none;
+  will-change: opacity;
+}
+
+.hero-stamp-num {
+  font-family: ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  font-size: 10px;
+  letter-spacing: 0.06em;
+  color: rgba(20, 21, 24, 0.5);
+  margin-right: 7px;
+}
+
 @media (max-width: 1020px) {
   .nav-pill {
     min-height: 40px;

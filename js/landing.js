@@ -623,6 +623,7 @@ const heroTrack = hasDOM ? document.getElementById('hero') : null;
 const heroNewspaper = hasDOM
   ? document.getElementById('hero-newspaper')
   : null;
+const heroStamp = hasDOM ? document.getElementById('hero-stamp') : null;
 const stickyNav = hasDOM ? document.getElementById('sticky-nav') : null;
 const navInner = hasDOM ? document.getElementById('sticky-nav-inner') : null;
 const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
@@ -790,6 +791,9 @@ if (flightCanvas && heroTrack) {
         'is-bw',
         bgBwEnabled && !bg.isRawNewspaper
       );
+    }
+    if (heroStamp && bg) {
+      heroStamp.innerHTML = `<span class="hero-stamp-num">№ ${bg.code}</span>${bg.title} — ${bg.cat}`;
     }
     if (bgCodeEl && bg) bgCodeEl.textContent = bg.code;
     if (bgTitleEl && bg) bgTitleEl.textContent = bg.title;
@@ -2663,11 +2667,18 @@ if (flightCanvas && heroTrack) {
           ? offYNav
           : midScreenY - gridRows * 0.5 * cellCss;
 
-    if (heroNewspaper) {
+    if (heroNewspaper || heroStamp) {
       const paperOpacity = 1.0 - smoothstep(0.1, 0.74, scrollT);
-      heroNewspaper.style.opacity = paperOpacity.toFixed(4);
-      heroNewspaper.style.visibility =
-        paperOpacity <= 0.002 ? 'hidden' : 'visible';
+      const opStr = paperOpacity.toFixed(4);
+      const visStr = paperOpacity <= 0.002 ? 'hidden' : 'visible';
+      if (heroNewspaper) {
+        heroNewspaper.style.opacity = opStr;
+        heroNewspaper.style.visibility = visStr;
+      }
+      if (heroStamp) {
+        heroStamp.style.opacity = opStr;
+        heroStamp.style.visibility = visStr;
+      }
     }
 
     if (garamondLeft && garamondRight) {
