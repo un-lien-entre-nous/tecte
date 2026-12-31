@@ -623,13 +623,6 @@ const heroTrack = hasDOM ? document.getElementById('hero') : null;
 const heroNewspaper = hasDOM
   ? document.getElementById('hero-newspaper')
   : null;
-const heroStamp = hasDOM ? document.getElementById('hero-stamp') : null;
-const stampLab = hasDOM ? document.getElementById('stamp-lab') : null;
-const stampPrevBtn = hasDOM ? document.getElementById('stamp-prev') : null;
-const stampNextBtn = hasDOM ? document.getElementById('stamp-next') : null;
-const stampLabLabel = hasDOM
-  ? document.getElementById('stamp-lab-label')
-  : null;
 const stickyNav = hasDOM ? document.getElementById('sticky-nav') : null;
 const navInner = hasDOM ? document.getElementById('sticky-nav-inner') : null;
 const brandSlot = hasDOM ? document.getElementById('nav-brand-slot') : null;
@@ -785,66 +778,7 @@ if (flightCanvas && heroTrack) {
   let activeBgIdx = pickRandomHeroIdx();
   let bgBwEnabled = true;
 
-  const STAMP_STYLES = [
-    { id: 's01', name: '01/10 · Rauno Cristal' },
-    { id: 's02', name: '02/10 · Pie de lámina' },
-    { id: 's03', name: '03/10 · Sello de goma' },
-    { id: 's04', name: '04/10 · Lomo vertical' },
-    { id: 's05', name: '05/10 · Ficha de archivo' },
-    { id: 's06', name: '06/10 · Pastilla negra' },
-    { id: 's07', name: '07/10 · Punto bermellón' },
-    { id: 's08', name: '08/10 · Coordenada mono' },
-    { id: 's09', name: '09/10 · Tinta bermellón' },
-    { id: 's10', name: '10/10 · Segmentada' },
-  ];
-  let activeStampIdx = 1; // Arranca en 02 · Pie de lámina para que vea algo nuevo de inmediato
-
-  function applyStampStyle(idx) {
-    activeStampIdx =
-      ((idx % STAMP_STYLES.length) + STAMP_STYLES.length) %
-      STAMP_STYLES.length;
-    const st = STAMP_STYLES[activeStampIdx];
-    if (heroStamp && st) heroStamp.dataset.stampStyle = st.id;
-    if (stampLabLabel && st) stampLabLabel.textContent = st.name;
-  }
-
-  if (stampPrevBtn) {
-    stampPrevBtn.addEventListener('click', () =>
-      applyStampStyle(activeStampIdx - 1)
-    );
-  }
-  if (stampNextBtn) {
-    stampNextBtn.addEventListener('click', () =>
-      applyStampStyle(activeStampIdx + 1)
-    );
-  }
-  applyStampStyle(activeStampIdx);
-
-  let heroStampTimer = 0;
-
-  function renderHeroStamp(bg, animate = false) {
-    if (!heroStamp || !bg) return;
-    const html = `<span class="hero-stamp-inner"><span class="hero-stamp-num">${bg.code}</span><span class="hero-stamp-title">${bg.title}</span><span class="hero-stamp-sep" aria-hidden="true"></span><span class="hero-stamp-cat">${bg.cat}</span></span>`;
-    if (!animate || reducedMotion) {
-      heroStamp.innerHTML = html;
-      return;
-    }
-    clearTimeout(heroStampTimer);
-    heroStamp.classList.add('is-swapping');
-    heroStampTimer = window.setTimeout(() => {
-      heroStamp.innerHTML = html;
-      heroStamp.classList.remove('is-swapping');
-    }, 85);
-  }
-
-  if (heroStamp) {
-    heroStamp.addEventListener('click', () => {
-      applyHeroBackground(activeBgIdx + 1, false);
-    });
-  }
-
   function applyHeroBackground(index, scrollTopIfDown = false) {
-    const isInitial = !heroStamp || !heroStamp.innerHTML;
     activeBgIdx =
       ((index % HERO_BACKGROUNDS.length) + HERO_BACKGROUNDS.length) %
       HERO_BACKGROUNDS.length;
@@ -857,7 +791,6 @@ if (flightCanvas && heroTrack) {
         bgBwEnabled && !bg.isRawNewspaper
       );
     }
-    if (bg) renderHeroStamp(bg, !isInitial);
     if (bgCodeEl && bg) bgCodeEl.textContent = bg.code;
     if (bgTitleEl && bg) bgTitleEl.textContent = bg.title;
     if (bgDrawer) {
@@ -2500,10 +2433,6 @@ if (flightCanvas && heroTrack) {
       applyHeroBackground(activeBgIdx - 1, true);
     } else if (e.key === '.') {
       applyHeroBackground(activeBgIdx + 1, true);
-    } else if (e.key.toLowerCase() === 'z') {
-      applyStampStyle(activeStampIdx - 1);
-    } else if (e.key.toLowerCase() === 'x') {
-      applyStampStyle(activeStampIdx + 1);
     } else if (e.key.toLowerCase() === 'h') {
       const bgLabEl = document.getElementById('bg-lab');
       const navLabEl = document.getElementById('nav-lab');
@@ -2734,22 +2663,11 @@ if (flightCanvas && heroTrack) {
           ? offYNav
           : midScreenY - gridRows * 0.5 * cellCss;
 
-    if (heroNewspaper || heroStamp || stampLab) {
+    if (heroNewspaper) {
       const paperOpacity = 1.0 - smoothstep(0.1, 0.74, scrollT);
-      const opStr = paperOpacity.toFixed(4);
-      const visStr = paperOpacity <= 0.002 ? 'hidden' : 'visible';
-      if (heroNewspaper) {
-        heroNewspaper.style.opacity = opStr;
-        heroNewspaper.style.visibility = visStr;
-      }
-      if (heroStamp) {
-        heroStamp.style.opacity = opStr;
-        heroStamp.style.visibility = visStr;
-      }
-      if (stampLab) {
-        stampLab.style.opacity = opStr;
-        stampLab.style.visibility = visStr;
-      }
+      heroNewspaper.style.opacity = paperOpacity.toFixed(4);
+      heroNewspaper.style.visibility =
+        paperOpacity <= 0.002 ? 'hidden' : 'visible';
     }
 
     if (garamondLeft && garamondRight) {
