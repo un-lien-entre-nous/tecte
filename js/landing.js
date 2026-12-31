@@ -378,98 +378,35 @@ export class LandingExactChoreographer extends WordChoreographer {
 }
 
 const HERO_BACKGROUNDS = [
-  {
-    code: '00',
-    title: 'Periódico 1922',
-    cat: 'Referencia original',
-    src: 'assets/newspaper-1922.jpg?v=2',
-    pos: 'center 22%',
-    isRawNewspaper: true,
-  },
-  // Ulises Carrión · Finalistas previas (encuadre ceñido, blanco puro)
+  // Selección definitiva de 28 pliegos de archivo (rotación aleatoria en cada visita)
   { code: '01', title: 'ART IS · Postales 1', cat: 'Carrión · Arte Correo', src: 'assets/hero-01-artis.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '02', title: 'Ephemera Nº 6 y 7', cat: 'Carrión · Ephemera', src: 'assets/ephemera-6-7-blanco.jpg?v=2', pos: 'center center', isRawNewspaper: true },
   { code: '03', title: 'E.A.M.I.S. · Sobres 3', cat: 'Carrión · E.A.M.I.S.', src: 'assets/hero-15-eamis.jpg?v=2', pos: 'center center', isRawNewspaper: true },
-  // Clemente Padín · Los Huevos del Plata (pliegos horizontales tipo periódico)
-  { code: '04', title: 'Huevos nº 4 · Collage', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/04-huevos4-collage.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '05', title: 'Huevos nº 4 · Portada', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/05-huevos4-portada.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '06', title: 'Huevos nº 2–3 · Huidobro', cat: 'Padín · Creacionismo', src: 'assets/hero-curated/06-huevos23-huidobro.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '07', title: 'Huevos nº 2–3 · Columnas', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/07-huevos23-columnas.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '08', title: 'Huevos nº 2–3 · Librería', cat: 'Padín · Los Huevos del Plata', src: 'assets/hero-curated/08-huevos23-libreria.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '09', title: 'Huevos nº 0 · Pliego A', cat: 'Padín · Pliego desplegado', src: 'assets/hero-curated/09-huevos0-pliego-a.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '10', title: 'Huevos nº 0 · Pliego B', cat: 'Padín · Pliego desplegado', src: 'assets/hero-curated/10-huevos0-pliego-b.jpg', pos: 'center center', isRawNewspaper: true },
-  // Ulises Carrión · Other Books and So + Arte Correo
   { code: '11', title: 'Other Books and So · Cat. 3', cat: 'Carrión · Ámsterdam 1976', src: 'assets/hero-curated/11-obas-cat3-postal.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '12', title: 'Other Books and So · Archivo', cat: 'Carrión · Ámsterdam 1976', src: 'assets/hero-curated/12-obas-cat3-archivo.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '13', title: 'ART IS · Postales 2', cat: 'Carrión · Arte Correo', src: 'assets/hero-curated/13-artis-postales2.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '14', title: 'Ephemera Nº 4 y 5 (Padín)', cat: 'Carrión + Padín', src: 'assets/hero-curated/14-ephemera-4-5-padin.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '15', title: 'Ephemera Nº 12 + Índice', cat: 'Carrión · Ephemera', src: 'assets/hero-curated/15-ephemera-12-indice.jpg', pos: 'center center', isRawNewspaper: true },
-  // Poesía Visual, Imprenta y Vanguardia · Kaldron, Campo Grafico (Munari), OVUM 10
-  { code: '16', title: 'Kaldron nº 15 · Diagramas', cat: 'Poesía visual · 1982', src: 'assets/hero-curated/16-kaldron15-diagramas.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '17', title: 'Kaldron nº 15 · Periódico', cat: 'Poesía visual · 1982', src: 'assets/hero-curated/17-kaldron15-periodico.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '18', title: 'Campo Grafico · Diario', cat: 'Milán · 1935–38 (Munari)', src: 'assets/hero-curated/18-campo-grafico-diario.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '19', title: 'Campo Grafico · Imprenta', cat: 'Milán · 1935 (Munari)', src: 'assets/hero-curated/19-campo-grafico-imprenta.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '20', title: 'OVUM 10 · Poema/Proceso', cat: 'Padín · Montevideo 1969', src: 'assets/hero-curated/20-ovum1-poema-proceso.jpg', pos: 'center center', isRawNewspaper: true },
-  // Tanda 2 · Más OVUM 10, Other Books and So y Poegraphy (en la línea de 20, 03 y 11)
-  { code: '21', title: 'OVUM 10 nº 10 · Exposición', cat: 'Padín · Nueva Poesía 1972', src: 'assets/hero-curated/21-ovum10-exposicion.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '22', title: 'OVUM 10 nº 2 · Diagramas', cat: 'Padín · J-C. Moineau 1970', src: 'assets/hero-curated/22-ovum2-diagramas.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '23', title: 'OVUM 10 nº 4 · ¿Arte?', cat: 'Padín · Poesía concreta 1970', src: 'assets/hero-curated/23-ovum4-arte-concreto.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '24', title: 'OVUM 10 nº 8 · Círculos', cat: 'Padín · Hans Clavin 1971', src: 'assets/hero-curated/24-ovum8-circulos-mapa.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '25', title: 'OVUM 10 nº 7 · Circular', cat: 'Padín · Montevideo 1971', src: 'assets/hero-curated/25-ovum7-poema-circular.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '26', title: 'OVUM 10 nº 6 · Asamblea', cat: 'Padín · Julien Blaine 1971', src: 'assets/hero-curated/26-ovum6-asamblea.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '27', title: 'Bentivoglio · Stamp-poems', cat: 'Poegraphy · 1978', src: 'assets/hero-curated/27-bentivoglio-stamps.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '28', title: 'Exposición Nueva Poesía', cat: 'Galería U · OVUM 10 (1969)', src: 'assets/hero-curated/28-nueva-poesia-1969.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '29', title: 'Other Books and So · Cat. 1', cat: 'Carrión · Otoño 1975', src: 'assets/hero-curated/29-obas-cat1-1975.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '30', title: 'Other Books and So · 4 Perf.', cat: 'Carrión · Ámsterdam 1977', src: 'assets/hero-curated/30-obas-performances.jpg', pos: 'center center', isRawNewspaper: true },
-  // Tanda 3 · Bentivoglio (OBAS), OVUM 10 (nº 1, 2, 3, 5, 7, 8, 10) y Centro Tool
   { code: '34', title: 'Bentivoglio · OBAS 1978', cat: 'Other Books and So · Ámsterdam', src: 'assets/hero-curated/34-bentivoglio-obas-78.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '35', title: 'Bentivoglio · Tarjetas', cat: 'Poegraphy · 1978', src: 'assets/hero-curated/35-bentivoglio-tarjetas.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '36', title: 'OVUM 10 · Diarios 1972', cat: 'Padín · Poesía Concreta', src: 'assets/hero-curated/36-ovum10-diarios-72.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '37', title: 'OVUM 10 · Al pie de la letra', cat: 'Padín · El País 1972', src: 'assets/hero-curated/37-ovum10-pie-de-letra.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '38', title: 'OVUM 10 nº 1 · Permutación', cat: 'Padín · Sitta / Arcelli 1969', src: 'assets/hero-curated/38-ovum1-permutacion-libros.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '39', title: 'OVUM 10 · Un volant', cat: 'Padín · Caligrama y diagrama', src: 'assets/hero-curated/39-ovum-volant-diagrama.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '40', title: 'OVUM 10 nº 5 · Padín / Perfetti', cat: 'Padín · Texto 69 / Spring-Time', src: 'assets/hero-curated/40-ovum5-padin-perfetti.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '41', title: 'OVUM 10 nº 5 · Wittgenstein', cat: 'Padín · Editorial 1970', src: 'assets/hero-curated/41-ovum5-wittgenstein.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '42', title: 'OVUM 10 nº 7 · Caligrama', cat: 'Padín · Recortes y disco IPM', src: 'assets/hero-curated/42-ovum7-caligrama-disco.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '43', title: 'OVUM 10 · Geometría y letra a', cat: 'Padín · A. Arimathéa', src: 'assets/hero-curated/43-ovum-geometria-letra-a.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '44', title: 'Opus Demercificandi · Fichas', cat: 'Centro Tool · Milán 1972', src: 'assets/hero-curated/44-opus72-fichas-firmadas.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '45', title: 'Other Books and So · Écart', cat: 'Carrión · Catálogo nº 3', src: 'assets/hero-curated/45-obas-cat3-ecart.jpg', pos: 'center center', isRawNewspaper: true },
-  // Tanda 4 · De Stijl, Karl Gerstner, Brain Cell (Ryosuke Cohen), Ugo Carrega, Mercato del Sale y Kaldron
-  { code: '46', title: 'De Stijl nº 75/76 · Portada', cat: 'Theo van Doesburg · 1926', src: 'assets/hero-curated/46-destijl-75-portada.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '47', title: 'De Stijl · G. Rietveld', cat: 'Neoplasticismo · 1926', src: 'assets/hero-curated/47-destijl-75-rietveld.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '48', title: 'De Stijl · Poema y planta', cat: 'Pietro Saga · 1926', src: 'assets/hero-curated/48-destijl-75-poema-planta.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '49', title: 'De Stijl · Composición', cat: 'Theo van Doesburg · 1926', src: 'assets/hero-curated/49-destijl-75-composicion.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '50', title: 'Karl Gerstner · Mondrian', cat: 'kalte Kunst? · Suiza 1957', src: 'assets/hero-curated/50-gerstner-mondrian.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '51', title: 'Karl Gerstner · Max Bill', cat: 'kalte Kunst? · Suiza 1957', src: 'assets/hero-curated/51-gerstner-max-bill.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '52', title: 'Karl Gerstner · Retícula', cat: 'kalte Kunst? · Suiza 1957', src: 'assets/hero-curated/52-gerstner-reticula.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '53', title: 'Brain Cell nº 128 · Índice', cat: 'Ryosuke Cohen · Japón 1989', src: 'assets/hero-curated/53-braincell-128-indice.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '54', title: 'Brain Cell nº 232 · Índice', cat: 'Ryosuke Cohen · Japón 1991', src: 'assets/hero-curated/54-braincell-232-indice.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '55', title: 'Brain Cell nº 155 · Sellos', cat: 'Ryosuke Cohen · Japón 1989', src: 'assets/hero-curated/55-braincell-155-sellos.jpg', pos: 'center center', isRawNewspaper: true },
-  // Ugo Carrega y Kaldron
   { code: '56', title: 'Ugo Carrega · Segni in uso', cat: 'Esercizi del verbale · 1973', src: 'assets/hero-curated/56-carrega-segni-in-uso.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '60', title: 'Kaldron · Espirales', cat: 'Poesía visual · diagramas', src: 'assets/hero-curated/60-kaldron-espirales.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '61', title: 'Kaldron · Kanji visual', cat: 'Poesía visual · caligrafía', src: 'assets/hero-curated/61-kaldron-kanji-visual.jpg', pos: 'center center', isRawNewspaper: true },
-  // Tanda 5 · De Stijl nº 9 (1924), Merz (Schwitters), Foto-Auge (Tschichold) y El Corno Emplumado
-  { code: '62', title: 'De Stijl nº 9 · Portada', cat: 'Theo van Doesburg · 1924', src: 'assets/hero-curated/62-destijl-9-portada.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '63', title: 'De Stijl nº 9 · Modernismen', cat: 'Theo van Doesburg · 1924', src: 'assets/hero-curated/63-destijl-9-modernismen.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '64', title: 'De Stijl nº 9 · Man Ray', cat: 'Construcción 1920 · 1924', src: 'assets/hero-curated/64-destijl-9-man-ray.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '65', title: 'De Stijl nº 9 · Rondblik', cat: 'Peter Röhl · 1924', src: 'assets/hero-curated/65-destijl-9-rondblik.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '66', title: 'De Stijl nº 9 · Vitral modular', cat: 'Glas-in-lood · 1924', src: 'assets/hero-curated/66-destijl-9-vitral.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '67', title: 'De Stijl nº 9 · Merz Verlag', cat: 'Anuncios tipográficos · 1924', src: 'assets/hero-curated/67-destijl-9-merz-anuncios.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '68', title: 'Merz 1 + 11 · Typoreklame', cat: 'Kurt Schwitters · 1923–24', src: 'assets/hero-curated/68-merz-1-11-schwitters.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '69', title: 'Foto-Auge · Dada', cat: 'Jan Tschichold · 1929', src: 'assets/hero-curated/69-fotoauge-tschichold-dada.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '70', title: 'El Corno Emplumado nº 24', cat: 'Ciudad de México · 1967', src: 'assets/hero-curated/70-corno-emplumado-24.jpg', pos: 'center center', isRawNewspaper: true },
-  // Tanda 6 · Neue Grafik (1959), Emil Ruder (Typographie) e IDEA Magazine (Japón)
-  { code: '71', title: 'Neue Grafik nº 2 · Portada', cat: 'Diseño suizo · 1959', src: 'assets/hero-curated/71-neue-grafik-portada.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '72', title: 'Neue Grafik · Puntos y Jazz', cat: 'Max Huber / Italia · 1959', src: 'assets/hero-curated/72-neue-grafik-puntos.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '73', title: 'Neue Grafik · Retícula', cat: 'Diseño suizo-italiano · 1959', src: 'assets/hero-curated/73-neue-grafik-reticula.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '74', title: 'Emil Ruder · Dada y columnas', cat: 'Typographie · Basilea', src: 'assets/hero-curated/74-ruder-dada-columnas.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '75', title: 'Emil Ruder · Líneas y ritmos', cat: 'Typographie · Basilea', src: 'assets/hero-curated/75-ruder-lineas-ritmos.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '76', title: 'Emil Ruder · O / Tolstói', cat: 'Typographie · Basilea', src: 'assets/hero-curated/76-ruder-o-tolstoi.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '77', title: 'Emil Ruder · Portadas y texto', cat: 'Typographie · Basilea', src: 'assets/hero-curated/77-ruder-portadas-texto.jpg', pos: 'center center', isRawNewspaper: true },
   { code: '78', title: 'Emil Ruder · Tipos y columnas', cat: 'Typographie · Basilea', src: 'assets/hero-curated/78-ruder-tipos-freude.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '79', title: 'IDEA Magazine · Morisawa / News', cat: 'Tokio · diseño gráfico', src: 'assets/hero-curated/79-idea-japon-news.jpg', pos: 'center center', isRawNewspaper: true },
-  { code: '80', title: 'IDEA · Renaissance + Suiza', cat: 'Tokio / Zúrich', src: 'assets/hero-curated/80-idea-renaissance-suiza.jpg', pos: 'center center', isRawNewspaper: true },
 ];
 
 /* ============================================================================
@@ -824,10 +761,24 @@ if (flightCanvas && heroTrack) {
   const bgCodeEl = document.getElementById('bg-active-code');
   const bgTitleEl = document.getElementById('bg-active-title');
   const bgBwBtn = document.getElementById('bg-bw-toggle');
-  let activeBgIdx = Math.max(
-    0,
-    HERO_BACKGROUNDS.findIndex((b) => b.code === '72')
-  ); // Arranca en 72 · Neue Grafik · Puntos (1959)
+  function pickRandomHeroIdx() {
+    const n = HERO_BACKGROUNDS.length;
+    if (n <= 1) return 0;
+    let last = -1;
+    try {
+      last = Number(sessionStorage.getItem('tecte_last_hero_bg'));
+    } catch (_) {}
+    let idx = Math.floor(Math.random() * n);
+    if (idx === last) {
+      idx = (idx + 1 + Math.floor(Math.random() * (n - 1))) % n;
+    }
+    try {
+      sessionStorage.setItem('tecte_last_hero_bg', String(idx));
+    } catch (_) {}
+    return idx;
+  }
+
+  let activeBgIdx = pickRandomHeroIdx();
   let bgBwEnabled = true;
 
   function applyHeroBackground(index, scrollTopIfDown = false) {
